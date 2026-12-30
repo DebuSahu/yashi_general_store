@@ -337,7 +337,7 @@ export default function ProductDetailModal({
                   <div className="flex gap-2.5">
                     <button
                       onClick={handleTriggerAddToCart}
-                      className="flex-1 py-3 px-4 bg-pine-700 hover:bg-pine-700 active:scale-98 text-white font-bold text-sm rounded-2xl shadow-lg shadow-pine-700/25 flex items-center justify-center gap-2 transition"
+                      className="flex-1 py-3 px-4 bg-pine-700 hover:bg-pine-800 active:scale-98 text-white font-bold text-sm rounded-2xl shadow-lg shadow-pine-700/25 flex items-center justify-center gap-2 transition"
                     >
                       <ShoppingCart className="w-4 h-4" />
                       <span>Add to Cart (₹{product?.price})</span>
@@ -431,7 +431,7 @@ export default function ProductDetailModal({
                         className={`w-4 h-4 ${
                           star <= userRating
                             ? 'fill-harvest-400 text-harvest-400'
-                            : 'text-slate-300 dark:text-ink-500'
+                            : 'text-linen-300 dark:text-[#9CA6A1]'
                         }`}
                       />
                     </button>
@@ -459,7 +459,7 @@ export default function ProductDetailModal({
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl shadow-sm transition shrink-0"
+                  className="px-4 py-2 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs rounded-xl shadow-sm transition shrink-0"
                 >
                   Post Review
                 </button>
@@ -482,7 +482,7 @@ export default function ProductDetailModal({
                         </span>
                       )}
                     </div>
-                    <span className="text-[10px] text-ink-400 dark:text-ink-500">{rev.date}</span>
+                    <span className="text-[10px] text-ink-400 dark:text-[#9CA6A1]">{rev.date}</span>
                   </div>
 
                   <div className="flex items-center gap-1">

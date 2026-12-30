@@ -1,12 +1,15 @@
 import defaultData from './defaultData.json';
 
 // Dynamic API Base URL
-// On GitHub Pages (github.io), defaults to local browser fallback unless VITE_API_BASE is set
+// On GitHub Pages (github.io) or Capacitor Android APK, defaults to local browser fallback unless VITE_API_BASE is set
 const isGitHubPages = typeof window !== 'undefined' && window.location.hostname.includes('github.io');
-const API_BASE = import.meta.env.VITE_API_BASE || 
-  (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-    ? (window.location.port === '5173' || window.location.port === '3000' ? 'http://localhost:5000/api' : '/api')
-    : (isGitHubPages ? null : '/api'));
+const isCapacitorNative = typeof window !== 'undefined' && Boolean(window.Capacitor?.isNativePlatform?.());
+const API_BASE = import.meta.env.VITE_API_BASE ||
+  (isCapacitorNative || isGitHubPages
+    ? null
+    : typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? (window.location.port === '5173' || window.location.port === '3000' || window.location.port === '4173' ? 'http://localhost:5000/api' : '/api')
+    : '/api');
 
 // Haversine formula for 5km delivery radius calculation
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {

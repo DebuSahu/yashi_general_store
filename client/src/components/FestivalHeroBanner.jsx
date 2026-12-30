@@ -34,12 +34,19 @@ const THEME_STYLES = {
   }
 };
 
+function cleanLabel(text) {
+  if (!text) return '';
+  return String(text).replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/gu, '').trim();
+}
+
 export default function FestivalHeroBanner({ offer, onClaimOffer, onDismiss }) {
   const [copied, setCopied] = useState(false);
 
   if (!offer || !offer.isActive) return null;
 
   const style = THEME_STYLES[offer.bannerTheme] || THEME_STYLES.festival;
+  const badge = cleanLabel(offer.badgeText);
+  const title = cleanLabel(offer.title) || offer.title;
 
   const handleCopy = (e) => {
     e.stopPropagation();
@@ -52,34 +59,50 @@ export default function FestivalHeroBanner({ offer, onClaimOffer, onDismiss }) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2.5 sm:pt-4">
       <aside
         aria-label="Current store offer"
-        className={`relative rounded-2xl border ${style.wrap} px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors`}
+        className={`relative w-full overflow-hidden rounded-2xl border ${style.wrap} p-3.5 sm:px-5 sm:py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors`}
       >
-        <div className="flex items-center gap-3 min-w-0">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${style.iconBg}`}>
+        {onDismiss && (
+          <button
+            type="button"
+            onClick={onDismiss}
+            className="absolute top-2.5 right-2.5 md:hidden p-1.5 rounded-full text-ink-400 hover:text-ink-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            aria-label="Dismiss offer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
+
+        <div className="flex items-start md:items-center gap-3 flex-1 min-w-0 pr-7 md:pr-0">
+          <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5 md:mt-0 ${style.iconBg}`}>
             {offer.type === 'bogo' ? (
-              <Gift className="w-5 h-5" />
+              <Gift className="w-4 h-4 sm:w-5 sm:h-5" />
             ) : offer.bannerTheme === 'flash' ? (
-              <Flame className="w-5 h-5" />
+              <Flame className="w-4 h-4 sm:w-5 sm:h-5" />
             ) : (
-              <Sparkles className="w-5 h-5" />
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             )}
           </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              {offer.badgeText && (
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${style.badge}`}>
-                  {offer.badgeText}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {badge && (
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide shrink-0 ${style.badge}`}>
+                  {badge}
                 </span>
               )}
-              <h2 className="text-sm font-semibold text-ink-900 dark:text-linen-50 truncate">
-                {offer.title}
-              </h2>
+              {offer.minOrderAmount > 0 && (
+                <span className="text-[10px] font-medium text-ink-500 dark:text-[#A3AEA8] shrink-0">
+                  Min. ₹{offer.minOrderAmount}
+                </span>
+              )}
             </div>
+            <h2 className="text-[13px] sm:text-sm font-semibold text-ink-900 dark:text-linen-50 mt-1 leading-snug break-words">
+              {title}
+            </h2>
             {offer.tagline && (
-              <p className="text-xs text-ink-500 dark:text-[#A3AEA8] truncate mt-0.5">
+              <p className="text-[11px] sm:text-xs text-ink-500 dark:text-[#A3AEA8] mt-0.5 leading-relaxed line-clamp-2">
                 {offer.tagline}
               </p>
             )}
@@ -91,15 +114,15 @@ export default function FestivalHeroBanner({ offer, onClaimOffer, onDismiss }) {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white dark:bg-[#151E1A] border border-dashed border-ink-400/50 dark:border-[#3D4F47] text-xs font-semibold text-ink-900 dark:text-linen-50 hover:border-pine-600 transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 sm:h-9 px-3 rounded-full bg-white dark:bg-[#151E1A] border border-dashed border-ink-400/50 dark:border-[#3D4F47] text-[11px] sm:text-xs font-semibold text-ink-900 dark:text-linen-50 hover:border-pine-600 transition-colors"
               title="Copy promo code"
             >
-              <Tag className="w-3.5 h-3.5 text-harvest-500" />
+              <Tag className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-harvest-500" />
               <span className="font-mono tracking-wide">{offer.code}</span>
               {copied ? (
                 <Check className="w-3.5 h-3.5 text-pine-700 dark:text-pine-400 ml-0.5" />
               ) : (
-                <Copy className="w-3.5 h-3.5 text-ink-400 ml-0.5" />
+                <Copy className="w-3 h-3 text-ink-400 ml-0.5" />
               )}
             </button>
           )}
@@ -107,7 +130,7 @@ export default function FestivalHeroBanner({ offer, onClaimOffer, onDismiss }) {
           <button
             type="button"
             onClick={() => onClaimOffer?.(offer)}
-            className={`h-9 px-4 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-[0.98] ${style.cta}`}
+            className={`h-8 sm:h-9 px-3.5 sm:px-4 rounded-full text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-[0.98] ${style.cta}`}
           >
             <span>{offer.code ? 'Apply offer' : 'Shop deal'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -117,7 +140,7 @@ export default function FestivalHeroBanner({ offer, onClaimOffer, onDismiss }) {
             <button
               type="button"
               onClick={onDismiss}
-              className="p-1.5 rounded-full text-ink-400 hover:text-ink-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              className="hidden md:inline-flex p-1.5 rounded-full text-ink-400 hover:text-ink-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               aria-label="Dismiss offer"
             >
               <X className="w-4 h-4" />

@@ -835,7 +835,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
           </p>
           <button
             onClick={onBackToStore}
-            className="w-full py-3 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
+            className="w-full py-3 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs rounded-xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Storefront</span>
@@ -1042,8 +1042,8 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
 
             {/* Orders Cards List */}
             {orders.length === 0 ? (
-              <div className="bg-white dark:bg-[#151E1A] rounded-3xl p-12 text-center text-ink-400 dark:text-ink-500 border border-linen-200 dark:border-[#24302A]">
-                <Truck className="w-12 h-12 mx-auto mb-2 text-gray-300 dark:text-ink-500" />
+              <div className="bg-white dark:bg-[#151E1A] rounded-3xl p-12 text-center text-ink-400 dark:text-[#9CA6A1] border border-linen-200 dark:border-[#24302A]">
+                <Truck className="w-12 h-12 mx-auto mb-2 text-gray-300 dark:text-[#9CA6A1]" />
                 <p className="font-bold text-base text-ink-500 dark:text-linen-100">No delivery requests found</p>
                 <p className="text-xs text-ink-400 dark:text-[#9CA6A1] mt-1">
                   Incoming user delivery requests with GPS location will appear here in real time.
@@ -1243,7 +1243,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
 
               <button
                 onClick={openAddProduct}
-                className="px-4 py-2 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md flex items-center gap-1.5 transition flex-shrink-0"
+                className="px-4 py-2 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md flex items-center gap-1.5 transition flex-shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add New Item</span>
@@ -1379,7 +1379,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                           </button>
                           <button
                             onClick={() => handleDeleteProduct(prod.id)}
-                            className="p-1.5 text-ink-400 dark:text-ink-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-pine-800 rounded-lg transition"
+                            className="p-1.5 text-ink-400 dark:text-[#9CA6A1] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-pine-800 rounded-lg transition"
                             title="Delete Product"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1488,7 +1488,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         </button>
                         <button
                           onClick={() => handleDeleteProduct(prod.id)}
-                          className="p-1.5 text-ink-400 dark:text-ink-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-pine-800 rounded-lg"
+                          className="p-1.5 text-ink-400 dark:text-[#9CA6A1] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-pine-800 rounded-lg"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1595,7 +1595,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     href={settingsForm.mapsUrl || 'https://maps.app.goo.gl/36DwR1dGU2bfv7KD9'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-2 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition whitespace-nowrap shadow-sm"
+                    className="px-3.5 py-2 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition whitespace-nowrap shadow-sm"
                   >
                     <span>View on Maps ↗</span>
                   </a>
@@ -1989,7 +1989,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     <button
                       type="button"
                       onClick={() => setShowSelfCurrent(!showSelfCurrent)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-ink-500 hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-[#9CA6A1] hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
                       title={showSelfCurrent ? 'Hide password' : 'Show password'}
                     >
                       {showSelfCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -2015,7 +2015,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                       <button
                         type="button"
                         onClick={() => setShowSelfNew(!showSelfNew)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-ink-500 hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-[#9CA6A1] hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
                       >
                         {showSelfNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -2039,7 +2039,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                       <button
                         type="button"
                         onClick={() => setShowSelfConfirm(!showSelfConfirm)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-ink-500 hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-[#9CA6A1] hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
                       >
                         {showSelfConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -2160,9 +2160,9 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                             <td className="py-3 px-3 text-right">
                               <div className="flex items-center justify-end gap-1.5">
                                 {isOwner ? (
-                                  <span className="text-[11px] font-bold text-ink-400 dark:text-ink-500 italic">Primary Owner</span>
+                                  <span className="text-[11px] font-bold text-ink-400 dark:text-[#9CA6A1] italic">Primary Owner</span>
                                 ) : isSelf ? (
-                                  <span className="text-[11px] font-bold text-ink-400 dark:text-ink-500 italic">Active Session</span>
+                                  <span className="text-[11px] font-bold text-ink-400 dark:text-[#9CA6A1] italic">Active Session</span>
                                 ) : (
                                   <button
                                     type="button"
@@ -2508,7 +2508,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
               <button
                 type="button"
                 onClick={() => setAddAdminModalOpen(false)}
-                className="text-ink-400 dark:text-ink-500 hover:text-ink-500 dark:hover:text-linen-100 p-1"
+                className="text-ink-400 dark:text-[#9CA6A1] hover:text-ink-500 dark:hover:text-linen-100 p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2601,7 +2601,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
               <button
                 type="button"
                 onClick={() => setResetPwdModalOpen(false)}
-                className="text-ink-400 dark:text-ink-500 hover:text-ink-500 dark:hover:text-linen-100 p-1"
+                className="text-ink-400 dark:text-[#9CA6A1] hover:text-ink-500 dark:hover:text-linen-100 p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2636,7 +2636,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                   <button
                     type="button"
                     onClick={() => setShowResetPwd(!showResetPwd)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-ink-500 hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-[#9CA6A1] hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
                   >
                     {showResetPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -2660,7 +2660,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                   <button
                     type="button"
                     onClick={() => setShowResetConfirm(!showResetConfirm)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-ink-500 hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-[#9CA6A1] hover:text-ink-500 dark:hover:text-linen-100 p-0.5"
                   >
                     {showResetConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>

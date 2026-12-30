@@ -440,7 +440,7 @@ export default function AdminOffersManager({
           <button
             type="button"
             onClick={() => openCreateModal()}
-            className="py-2.5 px-4 bg-pine-700 hover:bg-pine-700 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-pine-700/25 flex items-center justify-center gap-2 transition"
+            className="py-2.5 px-4 bg-pine-700 hover:bg-pine-800 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-pine-700/25 flex items-center justify-center gap-2 transition"
           >
             <Plus className="w-4 h-4" />
             <span>Create New Offer / Deal</span>
@@ -570,7 +570,7 @@ export default function AdminOffersManager({
           <button
             type="button"
             onClick={() => openCreateModal()}
-            className="py-2.5 px-4 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl shadow-md transition"
+            className="py-2.5 px-4 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs rounded-xl shadow-md transition"
           >
             Create Offer Now
           </button>
@@ -1055,7 +1055,7 @@ export default function AdminOffersManager({
                           >
                             Select All
                           </button>
-                          <span className="text-slate-300">•</span>
+                          <span className="text-linen-300">•</span>
                           <button
                             type="button"
                             onClick={() => setForm({ ...form, targetProductIds: [] })}
@@ -1240,7 +1240,7 @@ export default function AdminOffersManager({
                 type="submit"
                 form="admin-offer-form"
                 disabled={saving}
-                className="px-5 py-2.5 bg-pine-700 hover:bg-pine-700 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
+                className="px-5 py-2.5 bg-pine-700 hover:bg-pine-800 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
               >
                 {saving && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                 <span>{saving ? 'Publishing Deal...' : editingOffer ? 'Update & Save Deal' : 'Launch Offer / Deal 🚀'}</span>

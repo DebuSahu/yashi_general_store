@@ -194,10 +194,10 @@ export default function OrderTrackerModal({
 
   return createPortal(
     <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-[2px] flex sm:items-center justify-center p-0 sm:p-4 overflow-hidden animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-[#151E1A] w-full sm:max-w-2xl h-full sm:h-auto sm:max-h-[92vh] sm:rounded-3xl shadow-2xl flex flex-col border-0 sm:border border-linen-200 dark:border-[#24302A] transition-colors overflow-hidden text-ink-900 dark:text-white">
+      <div className="bg-white dark:bg-[#151E1A] w-full sm:max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[92vh] sm:rounded-3xl shadow-2xl flex flex-col border-0 sm:border border-linen-200 dark:border-[#24302A] transition-colors overflow-hidden text-ink-900 dark:text-white">
         
         {/* Header */}
-        <div className="bg-pine-900 text-white p-4 sm:p-5 flex items-center justify-between shrink-0 border-b border-pine-900/60">
+        <div className="bg-pine-900 text-white p-4 pt-[max(1rem,env(safe-area-inset-top))] sm:p-5 flex items-center justify-between shrink-0 border-b border-pine-900/60">
           <div className="flex items-center space-x-2.5">
             <span className="p-1.5 rounded-xl bg-pine-600/20 text-pine-400 border border-pine-600/30">
               <Package className="w-5 h-5" />
@@ -258,7 +258,7 @@ export default function OrderTrackerModal({
                   <button
                     type="submit"
                     disabled={loading || !searchQuery.trim()}
-                    className="px-4 py-2 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl shadow-sm disabled:opacity-50"
+                    className="px-4 py-2 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs rounded-xl shadow-sm disabled:opacity-50"
                   >
                     {loading ? 'Searching...' : 'Search'}
                   </button>
@@ -303,7 +303,7 @@ export default function OrderTrackerModal({
                 <button
                   type="submit"
                   disabled={loading || !searchQuery.trim()}
-                  className="px-4 py-2 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition disabled:opacity-50 active:scale-95"
+                  className="px-4 py-2 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition disabled:opacity-50 active:scale-95"
                 >
                   {loading ? 'Tracking...' : 'Track'}
                 </button>
@@ -317,20 +317,20 @@ export default function OrderTrackerModal({
         {/* Orders list */}
         <div className="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4 pb-24 sm:pb-6 overscroll-contain">
           {loading ? (
-            <div className="py-12 text-center text-ink-400 dark:text-ink-500 text-sm font-semibold ">
+            <div className="py-12 text-center text-ink-400 dark:text-[#9CA6A1] text-sm font-semibold">
               Fetching live delivery status from store...
             </div>
           ) : searched && orders.length === 0 ? (
             <div className="py-12 text-center text-ink-500 dark:text-[#9CA6A1] space-y-2">
-              <Package className="w-12 h-12 text-slate-300 dark:text-ink-500 mx-auto" />
+              <Package className="w-12 h-12 text-linen-300 dark:text-[#4B5A53] mx-auto" />
               <p className="font-bold text-ink-900 dark:text-linen-100">No orders found for this account</p>
-              <p className="text-xs text-ink-400 dark:text-ink-500 max-w-xs mx-auto">
+              <p className="text-xs text-ink-400 dark:text-[#9CA6A1] max-w-xs mx-auto">
                 No orders match <strong>{searchQuery || 'this account'}</strong>. Place an order or check the Gmail address used.
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-2 px-4 py-2 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl shadow-sm transition"
+                className="mt-2 px-4 py-2 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs rounded-full shadow-sm transition"
               >
                 Start Shopping Now
               </button>
@@ -419,7 +419,7 @@ export default function OrderTrackerModal({
                                     step.num
                                   )}
                                 </div>
-                                <span className={`text-[10px] font-bold mt-1.5 leading-tight ${isDone ? 'text-ink-900 dark:text-white' : 'text-ink-400 dark:text-ink-500'}`}>
+                                <span className={`text-[10px] font-bold mt-1.5 leading-tight ${isDone ? 'text-ink-900 dark:text-white' : 'text-ink-400 dark:text-[#9CA6A1]'}`}>
                                   {step.label}
                                 </span>
                               </div>

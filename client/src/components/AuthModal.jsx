@@ -233,7 +233,7 @@ export default function AuthModal({
                 <ArrowRight className="w-4 h-4 text-pine-700 ml-auto shrink-0" />
               </button>
 
-              <p className="text-[11px] text-ink-400 dark:text-ink-500 text-center pt-1">
+              <p className="text-[11px] text-ink-400 dark:text-[#9CA6A1] text-center pt-1">
                 Authenticates directly with Google • Real phone or Chrome accounts only
               </p>
             </div>
@@ -255,7 +255,7 @@ export default function AuthModal({
                     setAdminUsername('admin');
                     setAdminPassword('admin123');
                   }}
-                  className="px-2.5 py-1 bg-pine-700 hover:bg-pine-700 text-white font-bold text-[10px] rounded-xl transition active:scale-95 shadow-sm"
+                  className="px-2.5 py-1 bg-pine-700 hover:bg-pine-800 text-white font-bold text-[10px] rounded-xl transition active:scale-95 shadow-sm"
                 >
                   Quick Fill
                 </button>
@@ -309,7 +309,7 @@ export default function AuthModal({
               <button
                 type="submit"
                 disabled={adminLoading || !adminUsername.trim() || !adminPassword}
-                className="w-full py-2.5 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-pine-700/20 transition disabled:opacity-50 flex items-center justify-center gap-2 active:scale-98"
+                className="w-full py-2.5 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-pine-700/20 transition disabled:opacity-50 flex items-center justify-center gap-2 active:scale-98"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>{adminLoading ? 'Authenticating Admin...' : 'Sign In as Store Admin'}</span>
@@ -324,8 +324,8 @@ export default function AuthModal({
       <GoogleAuthModal
         isOpen={googleModalOpen}
         onClose={() => setGoogleModalOpen(false)}
-        onLoginSuccess={(userData, token) => {
-          onLoginSuccess(userData, token);
+        onLoginSuccess={(userData, token, fullRes) => {
+          onLoginSuccess(userData, token, fullRes);
           onClose();
         }}
       />

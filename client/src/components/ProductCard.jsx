@@ -84,7 +84,7 @@ export default function ProductCard({
 
   const badgeText = !isOutOfStock
     ? matchedOffer?.badgeText
-      ? matchedOffer.badgeText.replace(/^[\p{Emoji}\s]+/u, '').trim() || matchedOffer.badgeText
+      ? matchedOffer.badgeText.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '').trim() || matchedOffer.badgeText
       : discount >= 10
       ? `${discount}% off`
       : null

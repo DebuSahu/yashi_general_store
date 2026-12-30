@@ -520,6 +520,8 @@ export default function App() {
 
   const getMatchedOfferForProduct = (product) => {
     if (!product || !offers || offers.length === 0) return null;
+    // Only badge product-specific or category-specific deals on cards
+    // (Store-wide offers are already shown in the promo banner so cards stay clean)
     const direct = offers.find(
       (o) => o.isActive && o.scope === 'product' && o.targetProductIds?.includes(product.id)
     );
@@ -528,12 +530,11 @@ export default function App() {
       (o) =>
         o.isActive &&
         o.scope === 'category' &&
-        (o.targetCategory === 'all' ||
-          (product.category || '').toLowerCase() === (o.targetCategory || '').toLowerCase())
+        o.targetCategory &&
+        o.targetCategory !== 'all' &&
+        (product.category || '').toLowerCase() === (o.targetCategory || '').toLowerCase()
     );
     if (catMatch) return catMatch;
-    const storeWide = offers.find((o) => o.isActive && o.scope === 'all');
-    if (storeWide) return storeWide;
     return null;
   };
 

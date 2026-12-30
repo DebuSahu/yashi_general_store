@@ -197,7 +197,7 @@ export default function LocationPicker({
           type="button"
           onClick={handleDetectLocation}
           disabled={isLocating}
-          className="w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-pine-700 hover:bg-pine-700 text-white shadow-sm transition active:scale-95 disabled:opacity-50"
+          className="w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-pine-700 hover:bg-pine-800 text-white shadow-sm transition active:scale-95 disabled:opacity-50"
         >
           <Navigation className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin' : ''}`} />
           <span>{isLocating ? 'Detecting GPS...' : '📍 Use My GPS Location'}</span>

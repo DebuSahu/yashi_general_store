@@ -167,8 +167,8 @@ export default function CheckoutModal({
 
   if (!isOpen) return null;
 
-  const handleGoogleSuccess = (userData, token) => {
-    onUserVerified?.(userData, token);
+  const handleGoogleSuccess = (userData, token, fullRes) => {
+    onUserVerified?.(userData, token, fullRes);
     if (!customerName) {
       setCustomerName(userData.name || '');
     }
@@ -319,10 +319,10 @@ export default function CheckoutModal({
   return createPortal(
     <>
       <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-[2px] flex sm:items-center justify-center p-0 sm:p-4 overflow-hidden animate-in fade-in duration-200">
-        <div className="bg-white dark:bg-[#151E1A] w-full sm:max-w-2xl h-full sm:h-auto sm:max-h-[92vh] sm:rounded-3xl shadow-2xl flex flex-col border-0 sm:border border-linen-200 dark:border-[#24302A] transition-colors overflow-hidden">
+        <div className="bg-white dark:bg-[#151E1A] w-full sm:max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[92vh] sm:rounded-3xl shadow-2xl flex flex-col border-0 sm:border border-linen-200 dark:border-[#24302A] transition-colors overflow-hidden">
           
           {/* Header */}
-          <div className="bg-pine-800 text-white p-3.5 sm:p-5 flex items-center justify-between shrink-0 shadow-sm">
+          <div className="bg-pine-800 text-white p-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] sm:p-5 flex items-center justify-between shrink-0 shadow-sm">
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
                 <span className="p-1 rounded-xl bg-white/20 shrink-0">
@@ -346,14 +346,14 @@ export default function CheckoutModal({
 
           {/* Step Indicator */}
           <div className="bg-pine-50 dark:bg-pine-950/40 px-4 sm:px-6 py-2.5 border-b border-pine-100 dark:border-pine-900/60 flex items-center justify-between text-xs font-bold shrink-0">
-            <div className={`flex items-center gap-1.5 ${step === 1 ? 'text-pine-800 dark:text-pine-300' : 'text-ink-400 dark:text-ink-500'}`}>
+            <div className={`flex items-center gap-1.5 ${step === 1 ? 'text-pine-800 dark:text-pine-300' : 'text-ink-400 dark:text-[#9CA6A1]'}`}>
               <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step === 1 ? 'bg-pine-700 text-white' : 'bg-linen-200 dark:bg-[#1D2823] text-ink-700 dark:text-[#9CA6A1]'}`}>
                 1
               </span>
               <span>1. Sign In (Gmail)</span>
             </div>
             <div className="h-0.5 w-10 sm:w-16 bg-linen-200 dark:bg-[#28362F]" />
-            <div className={`flex items-center gap-1.5 ${step === 2 ? 'text-pine-800 dark:text-pine-300' : 'text-ink-400 dark:text-ink-500'}`}>
+            <div className={`flex items-center gap-1.5 ${step === 2 ? 'text-pine-800 dark:text-pine-300' : 'text-ink-400 dark:text-[#9CA6A1]'}`}>
               <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step === 2 ? 'bg-pine-700 text-white' : 'bg-linen-200 dark:bg-[#1D2823] text-ink-700 dark:text-[#9CA6A1]'}`}>
                 2
               </span>
@@ -398,7 +398,7 @@ export default function CheckoutModal({
 
                 <div className="relative flex py-0.5 items-center">
                   <div className="flex-grow border-t border-linen-200 dark:border-[#2B3A32]" />
-                  <span className="flex-shrink mx-3 text-[10px] text-ink-400 dark:text-ink-500 font-bold uppercase">
+                  <span className="flex-shrink mx-3 text-[10px] text-ink-400 dark:text-[#9CA6A1] font-bold uppercase">
                     Or Quick Guest Checkout
                   </span>
                   <div className="flex-grow border-t border-linen-200 dark:border-[#2B3A32]" />
@@ -423,7 +423,7 @@ export default function CheckoutModal({
                   <button
                     type="submit"
                     disabled={!guestName.trim()}
-                    className="w-full py-2.5 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50"
+                    className="w-full py-2.5 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50"
                   >
                     Proceed to Address & Delivery Details →
                   </button>
@@ -649,7 +649,7 @@ export default function CheckoutModal({
                     disabled={submitting || (locationData && !locationData.isEligible) || (deliveryPhone || '').replace(/[^0-9]/g, '').length < 10}
                     className={`w-full py-3.5 px-4 rounded-2xl font-bold text-sm text-white shadow-lg flex items-center justify-center space-x-2 transition active:scale-[0.99] ${
                       (!locationData || locationData.isEligible) && (deliveryPhone || '').replace(/[^0-9]/g, '').length >= 10
-                        ? 'bg-pine-700 hover:bg-pine-700 shadow-pine-700/30'
+                        ? 'bg-pine-700 hover:bg-pine-800 shadow-pine-700/30'
                         : 'bg-slate-400 dark:bg-[#28362F] cursor-not-allowed opacity-75'
                     }`}
                   >
@@ -678,7 +678,7 @@ export default function CheckoutModal({
           </div>
 
           {/* Sticky Bottom Action Bar (Guarantees Checkout Actions are Always Visible on Mobile & Desktop) */}
-          <div className="shrink-0 bg-white dark:bg-[#151E1A] border-t border-linen-200 dark:border-[#24302A] p-3 sm:p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] z-20">
+          <div className="shrink-0 bg-white dark:bg-[#151E1A] border-t border-linen-200 dark:border-[#24302A] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] z-20">
             {step === 1 ? (
               <div className="flex items-center justify-between gap-2.5">
                 <button
@@ -727,7 +727,7 @@ export default function CheckoutModal({
                     disabled={submitting || (locationData && !locationData.isEligible) || (deliveryPhone || '').replace(/[^0-9]/g, '').length < 10}
                     className={`w-full py-3 px-3.5 rounded-xl font-bold text-xs sm:text-sm text-white shadow-md flex items-center justify-center space-x-1.5 transition active:scale-[0.99] ${
                       (!locationData || locationData.isEligible) && (deliveryPhone || '').replace(/[^0-9]/g, '').length >= 10
-                        ? 'bg-pine-700 hover:bg-pine-700 shadow-pine-700/30'
+                        ? 'bg-pine-700 hover:bg-pine-800 shadow-pine-700/30'
                         : 'bg-slate-400 dark:bg-[#28362F] cursor-not-allowed opacity-75'
                     }`}
                   >

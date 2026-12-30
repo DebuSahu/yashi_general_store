@@ -36,7 +36,7 @@ export default function WishlistDrawer({
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
         <div className="w-screen max-w-md bg-linen-50 dark:bg-[#111915] shadow-2xl flex flex-col border-l border-linen-200 dark:border-[#24302A] animate-drawer-in">
-          <div className="px-5 py-4 bg-white dark:bg-[#151E1A] border-b border-linen-200 dark:border-[#24302A] flex items-center justify-between shrink-0">
+          <div className="px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 bg-white dark:bg-[#151E1A] border-b border-linen-200 dark:border-[#24302A] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
               <Heart className="w-5 h-5 text-harvest-500" />
               <h2 className="font-display text-xl font-semibold text-ink-900 dark:text-linen-50">
@@ -141,7 +141,7 @@ export default function WishlistDrawer({
           </div>
 
           {items.length > 0 && (
-            <div className="p-5 border-t border-linen-200 dark:border-[#24302A] bg-white dark:bg-[#151E1A] shrink-0">
+            <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-linen-200 dark:border-[#24302A] bg-white dark:bg-[#151E1A] shrink-0">
               <button
                 type="button"
                 onClick={handleMoveAllToCart}

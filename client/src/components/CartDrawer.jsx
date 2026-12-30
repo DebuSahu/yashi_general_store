@@ -46,7 +46,7 @@ export default function CartDrawer({
     .map((o) => ({
       id: o.id,
       code: o.code.toUpperCase(),
-      description: o.tagline || (o.type === 'bogo' ? `Buy ${o.bogoBuyQty} Get ${o.bogoGetQty} Free` : `${o.discountValue}% OFF`),
+      description: o.tagline || (o.type === 'bogo' ? `Buy ${o.bogoBuyQty} Get ${o.bogoGetQty} Free` : `${o.discountValue}% off`),
       minOrder: o.minOrderAmount || 0,
       type: o.type,
       value: o.discountValue || 0,
@@ -140,24 +140,27 @@ export default function CartDrawer({
   const needed = minOrder - finalPayable;
   const progressPct = Math.min(100, Math.round((finalPayable / minOrder) * 100));
 
+  const checkBogoEligible = (coupon) => {
+    if (coupon.type !== 'bogo') return true;
+    return items.some((item) => {
+      if (coupon.scope === 'product') return coupon.targetProductIds?.includes(item.id);
+      if (coupon.scope === 'category') {
+        return coupon.targetCategory === 'all' || (item.category || '').toLowerCase() === (coupon.targetCategory || '').toLowerCase();
+      }
+      return true;
+    });
+  };
+
   const handleApplyCoupon = (coupon) => {
     setCouponError('');
     if (!coupon) return;
     if (totalAmount < (coupon?.minOrder || 0)) {
-      setCouponError(`Min order of ₹${coupon?.minOrder} required for ${coupon?.code}`);
+      setCouponError(`Add ₹${coupon.minOrder - totalAmount} more to unlock ${coupon.code} (min. ₹${coupon.minOrder}).`);
       return;
     }
-    if (coupon.type === 'bogo') {
-      let hasEligible = false;
-      items.forEach((item) => {
-        if (coupon.scope === 'product' && coupon.targetProductIds?.includes(item.id)) hasEligible = true;
-        else if (coupon.scope === 'category' && (coupon.targetCategory === 'all' || (item.category || '').toLowerCase() === (coupon.targetCategory || '').toLowerCase())) hasEligible = true;
-        else if (coupon.scope === 'all') hasEligible = true;
-      });
-      if (!hasEligible) {
-        setCouponError(`Add eligible items to claim ${coupon.code}`);
-        return;
-      }
+    if (!checkBogoEligible(coupon)) {
+      setCouponError(`Add the eligible product to your basket to use ${coupon.code}.`);
+      return;
     }
     setAppliedCoupon(coupon);
     try {
@@ -194,7 +197,7 @@ export default function CartDrawer({
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
         <div className="w-screen max-w-md bg-linen-50 dark:bg-[#111915] shadow-2xl flex flex-col border-l border-linen-200 dark:border-[#24302A] animate-drawer-in">
           {/* Header */}
-          <div className="px-5 py-4 bg-white dark:bg-[#151E1A] border-b border-linen-200 dark:border-[#24302A] flex items-center justify-between shrink-0">
+          <div className="px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 bg-white dark:bg-[#151E1A] border-b border-linen-200 dark:border-[#24302A] flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
               <ShoppingBag className="w-5 h-5 text-pine-700 dark:text-pine-400" />
               <h2 className="font-display text-xl font-semibold text-ink-900 dark:text-linen-50">
@@ -210,7 +213,7 @@ export default function CartDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close basket"
-              className="p-1.5 rounded-full text-ink-400 hover:text-ink-900 dark:hover:text-white hover:bg-linen-100 dark:hover:bg-[#1D2823] transition-colors"
+              className="p-2 rounded-full text-ink-400 hover:text-ink-900 dark:hover:text-white hover:bg-linen-100 dark:hover:bg-[#1D2823] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -219,21 +222,21 @@ export default function CartDrawer({
           {/* Min-order Progress Strip */}
           {items.length > 0 && (
             <div className="px-5 py-2.5 bg-white dark:bg-[#151E1A] border-b border-linen-200 dark:border-[#24302A] shrink-0">
-              <div className="flex items-center justify-between text-xs mb-1.5">
+              <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
                 {isBelowMin ? (
-                  <span className="text-ink-700 dark:text-linen-200 flex items-center gap-1.5">
+                  <span className="text-ink-700 dark:text-linen-200 flex items-center gap-1.5 min-w-0">
                     <AlertCircle className="w-3.5 h-3.5 text-harvest-500 shrink-0" />
-                    <span>Add <strong className="font-semibold">₹{needed}</strong> more to meet min. ₹{minOrder}</span>
+                    <span className="truncate">Add <strong className="font-semibold">₹{needed}</strong> more (min. ₹{minOrder})</span>
                   </span>
                 ) : (
-                  <span className="text-pine-700 dark:text-pine-400 font-medium flex items-center gap-1.5">
+                  <span className="text-pine-700 dark:text-pine-400 font-medium flex items-center gap-1.5 min-w-0">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                    <span>Ready for free {shopSettings?.maxDeliveryRadiusKm || 5} km delivery</span>
+                    <span className="truncate">Ready for free {shopSettings?.maxDeliveryRadiusKm || 5} km delivery</span>
                   </span>
                 )}
                 {grandSavings > 0 && (
-                  <span className="text-harvest-600 dark:text-harvest-400 font-semibold tabular-nums">
-                    Saving ₹{grandSavings}
+                  <span className="text-harvest-600 dark:text-harvest-400 font-semibold tabular-nums shrink-0">
+                    Save ₹{grandSavings}
                   </span>
                 )}
               </div>
@@ -247,7 +250,7 @@ export default function CartDrawer({
           )}
 
           {/* Items Body */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 overscroll-contain">
             {items.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center p-6">
                 <div className="w-14 h-14 rounded-2xl bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A] flex items-center justify-center mb-4">
@@ -275,7 +278,7 @@ export default function CartDrawer({
                     return (
                       <div
                         key={item?.id}
-                        className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A]"
+                        className="flex items-start gap-3 p-3 rounded-2xl bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A]"
                       >
                         <img
                           src={item?.image}
@@ -285,10 +288,10 @@ export default function CartDrawer({
                         />
 
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-sm font-semibold text-ink-900 dark:text-linen-50 truncate">
+                          <h4 className="text-[13px] sm:text-sm font-semibold text-ink-900 dark:text-linen-50 line-clamp-2 leading-snug">
                             {item?.name}
                           </h4>
-                          <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1]">{item?.unit}</p>
+                          <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] mt-0.5">{item?.unit}</p>
                           <div className="flex items-baseline gap-1.5 mt-1 tabular-nums">
                             <span className="text-sm font-bold text-ink-900 dark:text-linen-50">
                               ₹{(item?.price || 0) * (item?.quantity || 1)}
@@ -301,12 +304,12 @@ export default function CartDrawer({
                           </div>
                         </div>
 
-                        <div className="flex flex-col items-end gap-1.5 shrink-0">
-                          <div className="inline-flex items-center bg-linen-100 dark:bg-[#1D2823] rounded-full h-7 px-0.5 tabular-nums">
+                        <div className="flex flex-col items-end gap-2 shrink-0">
+                          <div className="inline-flex items-center bg-linen-100 dark:bg-[#1D2823] rounded-full h-8 px-0.5 tabular-nums">
                             <button
                               type="button"
                               onClick={() => onUpdateQty(item?.id, (item?.quantity || 1) - 1)}
-                              className="w-6 h-6 rounded-full hover:bg-white dark:hover:bg-[#151E1A] flex items-center justify-center text-ink-700 dark:text-linen-200"
+                              className="w-7 h-7 rounded-full hover:bg-white dark:hover:bg-[#151E1A] flex items-center justify-center text-ink-700 dark:text-linen-200"
                               aria-label="Decrease"
                             >
                               <Minus className="w-3 h-3" />
@@ -317,7 +320,7 @@ export default function CartDrawer({
                             <button
                               type="button"
                               onClick={() => onUpdateQty(item?.id, (item?.quantity || 1) + 1)}
-                              className="w-6 h-6 rounded-full bg-pine-700 dark:bg-pine-600 text-white flex items-center justify-center"
+                              className="w-7 h-7 rounded-full bg-pine-700 dark:bg-pine-600 text-white flex items-center justify-center"
                               aria-label="Increase"
                             >
                               <Plus className="w-3 h-3" />
@@ -342,13 +345,13 @@ export default function CartDrawer({
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-ink-900 dark:text-linen-50 inline-flex items-center gap-1.5">
                       <Tag className="w-3.5 h-3.5 text-pine-700 dark:text-pine-400" />
-                      <span>Promo code</span>
+                      <span>Promo codes</span>
                     </span>
                     {appliedCoupon && (
                       <button
                         type="button"
                         onClick={() => setAppliedCoupon(null)}
-                        className="text-[11px] font-medium text-harvest-600 dark:text-harvest-400 hover:underline"
+                        className="text-[11px] font-semibold text-harvest-600 dark:text-harvest-400 hover:underline"
                       >
                         Remove {appliedCoupon.code}
                       </button>
@@ -358,15 +361,18 @@ export default function CartDrawer({
                   <form onSubmit={handleManualCouponSubmit} className="flex gap-2">
                     <input
                       type="text"
-                      placeholder="e.g. YASHI50"
+                      placeholder="Enter promo code (e.g. YASHI50)"
                       value={couponInput}
-                      onChange={(e) => setCouponInput(e.target.value)}
-                      className="flex-1 h-9 px-3.5 text-xs uppercase font-mono bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full focus:outline-none focus:border-pine-600 text-ink-900 dark:text-linen-50"
+                      onChange={(e) => {
+                        setCouponInput(e.target.value);
+                        if (couponError) setCouponError('');
+                      }}
+                      className="flex-1 h-9 px-3.5 text-xs uppercase placeholder:normal-case placeholder:font-sans font-mono bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full focus:outline-none focus:border-pine-600 text-ink-900 dark:text-linen-50"
                     />
                     <button
                       type="submit"
                       disabled={!couponInput.trim()}
-                      className="h-9 px-4 bg-ink-900 dark:bg-pine-600 text-white text-xs font-semibold rounded-full disabled:opacity-40 transition-colors"
+                      className="h-9 px-4 bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 text-white text-xs font-semibold rounded-full disabled:opacity-40 transition-colors shrink-0"
                     >
                       Apply
                     </button>
@@ -376,41 +382,57 @@ export default function CartDrawer({
                     <p className="text-xs text-rose-600 dark:text-rose-400 font-medium px-1">{couponError}</p>
                   )}
 
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {availableCoupons.map((c) => {
                       const isApplied = appliedCoupon?.code === c.code;
-                      const isEligible = totalAmount >= c.minOrder;
+                      const meetsMin = totalAmount >= (c.minOrder || 0);
+                      const meetsBogo = checkBogoEligible(c);
+                      const isEligible = meetsMin && meetsBogo;
+                      const amountNeeded = Math.max(0, (c.minOrder || 0) - totalAmount);
+
                       return (
                         <div
                           key={c.code}
-                          className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
+                          className={`p-3 rounded-xl border space-y-1 transition-colors ${
                             isApplied
-                              ? 'bg-pine-50 dark:bg-pine-900/30 border-pine-300 dark:border-pine-700'
+                              ? 'bg-pine-50 dark:bg-pine-900/35 border-pine-500/70 dark:border-pine-500/70'
                               : 'bg-white dark:bg-[#151E1A] border-linen-200 dark:border-[#24302A]'
                           }`}
                         >
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono text-[11px] font-bold text-pine-800 dark:text-pine-300">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 flex-wrap min-w-0">
+                              <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-linen-100 dark:bg-[#1D2823] text-pine-800 dark:text-pine-300 border border-linen-200 dark:border-[#2B3A32]">
                                 {c.code}
                               </span>
-                              <span className="text-[11px] text-ink-500 dark:text-[#9CA6A1] truncate">
-                                {c.description}
-                              </span>
+                              {c.minOrder > 0 && (
+                                <span className="text-[10px] font-medium text-ink-500 dark:text-[#9CA6A1]">
+                                  Min. ₹{c.minOrder}
+                                </span>
+                              )}
                             </div>
+
+                            {isApplied ? (
+                              <span className="text-[11px] font-semibold text-pine-700 dark:text-pine-400 shrink-0 inline-flex items-center gap-1">
+                                <CheckCircle2 className="w-3.5 h-3.5" />
+                                Applied
+                              </span>
+                            ) : isEligible ? (
+                              <button
+                                type="button"
+                                onClick={() => handleApplyCoupon(c)}
+                                className="h-7 px-3 rounded-full bg-pine-50 dark:bg-pine-900/60 hover:bg-pine-700 text-pine-800 dark:text-pine-300 hover:text-white text-[11px] font-semibold transition-colors shrink-0"
+                              >
+                                Apply
+                              </button>
+                            ) : (
+                              <span className="text-[10px] font-medium text-ink-400 dark:text-[#7E8A84] shrink-0">
+                                {!meetsMin ? `Add ₹${amountNeeded}` : 'Not eligible'}
+                              </span>
+                            )}
                           </div>
-                          {isApplied ? (
-                            <span className="text-[11px] font-semibold text-pine-700 dark:text-pine-400 shrink-0">Applied</span>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => handleApplyCoupon(c)}
-                              disabled={!isEligible}
-                              className="text-xs font-semibold text-pine-700 dark:text-pine-300 hover:underline disabled:text-ink-400 disabled:no-underline disabled:cursor-not-allowed shrink-0"
-                            >
-                              Apply
-                            </button>
-                          )}
+                          <p className="text-[11px] text-ink-500 dark:text-[#A3AEA8] leading-relaxed">
+                            {c.description}
+                          </p>
                         </div>
                       );
                     })}
@@ -427,7 +449,7 @@ export default function CartDrawer({
                       {suggestedItems.map((sug) => (
                         <div
                           key={sug.id}
-                          className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A]"
+                          className="flex items-center justify-between gap-2 p-2 rounded-xl bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A]"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <img
@@ -459,7 +481,7 @@ export default function CartDrawer({
 
           {/* Footer Summary */}
           {items.length > 0 && (
-            <div className="p-5 border-t border-linen-200 dark:border-[#24302A] bg-white dark:bg-[#151E1A] space-y-3 shrink-0">
+            <div className="p-4 sm:p-5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-linen-200 dark:border-[#24302A] bg-white dark:bg-[#151E1A] space-y-3 shrink-0">
               <div className="space-y-1.5 text-xs text-ink-500 dark:text-[#9CA6A1] tabular-nums">
                 <div className="flex justify-between">
                   <span>MRP total</span>
@@ -491,7 +513,7 @@ export default function CartDrawer({
                 type="button"
                 disabled={isBelowMin}
                 onClick={onProceedCheckout}
-                className="w-full h-12 rounded-full bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 disabled:bg-linen-200 dark:disabled:bg-[#24302A] disabled:text-ink-400 disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.99] tabular-nums"
+                className="w-full h-12 rounded-full bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 disabled:bg-linen-200 dark:disabled:bg-[#24302A] disabled:text-ink-400 dark:disabled:text-[#7E8A84] disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.99] tabular-nums"
               >
                 {isBelowMin ? (
                   <span>Add ₹{needed} more to checkout</span>
