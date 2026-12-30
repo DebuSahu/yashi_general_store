@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { SlidersHorizontal, ArrowUpDown, Grid, List, RotateCcw, X, Check } from 'lucide-react';
 import AppSelect from './AppSelect';
+import { registerBackHandler } from '../utils/backHandler';
 
 export default function SortFilterToolbar({
   sortBy,
@@ -23,6 +24,14 @@ export default function SortFilterToolbar({
   onResetFilters
 }) {
   const [sheetOpen, setSheetOpen] = useState(false);
+
+  useEffect(() => {
+    if (!sheetOpen) return;
+    return registerBackHandler(() => {
+      setSheetOpen(false);
+      return true;
+    });
+  }, [sheetOpen]);
 
   const priceRanges = [
     { id: 'all', label: 'Any price' },

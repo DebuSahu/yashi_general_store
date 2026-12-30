@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api';
 import AppSelect from './AppSelect';
+import { registerBackHandler } from '../utils/backHandler';
 
 export const FESTIVAL_PRESETS = [
   {
@@ -143,6 +144,14 @@ export default function AdminOffersManager({
 }) {
   const [filter, setFilter] = useState('all'); // all, live, paused, bogo, festival
   const [modalOpen, setModalOpen] = useState(false);
+
+  React.useEffect(() => {
+    if (!modalOpen) return;
+    return registerBackHandler(() => {
+      setModalOpen(false);
+      return true;
+    });
+  }, [modalOpen]);
   const [editingOffer, setEditingOffer] = useState(null);
   const [productSearch, setProductSearch] = useState('');
   const [copiedCode, setCopiedCode] = useState('');

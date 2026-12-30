@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, Check, X } from 'lucide-react';
+import { registerBackHandler } from '../utils/backHandler';
 
 export default function AppSelect({
   value,
@@ -13,6 +14,14 @@ export default function AppSelect({
   ariaLabel
 }) {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    return registerBackHandler(() => {
+      setOpen(false);
+      return true;
+    });
+  }, [open]);
 
   const normalized = options.map((opt) =>
     typeof opt === 'string' ? { value: opt, label: opt } : opt

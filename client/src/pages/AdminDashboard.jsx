@@ -46,10 +46,12 @@ import {
   CheckSquare,
   Square,
   Search,
-  Copy
+  Copy,
+  Mail
 } from 'lucide-react';
 import YGSLogo from '../components/YGSLogo';
 import AppSelect from '../components/AppSelect';
+import { registerBackHandler } from '../utils/backHandler';
 import { api } from '../api';
 import AdminOffersManager from '../components/AdminOffersManager';
 
@@ -183,6 +185,18 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
     emailWebhookUrl: shopSettings?.emailWebhookUrl || localStorage.getItem('ygs_email_webhook_url') || 'https://script.google.com/macros/s/AKfycbxGQA2IyTH85cT2I0FLZcH3I2-rcwmZUcdNM0h6JRi4RyYfswOEhDkJvK3ChGzNEDDb/exec'
   });
   const [settingsSaved, setSettingsSaved] = useState(false);
+
+  // Android Back button inside Admin Portal: close modal -> go to Orders tab -> return to storefront
+  useEffect(() => {
+    return registerBackHandler(() => {
+      if (resetPwdModalOpen) { setResetPwdModalOpen(false); return true; }
+      if (addAdminModalOpen) { setAddAdminModalOpen(false); return true; }
+      if (productModalOpen) { setProductModalOpen(false); return true; }
+      if (activeTab !== 'orders') { setActiveTab('orders'); return true; }
+      onBackToStore?.();
+      return true;
+    });
+  }, [resetPwdModalOpen, addAdminModalOpen, productModalOpen, activeTab, onBackToStore]);
 
   // Handle Admin Login
   const handleLogin = async (e) => {
@@ -1553,7 +1567,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     placeholder="+91 98765 43210"
                     value={settingsForm.phone}
                     onChange={(e) => setSettingsForm({ ...settingsForm, phone: e.target.value })}
-                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                   />
                   <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] mt-1">Displayed to customers across store for support calls</p>
                 </div>
@@ -1569,7 +1583,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     placeholder="yashigeneralstore@gmail.com"
                     value={settingsForm.email}
                     onChange={(e) => setSettingsForm({ ...settingsForm, email: e.target.value })}
-                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                   />
                   <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] mt-1">Customer support and official store inquiries</p>
                 </div>
@@ -1597,7 +1611,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     value={settingsForm.mapsUrl || ''}
                     onChange={(e) => setSettingsForm({ ...settingsForm, mapsUrl: e.target.value })}
                     placeholder="https://maps.app.goo.gl/..."
-                    className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-xs text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                    className="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-xs text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                   />
                   <a
                     href={settingsForm.mapsUrl || 'https://maps.app.goo.gl/36DwR1dGU2bfv7KD9'}
@@ -1697,7 +1711,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                       value={settingsForm.fast2smsApiKey || ''}
                       onChange={(e) => setSettingsForm({ ...settingsForm, fast2smsApiKey: e.target.value })}
                       placeholder="Paste your Fast2SMS authorization key..."
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                     />
                     <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] mt-1">
                       Supports instant Quick OTP route across India. Get an API key from <a href="https://www.fast2sms.com" target="_blank" rel="noreferrer" className="text-pine-700 dark:text-pine-400 font-bold underline">fast2sms.com</a>.
@@ -1714,7 +1728,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         value={settingsForm.twilioAccountSid || ''}
                         onChange={(e) => setSettingsForm({ ...settingsForm, twilioAccountSid: e.target.value })}
                         placeholder="ACxxxxxxxx..."
-                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                       />
                     </div>
                     <div>
@@ -1726,7 +1740,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         value={settingsForm.twilioAuthToken || ''}
                         onChange={(e) => setSettingsForm({ ...settingsForm, twilioAuthToken: e.target.value })}
                         placeholder="Twilio Auth Token..."
-                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                       />
                     </div>
                     <div>
@@ -1738,7 +1752,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         value={settingsForm.twilioPhoneNumber || ''}
                         onChange={(e) => setSettingsForm({ ...settingsForm, twilioPhoneNumber: e.target.value })}
                         placeholder="+1xxxxxxxxxx"
-                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                        className="w-full px-3 py-2 text-xs bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                       />
                     </div>
                   </div>
@@ -1769,7 +1783,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         localStorage.setItem('ygs_email_webhook_url', val);
                       }}
                       placeholder="https://script.google.com/macros/s/.../exec"
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                     />
                   </div>
 
@@ -1811,7 +1825,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                   <span>Real Google Sign-In (Google Identity Services OAuth)</span>
                 </h4>
                 <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mb-3 leading-relaxed">
-                  Enables real Google OAuth account chooser popup & One Tap on mobile/Chrome. When users tap 'Continue with Google', Google directly displays their phone accounts, authenticates them, and returns verified details.
+                  Enables real Google OAuth account chooser popup &amp; One Tap on web, and verifies native Android Google Sign-In.
                 </p>
 
                 <div className="p-3.5 bg-linen-50 dark:bg-[#17201C] rounded-2xl border border-linen-200 dark:border-[#2B3A32] space-y-3">
@@ -1828,76 +1842,17 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         localStorage.setItem('ygs_google_client_id', val);
                       }}
                       placeholder="e.g. 1234567890-abcdefg.apps.googleusercontent.com"
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                     />
                   </div>
 
                   <div className="p-2.5 bg-blue-50 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-900 text-[11px] text-blue-950 dark:text-blue-200 space-y-1">
-                    <p className="font-bold">Setup Instructions for debusahu.github.io:</p>
+                    <p className="font-bold">Setup Instructions for Web &amp; Android:</p>
                     <ol className="list-decimal list-inside space-y-0.5 text-[10px] text-blue-900 dark:text-blue-300">
                       <li>Go to Google Cloud Console (<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" className="underline font-bold">console.cloud.google.com/apis/credentials</a>)</li>
-                      <li>Click <strong>Create Credentials</strong> &gt; <strong>OAuth client ID</strong> &gt; Application type: <strong>Web application</strong></li>
-                      <li>Under <strong>Authorized JavaScript origins</strong>, add: <code>https://debusahu.github.io</code> and <code>http://localhost:3000</code></li>
-                      <li>Copy the generated Client ID and paste it above, then click <strong>Save Store Settings</strong></li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-
-              {/* Store Gmail Direct PDF Dispatch (Google Apps Script Webhook) */}
-              <div className="pt-4 border-t border-linen-100 dark:border-[#24302A]">
-                <h4 className="text-sm font-bold text-ink-900 dark:text-white mb-1 flex items-center gap-1.5">
-                  <Mail className="w-4 h-4 text-pine-700 dark:text-pine-400" />
-                  <span>Store Gmail Direct Dispatcher ({settingsForm.email || 'debusahu121@gmail.com'} with PDF Attachment)</span>
-                </h4>
-                <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mb-3 leading-relaxed">
-                  Sends customer bills and PDF invoices directly from your personal Store Gmail (<strong>{settingsForm.email || 'debusahu121@gmail.com'}</strong>) with the generated PDF attached, without using any third-party application.
-                </p>
-
-                <div className="p-3.5 bg-linen-50 dark:bg-[#17201C] rounded-2xl border border-linen-200 dark:border-[#2B3A32] space-y-3">
-                  <div>
-                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
-                      Google Apps Script Web App URL (Optional / Free)
-                    </label>
-                    <input
-                      type="url"
-                      value={settingsForm.emailWebhookUrl || ''}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setSettingsForm({ ...settingsForm, emailWebhookUrl: val });
-                        localStorage.setItem('ygs_email_webhook_url', val);
-                      }}
-                      placeholder="https://script.google.com/macros/s/.../exec"
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
-                    />
-                  </div>
-
-                  <div className="p-2.5 bg-pine-50 dark:bg-pine-950/40 rounded-xl border border-pine-200 dark:border-pine-900 text-[11px] text-pine-950 dark:text-pine-200 space-y-1">
-                    <p className="font-bold">1-Minute Setup Guide for Store Gmail:</p>
-                    <ol className="list-decimal list-inside space-y-0.5 text-[10px] text-pine-900 dark:text-pine-300">
-                      <li>Open <a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer" className="underline font-bold">script.google.com</a> signed in as <strong>{settingsForm.email || 'debusahu121@gmail.com'}</strong></li>
-                      <li>Click <strong>New project</strong> and paste this exact script:</li>
-                    </ol>
-                    <div className="bg-pine-900 text-slate-100 p-2 rounded-lg font-mono text-[9px] overflow-x-auto select-all">
-                      {`function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    var blob = Utilities.newBlob(Utilities.base64Decode(data.pdfBase64), 'application/pdf', data.filename || 'Invoice.pdf');
-    GmailApp.sendEmail(data.to, data.subject, data.body, {
-      name: 'Yashi General Store',
-      replyTo: '${settingsForm.email || 'debusahu121@gmail.com'}',
-      attachments: [blob]
-    });
-    return ContentService.createTextOutput(JSON.stringify({ success: true })).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ error: err.message })).setMimeType(ContentService.MimeType.JSON);
-  }
-}`}
-                    </div>
-                    <ol start={3} className="list-decimal list-inside space-y-0.5 text-[10px] text-pine-900 dark:text-pine-300">
-                      <li>Click <strong>Deploy &gt; New deployment</strong> &gt; Select type: <strong>Web app</strong></li>
-                      <li>Set <strong>Who has access: Anyone</strong> and click <strong>Deploy</strong></li>
-                      <li>Copy the Web App URL, paste it above, and click <strong>Save Store Settings</strong></li>
+                      <li>Web Client Authorized origins: <code>https://debusahu.github.io</code></li>
+                      <li>Android Client: package <code>com.yashigeneralstore.app</code> + your release SHA-1 fingerprint</li>
+                      <li>Paste the Web Client ID above and click <strong>Save Store Settings</strong></li>
                     </ol>
                   </div>
                 </div>
@@ -1992,7 +1947,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                       placeholder="Enter your current password"
                       value={selfPwdForm.currentPassword}
                       onChange={(e) => setSelfPwdForm({ ...selfPwdForm, currentPassword: e.target.value })}
-                      className="w-full pl-3.5 pr-10 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                      className="w-full pl-3.5 pr-10 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                     />
                     <button
                       type="button"
@@ -2018,7 +1973,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         placeholder="At least 4 characters"
                         value={selfPwdForm.newPassword}
                         onChange={(e) => setSelfPwdForm({ ...selfPwdForm, newPassword: e.target.value })}
-                        className="w-full pl-3.5 pr-10 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                        className="w-full pl-3.5 pr-10 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                       />
                       <button
                         type="button"
@@ -2042,7 +1997,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         placeholder="Repeat new password"
                         value={selfPwdForm.confirmPassword}
                         onChange={(e) => setSelfPwdForm({ ...selfPwdForm, confirmPassword: e.target.value })}
-                        className="w-full pl-3.5 pr-10 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                        className="w-full pl-3.5 pr-10 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                       />
                       <button
                         type="button"
@@ -2233,7 +2188,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                   placeholder="e.g. Fresh Tomatoes / Royal Basmati Rice"
                   value={productForm.name}
                   onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-                  className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500 focus:ring-2 focus:ring-pine-700"
+                  className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84] focus:ring-2 focus:ring-pine-700"
                 />
               </div>
 
@@ -2269,7 +2224,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     placeholder="35"
                     value={productForm.price}
                     onChange={(e) => setProductForm({ ...productForm, price: e.target.value })}
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500 focus:ring-2 focus:ring-pine-700"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84] focus:ring-2 focus:ring-pine-700"
                   />
                 </div>
               </div>
@@ -2285,7 +2240,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     placeholder="1 kg, 500g, 1 pc, pack"
                     value={productForm.unit}
                     onChange={(e) => setProductForm({ ...productForm, unit: e.target.value })}
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500 focus:ring-2 focus:ring-pine-700"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84] focus:ring-2 focus:ring-pine-700"
                   />
                 </div>
 
@@ -2298,7 +2253,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     min="0"
                     value={productForm.stock}
                     onChange={(e) => setProductForm({ ...productForm, stock: e.target.value })}
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500 focus:ring-2 focus:ring-pine-700"
+                    className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84] focus:ring-2 focus:ring-pine-700"
                   />
                 </div>
               </div>
@@ -2431,7 +2386,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                         setProductForm({ ...productForm, image: e.target.value });
                         setImagePreview(e.target.value);
                       }}
-                      className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500 focus:ring-2 focus:ring-pine-700"
+                      className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84] focus:ring-2 focus:ring-pine-700"
                     />
                     {productForm.image && (
                       <div className="flex items-center gap-2 p-2 bg-linen-50 dark:bg-[#1D2823] rounded-xl border border-linen-200 dark:border-[#2B3A32]">
@@ -2461,7 +2416,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                   placeholder="Short details about quality or origin..."
                   value={productForm.description}
                   onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                  className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500 focus:ring-2 focus:ring-pine-700"
+                  className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84] focus:ring-2 focus:ring-pine-700"
                 />
               </div>
 
@@ -2546,7 +2501,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                   placeholder="e.g. storemanager@gmail.com"
                   value={newAdminForm.email}
                   onChange={(e) => setNewAdminForm({ ...newAdminForm, email: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                 />
               </div>
 
@@ -2559,7 +2514,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                   placeholder="e.g. Store Manager Ravi"
                   value={newAdminForm.name}
                   onChange={(e) => setNewAdminForm({ ...newAdminForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                 />
               </div>
 
@@ -2643,7 +2598,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     placeholder="Enter new password (min 4 chars)"
                     value={resetPwdForm.newPassword}
                     onChange={(e) => setResetPwdForm({ ...resetPwdForm, newPassword: e.target.value })}
-                    className="w-full pl-3.5 pr-10 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                    className="w-full pl-3.5 pr-10 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                   />
                   <button
                     type="button"
@@ -2667,7 +2622,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     placeholder="Confirm new password"
                     value={resetPwdForm.confirmPassword}
                     onChange={(e) => setResetPwdForm({ ...resetPwdForm, confirmPassword: e.target.value })}
-                    className="w-full pl-3.5 pr-10 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500"
+                    className="w-full pl-3.5 pr-10 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 text-ink-900 dark:text-white placeholder:text-ink-400 dark:placeholder:text-[#7E8A84]"
                   />
                   <button
                     type="button"

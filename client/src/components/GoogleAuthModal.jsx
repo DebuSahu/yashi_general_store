@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ShieldCheck, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { api } from '../api';
+import { registerBackHandler } from '../utils/backHandler';
 import confetti from 'canvas-confetti';
 import { getUserFirstName } from '../utils/userHelper';
 
@@ -76,8 +77,19 @@ export default function GoogleAuthModal({
       return;
     }
 
+    const unregisterBack = registerBackHandler(() => {
+      if (pendingAdminUser) {
+        setPendingAdminUser(null);
+        setAdminPassword('');
+        setError('');
+        return true;
+      }
+      onClose?.();
+      return true;
+    });
+
     // Native Android app uses the native Google Account Picker — never render web GIS iframe
-    if (isNativeApp) return;
+    if (isNativeApp) return unregisterBack;
 
     const initGoogleGis = () => {
       if (typeof window !== 'undefined' && window.google?.accounts?.id) {
@@ -111,8 +123,11 @@ export default function GoogleAuthModal({
 
     initGoogleGis();
     const timer = setTimeout(initGoogleGis, 600);
-    return () => clearTimeout(timer);
-  }, [isOpen, googleClientId, theme, isNativeApp]);
+    return () => {
+      clearTimeout(timer);
+      unregisterBack();
+    };
+  }, [isOpen, googleClientId, theme, isNativeApp, pendingAdminUser]);
 
   if (!isOpen) return null;
 

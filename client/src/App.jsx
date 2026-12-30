@@ -56,6 +56,7 @@ import {
 import { downloadInvoicePdf } from './utils/pdfInvoiceGenerator';
 import FestivalHeroBanner from './components/FestivalHeroBanner';
 import InstallAppBanner, { useInstallPrompt } from './components/InstallAppBanner';
+import { registerBackHandler } from './utils/backHandler';
 import { Smartphone, Download } from 'lucide-react';
 
 export default function App() {
@@ -188,6 +189,60 @@ export default function App() {
       setInstallGuideOpen(true);
     }
   };
+
+  // Android hardware/gesture Back button: close topmost overlay or step back before exiting
+  useEffect(() => {
+    if (isAdminView) return; // AdminDashboard owns back navigation while active
+    return registerBackHandler(() => {
+      if (googleAuthModalOpen) { setGoogleAuthModalOpen(false); return true; }
+      if (authModalOpen) { setAuthModalOpen(false); return true; }
+      if (orderPlacedSuccess) { setOrderPlacedSuccess(null); return true; }
+      if (eligibilityModalOpen) { setEligibilityModalOpen(false); return true; }
+      if (installGuideOpen) { setInstallGuideOpen(false); return true; }
+      if (orderTrackerOpen) { setOrderTrackerOpen(false); setTargetTrackerOrder(null); return true; }
+      if (orderHistoryModalOpen) { setOrderHistoryModalOpen(false); return true; }
+      if (quickViewProduct) { setQuickViewProduct(null); return true; }
+      if (checkoutModalOpen) { setCheckoutModalOpen(false); return true; }
+      if (wishlistDrawerOpen) { setWishlistDrawerOpen(false); return true; }
+      if (cartDrawerOpen) { setCartDrawerOpen(false); return true; }
+      if (searchTerm.trim()) { setSearchTerm(''); return true; }
+      if (selectedCategory !== 'all' || selectedBrand !== 'all' || filterVegOnly || filterDealsOnly || filterInStockOnly || selectedPriceRange !== 'all') {
+        setSelectedCategory('all');
+        setSelectedBrand('all');
+        setFilterVegOnly(false);
+        setFilterDealsOnly(false);
+        setFilterInStockOnly(false);
+        setSelectedPriceRange('all');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return true;
+      }
+      if (window.scrollY > 300) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return true;
+      }
+      return false; // At root home -> native double-back exit prompt
+    });
+  }, [
+    isAdminView,
+    googleAuthModalOpen,
+    authModalOpen,
+    orderPlacedSuccess,
+    eligibilityModalOpen,
+    installGuideOpen,
+    orderTrackerOpen,
+    orderHistoryModalOpen,
+    quickViewProduct,
+    checkoutModalOpen,
+    wishlistDrawerOpen,
+    cartDrawerOpen,
+    searchTerm,
+    selectedCategory,
+    selectedBrand,
+    filterVegOnly,
+    filterDealsOnly,
+    filterInStockOnly,
+    selectedPriceRange
+  ]);
 
   // Sync cart & wishlist to localStorage
   useEffect(() => {

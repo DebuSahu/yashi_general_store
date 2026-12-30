@@ -21,6 +21,7 @@ import {
 import YGSLogo from './YGSLogo';
 import { GoogleGLogo } from './GoogleAuthModal';
 import { getUserFirstName } from '../utils/userHelper';
+import { registerBackHandler } from '../utils/backHandler';
 
 export default function Navbar({
   searchTerm,
@@ -53,6 +54,16 @@ export default function Navbar({
 
   const searchContainerRef = useRef(null);
   const accountMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen && !accountMenuOpen && !isSearchFocused) return;
+    return registerBackHandler(() => {
+      if (mobileMenuOpen) { setMobileMenuOpen(false); return true; }
+      if (accountMenuOpen) { setAccountMenuOpen(false); return true; }
+      if (isSearchFocused) { setIsSearchFocused(false); return true; }
+      return false;
+    });
+  }, [mobileMenuOpen, accountMenuOpen, isSearchFocused]);
 
   const userFirstName = user ? getUserFirstName(user) : '';
   const maxRadius = shopSettings?.maxDeliveryRadiusKm || 5;
