@@ -954,20 +954,33 @@ export default function App() {
         onApkDownload={handleApkDownload}
       />
 
-      {/* 3A. COMPACT MOBILE HERO CARD (<lg: lets users see Categories & Products immediately!) */}
+      {/* 3A. MOBILE FULL-BLEED EDITORIAL HERO (<lg: wide visual card with crisp overlay copy) */}
       <section className="lg:hidden px-3 pt-3 pb-2">
-        <div className="rounded-2xl bg-pine-800 dark:bg-[#15241D] text-linen-50 overflow-hidden grid grid-cols-12 items-stretch shadow-sm border border-pine-900/20 dark:border-[#24382F]">
-          <div className="col-span-7 p-4 pr-2 flex flex-col justify-between gap-2.5">
+        <div className="relative rounded-2xl overflow-hidden bg-pine-900 min-h-[224px] flex flex-col justify-between p-4 shadow-sm border border-pine-900/20 dark:border-[#24382F]">
+          <img
+            src="./images/hero_fresh.jpg"
+            alt="Fresh vegetables and groceries at Yashi General Store"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+            onError={(e) => {
+              e.currentTarget.src = './images/vegetables_showcase.jpg';
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#091812]/95 via-[#091812]/50 to-[#091812]/20" />
+
+          <div className="relative z-10 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#091812]/70 backdrop-blur-md border border-white/15 text-[10px] font-semibold text-harvest-200 tracking-wide">
+              <Clock className="w-3 h-3 text-harvest-400 shrink-0" />
+              <span>15–30 min · Free ≤{shopSettings?.maxDeliveryRadiusKm || 5} km</span>
+            </span>
+          </div>
+
+          <div className="relative z-10 pt-14 space-y-2.5">
             <div>
-              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-harvest-400 tracking-wide">
-                <Clock className="w-3 h-3" />
-                <span>15–30 min · Free ≤{shopSettings?.maxDeliveryRadiusKm || 5} km</span>
-              </span>
-              <h1 className="font-display text-[21px] font-semibold leading-[1.15] text-white mt-1">
+              <h1 className="font-display text-[24px] font-semibold leading-[1.12] text-white drop-shadow-sm">
                 Fresh groceries, delivered.
               </h1>
-              <p className="text-[11px] text-linen-200/80 mt-1">
-                Dairy, veggies, staples &amp; more · Min. ₹{shopSettings?.minOrderAmount || 100}
+              <p className="text-[11.5px] text-linen-100/90 mt-1">
+                Dairy, farm veggies, staples &amp; more · Min. ₹{shopSettings?.minOrderAmount || 100}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -977,7 +990,7 @@ export default function App() {
                   const el = document.getElementById('catalog-section');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="h-8 px-3.5 rounded-full bg-white text-pine-900 text-[11px] font-semibold inline-flex items-center gap-1 active:scale-95 transition-transform"
+                className="h-8 px-4 rounded-full bg-white text-pine-900 text-[11px] font-semibold inline-flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform"
               >
                 <span>Shop now</span>
                 <ArrowRight className="w-3 h-3" />
@@ -985,52 +998,69 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setEligibilityModalOpen(true)}
-                className="text-[11px] font-medium text-linen-100/90 underline underline-offset-2"
+                className="h-8 px-3 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white text-[11px] font-medium inline-flex items-center gap-1 active:scale-95 transition-transform"
               >
-                Zone
+                <MapPin className="w-3 h-3" />
+                <span>Check zone</span>
               </button>
             </div>
-          </div>
-          <div className="col-span-5 relative bg-pine-900">
-            <img
-              src="./images/hero_banner.jpg"
-              alt="Yashi General Store fresh groceries"
-              className="w-full h-full object-cover object-center"
-              onError={(e) => {
-                e.currentTarget.src =
-                  'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&auto=format&fit=crop&q=80';
-              }}
-            />
           </div>
         </div>
       </section>
 
-      {/* 3B. DESKTOP EDITORIAL HERO SECTION (lg+) */}
-      <section className="hidden lg:block max-w-7xl mx-auto w-full px-8 pt-10 pb-8">
-        <div className="grid grid-cols-12 gap-12 items-center">
-          {/* Left Copy */}
-          <div className="col-span-6 space-y-5">
+      {/* 3B. DESKTOP EDITORIAL HERO SECTION (lg+: wide left produce showcase + right copy) */}
+      <section className="hidden lg:block max-w-7xl mx-auto w-full px-8 pt-9 pb-8">
+        <div className="grid grid-cols-12 gap-10 xl:gap-12 items-center">
+          {/* Left Wide Framed Showcase Photo */}
+          <div className="col-span-7">
+            <div className="relative rounded-3xl overflow-hidden bg-linen-100 dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A] shadow-card aspect-[16/10]">
+              <img
+                src="./images/hero_fresh_desktop.jpg"
+                alt="Fresh produce and daily essentials at Yashi General Store"
+                className="w-full h-full object-cover object-center"
+                onError={(e) => {
+                  e.currentTarget.src = './images/vegetables_showcase.jpg';
+                }}
+              />
+              <div className="absolute bottom-4 right-4 bg-white/95 dark:bg-[#151E1A]/95 backdrop-blur-md rounded-2xl px-4 py-3 border border-linen-200/80 dark:border-[#28352F] shadow-sm flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-pine-50 dark:bg-pine-900/50 text-pine-700 dark:text-pine-300 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-ink-900 dark:text-linen-50">
+                    Restocked fresh every morning
+                  </p>
+                  <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] tabular-nums">
+                    {products.length}+ authentic items · Code <strong className="font-semibold text-harvest-600 dark:text-harvest-400">YASHI50</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Copy */}
+          <div className="col-span-5 space-y-5">
             <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-pine-700 dark:text-pine-400">
               <span className="w-6 h-px bg-pine-700 dark:bg-pine-400" />
               <span>Mirpur Cantt, Kanpur · Local Grocer</span>
             </p>
 
-            <h1 className="font-display text-[54px] font-semibold tracking-tight leading-[1.08] text-ink-900 dark:text-linen-50">
+            <h1 className="font-display text-[44px] xl:text-[50px] font-semibold tracking-tight leading-[1.08] text-ink-900 dark:text-linen-50">
               Fresh groceries, delivered calmly to your door.
             </h1>
 
-            <p className="text-base text-ink-500 dark:text-[#A3AEA8] leading-relaxed max-w-lg">
+            <p className="text-[15px] text-ink-500 dark:text-[#A3AEA8] leading-relaxed">
               Daily <strong className="font-semibold text-ink-700 dark:text-linen-200">Amul &amp; Namaste India</strong> dairy, farm-fresh vegetables, pantry staples, ice creams, and stationery — packed by your neighborhood store.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => {
                   const el = document.getElementById('catalog-section');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="h-12 px-6 rounded-full bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-all active:scale-[0.98]"
+                className="h-11 px-6 rounded-full bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-all active:scale-[0.98]"
               >
                 <span>Shop essentials</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1039,7 +1069,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setEligibilityModalOpen(true)}
-                className="h-12 px-5 rounded-full bg-white dark:bg-[#151E1A] hover:bg-linen-100 dark:hover:bg-[#1D2823] text-ink-900 dark:text-linen-50 border border-linen-200 dark:border-[#28352F] text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                className="h-11 px-5 rounded-full bg-white dark:bg-[#151E1A] hover:bg-linen-100 dark:hover:bg-[#1D2823] text-ink-900 dark:text-linen-50 border border-linen-200 dark:border-[#28352F] text-sm font-semibold inline-flex items-center gap-2 transition-colors"
               >
                 <MapPin className="w-4 h-4 text-pine-700 dark:text-pine-400" />
                 <span>Check {shopSettings?.maxDeliveryRadiusKm || 5} km zone</span>
@@ -1050,7 +1080,7 @@ export default function App() {
                   href={ANDROID_APK_URL}
                   download={ANDROID_APK_FILENAME}
                   onClick={handleApkDownload}
-                  className="h-12 px-5 rounded-full bg-harvest-500 hover:bg-harvest-600 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-all active:scale-[0.98]"
+                  className="h-11 px-5 rounded-full bg-harvest-500 hover:bg-harvest-600 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-all active:scale-[0.98]"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download App (APK)</span>
@@ -1071,34 +1101,6 @@ export default function App() {
                 <Star className="w-3.5 h-3.5 text-harvest-500 fill-harvest-500" />
                 <span>4.9 rated locally</span>
               </span>
-            </div>
-          </div>
-
-          {/* Right Framed Storefront Photo */}
-          <div className="col-span-6">
-            <div className="relative rounded-3xl overflow-hidden bg-linen-100 dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A] shadow-card aspect-[5/4]">
-              <img
-                src="./images/hero_banner.jpg"
-                alt="Fresh produce and groceries at Yashi General Store"
-                className="w-full h-full object-cover object-center"
-                onError={(e) => {
-                  e.currentTarget.src =
-                    'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=80';
-                }}
-              />
-              <div className="absolute bottom-4 left-4 bg-white/95 dark:bg-[#151E1A]/95 backdrop-blur-md rounded-2xl px-4 py-3 border border-linen-200/80 dark:border-[#28352F] shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-pine-50 dark:bg-pine-900/50 text-pine-700 dark:text-pine-300 flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-ink-900 dark:text-linen-50">
-                    Restocked fresh every morning
-                  </p>
-                  <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] tabular-nums">
-                    {products.length}+ authentic everyday items · Code <strong className="font-semibold text-harvest-600 dark:text-harvest-400">YASHI50</strong>
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
