@@ -958,14 +958,14 @@ export default function App() {
       <section className="lg:hidden px-3 pt-3 pb-2">
         <div className="relative rounded-2xl overflow-hidden bg-pine-900 min-h-[224px] flex flex-col justify-between p-4 shadow-sm border border-pine-900/20 dark:border-[#24382F]">
           <img
-            src="./images/hero_all_mobile.jpg"
+            src="./images/hero_store_mobile.jpg"
             alt="Vegetables, dairy, groceries, ice cream, stationery and household items at Yashi General Store"
             className="absolute inset-0 w-full h-full object-cover object-center"
             onError={(e) => {
               e.currentTarget.src = './images/vegetables_showcase.jpg';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#091812]/90 via-[#091812]/38 to-[#091812]/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#091812]/90 via-[#091812]/35 to-[#091812]/10" />
 
           <div className="relative z-10 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#091812]/70 backdrop-blur-md border border-white/15 text-[10px] font-semibold text-harvest-200 tracking-wide">
@@ -1013,9 +1013,9 @@ export default function App() {
         <div className="grid grid-cols-12 gap-10 xl:gap-12 items-center">
           {/* Left Wide Framed Showcase Photo */}
           <div className="col-span-7">
-            <div className="relative rounded-3xl overflow-hidden bg-[#0D241B] border border-linen-200 dark:border-[#24302A] shadow-card aspect-[16/9.5]">
+            <div className="relative rounded-3xl overflow-hidden bg-[#0D241B] border border-linen-200 dark:border-[#24302A] shadow-card aspect-[16/9]">
               <img
-                src="./images/hero_all_desktop.jpg"
+                src="./images/hero_store_desktop.jpg"
                 alt="Vegetables, dairy, groceries, ice cream, stationery and household essentials at Yashi General Store"
                 className="w-full h-full object-cover object-center"
                 onError={(e) => {
