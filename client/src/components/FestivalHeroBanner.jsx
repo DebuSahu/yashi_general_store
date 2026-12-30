@@ -150,3 +150,4 @@ export default function FestivalHeroBanner({ offer, onClaimOffer, onDismiss }) {
     </aside>
   );
 }
+
