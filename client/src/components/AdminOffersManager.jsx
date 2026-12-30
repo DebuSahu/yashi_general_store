@@ -24,6 +24,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { api } from '../api';
+import AppSelect from './AppSelect';
 
 export const FESTIVAL_PRESETS = [
   {
@@ -1025,18 +1026,20 @@ export default function AdminOffersManager({
                       <label className="block text-xs font-bold text-pine-900 dark:text-pine-200">
                         Select Target Category
                       </label>
-                      <select
+                      <AppSelect
                         value={form.targetCategory}
-                        onChange={(e) => setForm({ ...form, targetCategory: e.target.value })}
-                        className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-bold dark:text-white capitalize"
-                      >
-                        <option value="dairy">Dairy & Fresh Milk (Amul, Namaste India)</option>
-                        <option value="vegetables">Fresh Farm Vegetables</option>
-                        <option value="grocery">Flour, Rice, Dal & Cooking Oil</option>
-                        <option value="stationery">Stationery & Notebooks</option>
-                        <option value="icecream">Ice Cream & Desserts</option>
-                        <option value="general store">General Household Provisions</option>
-                      </select>
+                        onChange={(val) => setForm({ ...form, targetCategory: val })}
+                        label="Target category"
+                        options={[
+                          { value: 'dairy', label: 'Dairy & Fresh Milk (Amul, Namaste India)' },
+                          { value: 'vegetables', label: 'Fresh Farm Vegetables' },
+                          { value: 'grocery', label: 'Flour, Rice, Dal & Cooking Oil' },
+                          { value: 'stationery', label: 'Stationery & Notebooks' },
+                          { value: 'icecream', label: 'Ice Cream & Desserts' },
+                          { value: 'general store', label: 'General Household Provisions' }
+                        ]}
+                        className="px-3.5 py-2.5 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white"
+                      />
                     </div>
                   )}
 
@@ -1143,17 +1146,13 @@ export default function AdminOffersManager({
                     <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Festival Banner Theme
                     </label>
-                    <select
+                    <AppSelect
                       value={form.bannerTheme}
-                      onChange={(e) => setForm({ ...form, bannerTheme: e.target.value })}
-                      className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-bold dark:text-white"
-                    >
-                      {BANNER_THEMES.map(theme => (
-                        <option key={theme.id} value={theme.id}>
-                          {theme.label}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(val) => setForm({ ...form, bannerTheme: val })}
+                      label="Festival banner theme"
+                      options={BANNER_THEMES.map((t) => ({ value: t.id, label: t.label }))}
+                      className="px-3.5 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white"
+                    />
                   </div>
                 </div>
 

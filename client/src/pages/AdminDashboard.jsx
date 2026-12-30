@@ -49,6 +49,7 @@ import {
   Copy
 } from 'lucide-react';
 import YGSLogo from '../components/YGSLogo';
+import AppSelect from '../components/AppSelect';
 import { api } from '../api';
 import AdminOffersManager from '../components/AdminOffersManager';
 
@@ -998,19 +999,21 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
             
             {/* Filter and Refresh */}
             <div className="flex items-center justify-between flex-wrap gap-2">
-              {/* Mobile: Clean Dropdown Menu */}
+              {/* Mobile: Clean Themed Dropdown Menu */}
               <div className="sm:hidden flex-1 min-w-[140px]">
-                <select
+                <AppSelect
                   value={orderFilter}
-                  onChange={(e) => setOrderFilter(e.target.value)}
-                  className="w-full text-xs font-bold bg-white dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl px-3 py-2 text-ink-900 dark:text-linen-100 focus:ring-2 focus:ring-pine-700 cursor-pointer shadow-sm"
-                >
-                  <option value="all">All Orders</option>
-                  <option value="Pending">Pending</option>
-                  <option value="Accepted">Accepted</option>
-                  <option value="Out for Delivery">Out for Delivery</option>
-                  <option value="Delivered">Delivered</option>
-                </select>
+                  onChange={setOrderFilter}
+                  label="Filter orders"
+                  options={[
+                    { value: 'all', label: 'All Orders' },
+                    { value: 'Pending', label: 'Pending' },
+                    { value: 'Accepted', label: 'Accepted' },
+                    { value: 'Out for Delivery', label: 'Out for Delivery' },
+                    { value: 'Delivered', label: 'Delivered' }
+                  ]}
+                  className="text-xs font-semibold bg-white dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl px-3.5 py-2.5 text-ink-900 dark:text-linen-100 shadow-sm"
+                />
               </div>
 
               {/* Desktop: Button pills */}
@@ -1085,26 +1088,29 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                       {/* Status Update Dropdown */}
                       <div className="flex items-center space-x-2">
                         <span className="text-xs font-bold text-ink-500 dark:text-[#9CA6A1]">Update Status:</span>
-                        <select
+                        <AppSelect
+                          fullWidth={false}
                           value={order.status}
-                          onChange={(e) => handleStatusChange(order.id, e.target.value)}
-                          className={`text-xs font-bold px-3 py-2 rounded-xl border focus:ring-2 focus:ring-pine-700 ${
+                          onChange={(val) => handleStatusChange(order.id, val)}
+                          label={`Status for #${order.id}`}
+                          options={[
+                            { value: 'Pending', label: 'Pending' },
+                            { value: 'Accepted', label: 'Accepted' },
+                            { value: 'Packing', label: 'Packing' },
+                            { value: 'Out for Delivery', label: 'Out for Delivery' },
+                            { value: 'Delivered', label: 'Delivered' },
+                            { value: 'Cancelled', label: 'Cancelled' }
+                          ]}
+                          className={`text-xs font-semibold px-3 py-2 rounded-xl border min-w-[150px] ${
                             order.status === 'Pending'
-                              ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800'
+                              ? 'bg-harvest-50 dark:bg-[#231B15] text-harvest-700 dark:text-harvest-400 border-harvest-200 dark:border-[#4A3626]'
                               : order.status === 'Delivered'
-                              ? 'bg-green-100 dark:bg-green-950/60 text-green-900 dark:text-green-200 border-green-300 dark:border-green-800'
+                              ? 'bg-pine-50 dark:bg-[#14231D] text-pine-800 dark:text-pine-300 border-pine-200 dark:border-[#244034]'
                               : order.status === 'Out for Delivery'
-                              ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 border-blue-300 dark:border-blue-800'
+                              ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-200 border-blue-200 dark:border-blue-800'
                               : 'bg-linen-100 dark:bg-[#1D2823] text-ink-900 dark:text-white border-linen-300 dark:border-[#2B3A32]'
                           }`}
-                        >
-                          <option value="Pending">Pending</option>
-                          <option value="Accepted">Accepted</option>
-                          <option value="Packing">Packing</option>
-                          <option value="Out for Delivery">Out for Delivery</option>
-                          <option value="Delivered">Delivered</option>
-                          <option value="Cancelled">Cancelled</option>
-                        </select>
+                        />
                       </div>
                     </div>
 
@@ -1200,19 +1206,21 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
             <div className="flex items-center justify-between flex-wrap gap-2">
               {/* Mobile: Category Select Dropdown */}
               <div className="sm:hidden flex-1 min-w-[140px]">
-                <select
+                <AppSelect
                   value={productCategoryFilter}
-                  onChange={(e) => setProductCategoryFilter(e.target.value)}
-                  className="w-full text-xs font-bold bg-white dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl px-3 py-2 text-ink-900 dark:text-linen-100 focus:ring-2 focus:ring-pine-700 cursor-pointer shadow-sm"
-                >
-                  <option value="all">All Categories</option>
-                  <option value="dairy">Dairy Products</option>
-                  <option value="icecream">Ice Cream</option>
-                  <option value="vegetables">Vegetables</option>
-                  <option value="grocery">Grocery</option>
-                  <option value="stationery">Stationery</option>
-                  <option value="general store">General Store</option>
-                </select>
+                  onChange={setProductCategoryFilter}
+                  label="Filter category"
+                  options={[
+                    { value: 'all', label: 'All Categories' },
+                    { value: 'dairy', label: 'Dairy Products' },
+                    { value: 'icecream', label: 'Ice Cream' },
+                    { value: 'vegetables', label: 'Vegetables' },
+                    { value: 'grocery', label: 'Grocery' },
+                    { value: 'stationery', label: 'Stationery' },
+                    { value: 'general store', label: 'General Store' }
+                  ]}
+                  className="text-xs font-semibold bg-white dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl px-3.5 py-2.5 text-ink-900 dark:text-linen-100 shadow-sm"
+                />
               </div>
 
               {/* Desktop: Horizontal Pill Bar */}
@@ -2234,18 +2242,20 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                   <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                     Category *
                   </label>
-                  <select
+                  <AppSelect
                     value={productForm.category}
-                    onChange={(e) => setProductForm({ ...productForm, category: e.target.value })}
-                    className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl capitalize font-semibold text-ink-900 dark:text-white focus:ring-2 focus:ring-pine-700"
-                  >
-                    <option value="dairy" className="bg-white dark:bg-[#1D2823] text-ink-900 dark:text-white">Dairy Products</option>
-                    <option value="icecream" className="bg-white dark:bg-[#1D2823] text-ink-900 dark:text-white">Ice Cream</option>
-                    <option value="vegetables" className="bg-white dark:bg-[#1D2823] text-ink-900 dark:text-white">Vegetables</option>
-                    <option value="grocery" className="bg-white dark:bg-[#1D2823] text-ink-900 dark:text-white">Grocery</option>
-                    <option value="stationery" className="bg-white dark:bg-[#1D2823] text-ink-900 dark:text-white">Stationery</option>
-                    <option value="general store" className="bg-white dark:bg-[#1D2823] text-ink-900 dark:text-white">General Store</option>
-                  </select>
+                    onChange={(val) => setProductForm({ ...productForm, category: val })}
+                    label="Product category"
+                    options={[
+                      { value: 'dairy', label: 'Dairy Products' },
+                      { value: 'icecream', label: 'Ice Cream' },
+                      { value: 'vegetables', label: 'Vegetables' },
+                      { value: 'grocery', label: 'Grocery' },
+                      { value: 'stationery', label: 'Stationery' },
+                      { value: 'general store', label: 'General Store' }
+                    ]}
+                    className="px-3 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white"
+                  />
                 </div>
 
                 <div>
@@ -2557,14 +2567,16 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                 <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                   Admin Privileges
                 </label>
-                <select
+                <AppSelect
                   value={newAdminForm.role}
-                  onChange={(e) => setNewAdminForm({ ...newAdminForm, role: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-bold text-ink-900 dark:text-white"
-                >
-                  <option value="admin" className="bg-white dark:bg-[#1D2823] text-ink-900 dark:text-white">Store Admin (Manage Orders & Products)</option>
-                  <option value="superadmin" className="bg-white dark:bg-[#1D2823] text-ink-900 dark:text-white">Super Admin (Full Access to Store & Settings)</option>
-                </select>
+                  onChange={(val) => setNewAdminForm({ ...newAdminForm, role: val })}
+                  label="Admin privileges"
+                  options={[
+                    { value: 'admin', label: 'Store Admin (Orders & Products)' },
+                    { value: 'superadmin', label: 'Super Admin (Full Access)' }
+                  ]}
+                  className="px-3.5 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white"
+                />
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-linen-100 dark:border-[#24302A]">

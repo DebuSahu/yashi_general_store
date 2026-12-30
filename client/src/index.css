@@ -146,19 +146,13 @@ html.dark {
   animation: drawer-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Universal Dark Mode Enhancements for native controls */
-.dark select option {
-  background-color: #151E1A;
-  color: #F2F1EC;
-}
-
+/* Keep native form controls readable without forcing white text on light system dialogs */
 .dark input::placeholder,
 .dark textarea::placeholder {
   color: #7E8A84;
 }
 
 .dark input,
-.dark select,
 .dark textarea {
   color-scheme: dark;
 }

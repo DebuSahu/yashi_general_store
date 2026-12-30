@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { SlidersHorizontal, ArrowUpDown, Grid, List, RotateCcw, X, Check } from 'lucide-react';
+import AppSelect from './AppSelect';
 
 export default function SortFilterToolbar({
   sortBy,
@@ -127,46 +128,36 @@ export default function SortFilterToolbar({
 
           <div className="flex items-center gap-2 flex-wrap">
             {availableBrands.length > 0 && (
-              <select
+              <AppSelect
+                fullWidth={false}
                 value={selectedBrand}
-                onChange={(e) => setSelectedBrand(e.target.value)}
-                aria-label="Filter by brand"
-                className="h-8 text-xs font-medium bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full px-3 text-ink-700 dark:text-linen-200 focus:outline-none focus:border-pine-600 cursor-pointer"
-              >
-                <option value="all">All brands</option>
-                {availableBrands.map((b) => (
-                  <option key={b} value={b}>{b}</option>
-                ))}
-              </select>
+                onChange={setSelectedBrand}
+                label="Filter by brand"
+                options={[
+                  { value: 'all', label: 'All brands' },
+                  ...availableBrands.map((b) => ({ value: b, label: b }))
+                ]}
+                className="h-8 text-xs font-medium bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full px-3 text-ink-700 dark:text-linen-200"
+              />
             )}
 
-            <div className="inline-flex items-center h-8 bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full pl-3 pr-2 gap-1">
-              <SlidersHorizontal className="w-3 h-3 text-ink-400 shrink-0" />
-              <select
-                value={selectedPriceRange}
-                onChange={(e) => setSelectedPriceRange(e.target.value)}
-                aria-label="Filter by price"
-                className="text-xs font-medium bg-transparent text-ink-700 dark:text-linen-200 focus:outline-none cursor-pointer"
-              >
-                {priceRanges.map((r) => (
-                  <option key={r.id} value={r.id}>{r.label}</option>
-                ))}
-              </select>
-            </div>
+            <AppSelect
+              fullWidth={false}
+              value={selectedPriceRange}
+              onChange={setSelectedPriceRange}
+              label="Filter by price"
+              options={priceRanges.map((r) => ({ value: r.id, label: r.label }))}
+              className="h-8 text-xs font-medium bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full px-3 text-ink-700 dark:text-linen-200"
+            />
 
-            <div className="inline-flex items-center h-8 bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full pl-3 pr-2 gap-1">
-              <ArrowUpDown className="w-3 h-3 text-ink-400 shrink-0" />
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                aria-label="Sort products"
-                className="text-xs font-medium bg-transparent text-ink-700 dark:text-linen-200 focus:outline-none cursor-pointer"
-              >
-                {sortOptions.map((o) => (
-                  <option key={o.id} value={o.id}>{o.label}</option>
-                ))}
-              </select>
-            </div>
+            <AppSelect
+              fullWidth={false}
+              value={sortBy}
+              onChange={setSortBy}
+              label="Sort products"
+              options={sortOptions.map((o) => ({ value: o.id, label: o.label }))}
+              className="h-8 text-xs font-medium bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full px-3 text-ink-700 dark:text-linen-200"
+            />
 
             <div className="inline-flex items-center bg-linen-100 dark:bg-[#1D2823] p-0.5 rounded-full">
               <button
