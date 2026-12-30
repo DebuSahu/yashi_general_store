@@ -114,6 +114,7 @@ router.put('/:id', authenticateAdmin, (req, res) => {
     ...existing,
     ...payload,
     id: existing.id,
+    createdAt: existing.createdAt,
     title: payload.title !== undefined ? payload.title.trim() : existing.title,
     tagline: payload.tagline !== undefined ? payload.tagline.trim() : existing.tagline,
     code: payload.code !== undefined ? (payload.code || '').trim().toUpperCase() : existing.code,

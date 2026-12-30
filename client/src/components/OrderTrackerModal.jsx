@@ -92,10 +92,21 @@ export default function OrderTrackerModal({
       setSearchQuery(user.email);
       fetchOrders(user.email);
     } else {
-      // Check local storage order history
+      // Merge local order history & store orders so Admin status updates appear immediately
       try {
-        const local = JSON.parse(localStorage.getItem('gs_order_history') || '[]');
-        if (local && local.length > 0) {
+        const history = JSON.parse(localStorage.getItem('gs_order_history') || '[]');
+        const storeOrders = JSON.parse(localStorage.getItem('ygs_orders') || '[]');
+        const byId = new Map();
+        for (const o of [...(Array.isArray(history) ? history : []), ...(Array.isArray(storeOrders) ? storeOrders : [])]) {
+          if (!o || !o.id) continue;
+          const k = String(o.id);
+          const ex = byId.get(k);
+          const tsN = new Date(o.updatedAt || o.createdAt || o.placedAt || 0).getTime() || 0;
+          const tsO = ex ? (new Date(ex.updatedAt || ex.createdAt || ex.placedAt || 0).getTime() || 0) : -1;
+          if (!ex || tsN >= tsO) byId.set(k, ex ? { ...ex, ...o } : o);
+        }
+        const local = Array.from(byId.values());
+        if (local.length > 0) {
           setOrders(local);
           setSearched(true);
         } else {

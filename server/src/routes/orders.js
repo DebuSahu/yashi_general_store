@@ -76,7 +76,7 @@ router.post('/', (req, res) => {
     const price = product ? product.price : (Number(item.price) || 0);
     const name = product ? product.name : (item.name || 'Store Product');
     const unit = product ? product.unit : (item.unit || 'piece');
-    const qty = Number(item.quantity) || 1;
+    const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
     totalAmount += price * qty;
 
     orderItems.push({
@@ -104,7 +104,7 @@ router.post('/', (req, res) => {
   for (const item of items) {
     const product = (db.products || []).find(p => String(p.id) === String(item.id || item.productId));
     if (product && product.stock !== undefined) {
-      const qty = Number(item.quantity) || 1;
+      const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
       product.stock = Math.max(0, product.stock - qty);
       if (product.stock === 0) product.inStock = false;
     }
@@ -198,11 +198,11 @@ router.post('/:id/send-receipt', async (req, res) => {
 
 // 2. Get Orders (Admin sees all, or User filters by email, phone, or orderId)
 router.get('/', (req, res) => {
-  const { phone, email, query, status } = req.query;
+  const { phone, email, orderId, query, status } = req.query;
   const db = getDatabase();
   let orders = db.orders || [];
 
-  const q = (query || email || '').trim().toLowerCase();
+  const q = (query || orderId || email || '').trim().toLowerCase();
   if (q) {
     if (q.includes('@')) {
       orders = orders.filter(o => (o.customerEmail || '').toLowerCase() === q);

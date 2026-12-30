@@ -45,9 +45,10 @@ router.post('/admin-login', async (req, res) => {
     return res.status(401).json({ error: 'Invalid admin username or password' });
   }
 
-  // Verify password (supports hashed or fallback admin123)
-  const isMatch = (password === 'admin123' && targetAdmin.username === 'admin') 
-    || (targetAdmin.passwordHash ? await bcrypt.compare(password, targetAdmin.passwordHash).catch(() => false) : false);
+  // Verify password (accept default admin123 only if no custom password hash is set)
+  const isMatch = targetAdmin.passwordHash
+    ? await bcrypt.compare(password, targetAdmin.passwordHash).catch(() => false)
+    : (password === 'admin123' && targetAdmin.username === 'admin');
 
   if (!isMatch) {
     return res.status(401).json({ error: 'Invalid admin username or password' });
@@ -191,8 +192,9 @@ router.put('/change-password', authenticateAdmin, async (req, res) => {
     }
 
     // Verify current password
-    const isMatch = (currentPassword === 'admin123' && currentAdmin.username === 'admin')
-      || (currentAdmin.passwordHash ? await bcrypt.compare(currentPassword, currentAdmin.passwordHash).catch(() => false) : false);
+    const isMatch = currentAdmin.passwordHash
+      ? await bcrypt.compare(currentPassword, currentAdmin.passwordHash).catch(() => false)
+      : (currentPassword === 'admin123');
 
     if (!isMatch) {
       return res.status(400).json({ error: 'Current password is incorrect' });
@@ -429,9 +431,13 @@ router.post('/google', async (req, res) => {
       });
     }
 
-    const isMatch = (adminPassword === 'admin123')
-      || (matchedAdmin?.passwordHash ? await bcrypt.compare(adminPassword, matchedAdmin.passwordHash).catch(() => false) : false)
-      || (matchedAdmin?.password && matchedAdmin.password === adminPassword);
+    const hasCustomPwd = Boolean(matchedAdmin?.passwordHash || matchedAdmin?.password);
+    const isMatch = hasCustomPwd
+      ? (
+          (matchedAdmin?.passwordHash ? await bcrypt.compare(adminPassword, matchedAdmin.passwordHash).catch(() => false) : false) ||
+          (matchedAdmin?.password && matchedAdmin.password === adminPassword)
+        )
+      : (adminPassword === 'admin123');
 
     if (!isMatch) {
       return res.status(401).json({

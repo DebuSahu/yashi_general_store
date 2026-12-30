@@ -37,9 +37,80 @@ function getLocalStore(key, defaultValue) {
 function setLocalStore(key, value) {
   try {
     localStorage.setItem(`ygs_${key}`, JSON.stringify(value));
+    return { ok: true };
   } catch (e) {
     console.warn('LocalStorage error:', e);
+    const isQuota = e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014);
+    return {
+      ok: false,
+      error: isQuota
+        ? 'Device storage is full. Please use a smaller photo or a Web URL.'
+        : 'Could not save changes to device storage.'
+    };
   }
+}
+
+function readRawJson(key, fallback = []) {
+  try {
+    const val = localStorage.getItem(key);
+    return val ? JSON.parse(val) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeRawJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return { ok: true };
+  } catch (e) {
+    console.warn('LocalStorage error:', e);
+    return { ok: false, error: 'Could not save order history to device storage.' };
+  }
+}
+
+function canonicalCategory(cat) {
+  if (!cat) return '';
+  const clean = String(cat).toLowerCase().replace(/[\s-_]+/g, '');
+  if (clean === 'dairy' || clean === 'dairyproducts' || clean === 'diairy') return 'dairy';
+  if (clean === 'icecream' || clean === 'icecreams' || clean === 'ice') return 'icecream';
+  if (clean === 'vegetable' || clean === 'vegetables' || clean === 'veggies') return 'vegetables';
+  if (clean === 'grocery' || clean === 'groceries') return 'grocery';
+  if (clean === 'stationery' || clean === 'stationary' || clean === 'stationaries') return 'stationery';
+  if (clean === 'generalstore' || clean === 'general') return 'general store';
+  return String(cat).toLowerCase().trim();
+}
+
+function orderTimestamp(o) {
+  const raw = o?.updatedAt || o?.createdAt || o?.placedAt || 0;
+  const ts = new Date(raw).getTime();
+  return Number.isFinite(ts) ? ts : 0;
+}
+
+function mergeOrdersById(...lists) {
+  const byId = new Map();
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const o of list) {
+      if (!o || !o.id) continue;
+      const key = String(o.id);
+      const existing = byId.get(key);
+      if (!existing || orderTimestamp(o) > orderTimestamp(existing)) {
+        byId.set(key, existing ? { ...existing, ...o } : o);
+      }
+    }
+  }
+  return Array.from(byId.values()).sort((a, b) => orderTimestamp(b) - orderTimestamp(a));
+}
+
+async function readHttpError(res, fallback) {
+  try {
+    const data = await res.json();
+    if (data && data.error) return data.error;
+  } catch {
+    // ignore JSON parse failure
+  }
+  return `${fallback} (HTTP ${res.status})`;
 }
 
 const CURRENT_CATALOG_VERSION = 'v5_73_ai_products';
@@ -50,8 +121,8 @@ function initLocalData() {
   const currentVersion = getLocalStore('catalog_version', null);
   const existingProducts = getLocalStore('products', null);
 
-  // Auto-upgrade catalog if version changed or missing
-  if (currentVersion !== CURRENT_CATALOG_VERSION || !existingProducts || !Array.isArray(existingProducts) || existingProducts.length < (defaultData.products || []).length) {
+  // Only seed catalog when missing or version changes (never wipe admin deletions/edits!)
+  if (currentVersion !== CURRENT_CATALOG_VERSION || !Array.isArray(existingProducts)) {
     setLocalStore('products', defaultData.products || []);
     setLocalStore('catalog_version', CURRENT_CATALOG_VERSION);
   }
@@ -77,19 +148,27 @@ function initLocalData() {
       email: (existingSettings && existingSettings.email && existingSettings.email !== 'contact@yashigeneralstore.com')
         ? existingSettings.email
         : 'debusahu121@gmail.com',
-      emailWebhookUrl: configuredWebhook,
-      emailDeploymentId: configuredDeploymentId
+      emailWebhookUrl: existingSettings?.emailWebhookUrl || configuredWebhook,
+      emailDeploymentId: existingSettings?.emailDeploymentId || configuredDeploymentId
     });
-    localStorage.setItem('ygs_email_webhook_url', configuredWebhook);
+    try {
+      if (!localStorage.getItem('ygs_email_webhook_url')) {
+        localStorage.setItem('ygs_email_webhook_url', configuredWebhook);
+      }
+    } catch {}
     setLocalStore('settings_version', CURRENT_SETTINGS_VERSION);
   }
-  if (!getLocalStore('orders', null)) {
+  if (!Array.isArray(getLocalStore('orders', null))) {
     setLocalStore('orders', []);
   }
-  // Initialize offers
-  let localOffers = getLocalStore('offers', null);
-  if (!localOffers || !Array.isArray(localOffers) || localOffers.length === 0) {
+  // Initialize offers once (never resurrect offers if admin intentionally deleted them all)
+  const offersInitialized = getLocalStore('offers_initialized', false);
+  const localOffers = getLocalStore('offers', null);
+  if (!offersInitialized && (!Array.isArray(localOffers) || localOffers.length === 0)) {
     setLocalStore('offers', defaultData.offers || []);
+    setLocalStore('offers_initialized', true);
+  } else if (!offersInitialized) {
+    setLocalStore('offers_initialized', true);
   }
   const primaryOwnerEmail = 'debusahu121@gmail.com';
   let admins = getLocalStore('admins', null);
@@ -176,14 +255,21 @@ export const api = {
       acronym: settings.acronym || 'YGS',
       tagline: settings.tagline || 'Your Daily Grocery, Fresh Vegetables, Amul & Namaste India Dairy & Household Essentials',
       phone: settings.phone || '+91 98765 43210',
-      email: settings.email || 'contact@yashigeneralstore.com',
+      email: settings.email || 'debusahu121@gmail.com',
       address: settings.address || '510, Elliot Lane, Near Water Tank, Mirpur Cantonment, Kanpur, Uttar Pradesh - 208004',
-      latitude: settings.latitude || 26.4519124,
-      longitude: settings.longitude || 80.3537057,
+      latitude: Number(settings.latitude) || 26.4519124,
+      longitude: Number(settings.longitude) || 80.3537057,
       mapsUrl: settings.mapsUrl || 'https://maps.app.goo.gl/36DwR1dGU2bfv7KD9',
-      maxDeliveryRadiusKm: settings.maxDeliveryRadiusKm || 5,
-      minOrderAmount: settings.minOrderAmount || 100,
-      deliveryFee: settings.deliveryFee || 0,
+      maxDeliveryRadiusKm: Number(settings.maxDeliveryRadiusKm) || 5,
+      minOrderAmount: settings.minOrderAmount !== undefined ? Number(settings.minOrderAmount) : 100,
+      deliveryFee: Number(settings.deliveryFee) || 0,
+      googleClientId: settings.googleClientId || (() => { try { return localStorage.getItem('ygs_google_client_id') || ''; } catch { return ''; } })(),
+      emailWebhookUrl: settings.emailWebhookUrl || (() => { try { return localStorage.getItem('ygs_email_webhook_url') || ''; } catch { return ''; } })(),
+      emailDeploymentId: settings.emailDeploymentId || '',
+      fast2smsApiKey: settings.fast2smsApiKey || '',
+      twilioAccountSid: settings.twilioAccountSid || '',
+      twilioAuthToken: settings.twilioAuthToken || '',
+      twilioPhoneNumber: settings.twilioPhoneNumber || '',
       userLocation: lat && lon ? { latitude: parseFloat(lat), longitude: parseFloat(lon) } : null,
       distanceKm,
       withinDeliveryRadius
@@ -207,14 +293,28 @@ export const api = {
           body: JSON.stringify(settingsData)
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to update settings') };
       } catch (err) {
         console.warn('Falling back to local settings update:', err.message);
       }
     }
 
-    const current = getLocalStore('settings', defaultData.settings);
-    const updated = { ...current, ...settingsData };
-    setLocalStore('settings', updated);
+    const current = getLocalStore('settings', defaultData.settings || {});
+    const updated = {
+      ...current,
+      ...settingsData,
+      latitude: settingsData.latitude !== undefined ? (parseFloat(settingsData.latitude) || current.latitude || 26.4519124) : current.latitude,
+      longitude: settingsData.longitude !== undefined ? (parseFloat(settingsData.longitude) || current.longitude || 80.3537057) : current.longitude,
+      maxDeliveryRadiusKm: settingsData.maxDeliveryRadiusKm !== undefined ? Math.max(0.5, parseFloat(settingsData.maxDeliveryRadiusKm) || 5) : current.maxDeliveryRadiusKm,
+      minOrderAmount: settingsData.minOrderAmount !== undefined ? Math.max(0, parseFloat(settingsData.minOrderAmount) || 0) : current.minOrderAmount,
+      updatedAt: new Date().toISOString()
+    };
+    const saved = setLocalStore('settings', updated);
+    if (!saved.ok) return { success: false, error: saved.error };
+    try {
+      if (updated.googleClientId !== undefined) localStorage.setItem('ygs_google_client_id', updated.googleClientId || '');
+      if (updated.emailWebhookUrl !== undefined) localStorage.setItem('ygs_email_webhook_url', updated.emailWebhookUrl || '');
+    } catch {}
     return { success: true, message: 'Store settings updated successfully', settings: updated };
   },
 
@@ -263,6 +363,11 @@ export const api = {
   },
 
   addProduct: async (productData, token) => {
+    const parsedPrice = Number(productData.price);
+    if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
+      return { success: false, error: 'Please enter a valid price greater than 0.' };
+    }
+
     if (API_BASE) {
       try {
         const res = await fetch(`${API_BASE}/products`, {
@@ -274,26 +379,50 @@ export const api = {
           body: JSON.stringify(productData)
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to add product') };
       } catch (err) {
         console.warn('Falling back to local product creation:', err.message);
       }
     }
 
-    const products = getLocalStore('products', defaultData.products || []);
+    const stored = getLocalStore('products', defaultData.products || []);
+    const products = Array.isArray(stored) ? [...stored] : [];
+    const parsedStock = productData.stock !== undefined && productData.stock !== ''
+      ? Math.max(0, parseInt(productData.stock, 10) || 0)
+      : 50;
     const newProduct = {
       ...productData,
       id: `prod-${Date.now()}`,
-      inStock: productData.inStock !== false
+      name: (productData.name || '').trim(),
+      category: canonicalCategory(productData.category || 'general store'),
+      price: parsedPrice,
+      mrp: productData.mrp !== undefined ? Math.max(parsedPrice, Number(productData.mrp) || parsedPrice) : parsedPrice,
+      unit: (productData.unit || '1 pc').trim(),
+      stock: parsedStock,
+      description: (productData.description || '').trim(),
+      image: (productData.image || '').trim(),
+      inStock: productData.inStock !== undefined ? Boolean(productData.inStock) : parsedStock > 0
     };
     products.unshift(newProduct);
-    setLocalStore('products', products);
-    return newProduct;
+    const saved = setLocalStore('products', products);
+    if (!saved.ok) return { success: false, error: saved.error };
+    return { success: true, message: 'Product added to catalog!', product: newProduct };
   },
 
   updateProduct: async (id, productData, token) => {
+    if (id === undefined || id === null || id === '') {
+      return { success: false, error: 'Missing product ID.' };
+    }
+    if (productData.price !== undefined) {
+      const pVal = Number(productData.price);
+      if (!Number.isFinite(pVal) || pVal <= 0) {
+        return { success: false, error: 'Please enter a valid price greater than 0.' };
+      }
+    }
+
     if (API_BASE) {
       try {
-        const res = await fetch(`${API_BASE}/products/${id}`, {
+        const res = await fetch(`${API_BASE}/products/${encodeURIComponent(id)}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -302,37 +431,70 @@ export const api = {
           body: JSON.stringify(productData)
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to update product') };
       } catch (err) {
         console.warn('Falling back to local product update:', err.message);
       }
     }
 
-    const products = getLocalStore('products', defaultData.products || []);
-    const index = products.findIndex(p => p.id === id);
-    if (index !== -1) {
-      products[index] = { ...products[index], ...productData };
-      setLocalStore('products', products);
-      return products[index];
+    const stored = getLocalStore('products', defaultData.products || []);
+    const products = Array.isArray(stored) ? [...stored] : [];
+    const index = products.findIndex(p => String(p.id) === String(id));
+    if (index === -1) {
+      return { success: false, error: 'Product not found in catalog.' };
     }
-    return productData;
+
+    const current = products[index];
+    const nextPrice = productData.price !== undefined ? Number(productData.price) : current.price;
+    const nextStock = productData.stock !== undefined && productData.stock !== ''
+      ? Math.max(0, parseInt(productData.stock, 10) || 0)
+      : current.stock;
+    const nextMrp = productData.mrp !== undefined
+      ? Math.max(nextPrice, Number(productData.mrp) || nextPrice)
+      : (current.mrp !== undefined && Number(current.mrp) < nextPrice ? nextPrice : current.mrp);
+
+    const updated = {
+      ...current,
+      ...productData,
+      id: current.id,
+      name: productData.name !== undefined ? String(productData.name).trim() : current.name,
+      category: productData.category !== undefined ? canonicalCategory(productData.category) : current.category,
+      price: nextPrice,
+      ...(nextMrp !== undefined ? { mrp: nextMrp } : {}),
+      unit: productData.unit !== undefined ? String(productData.unit).trim() : current.unit,
+      stock: nextStock,
+      description: productData.description !== undefined ? String(productData.description).trim() : current.description,
+      image: productData.image !== undefined ? String(productData.image).trim() : current.image,
+      inStock: productData.inStock !== undefined ? Boolean(productData.inStock) : (productData.stock !== undefined ? nextStock > 0 : current.inStock)
+    };
+    products[index] = updated;
+    const saved = setLocalStore('products', products);
+    if (!saved.ok) return { success: false, error: saved.error };
+    return { success: true, message: 'Product updated successfully', product: updated };
   },
 
   deleteProduct: async (id, token) => {
     if (API_BASE) {
       try {
-        const res = await fetch(`${API_BASE}/products/${id}`, {
+        const res = await fetch(`${API_BASE}/products/${encodeURIComponent(id)}`, {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to delete product') };
       } catch (err) {
         console.warn('Falling back to local product deletion:', err.message);
       }
     }
 
-    let products = getLocalStore('products', defaultData.products || []);
-    products = products.filter(p => p.id !== id);
-    setLocalStore('products', products);
+    const stored = getLocalStore('products', defaultData.products || []);
+    const products = Array.isArray(stored) ? stored : [];
+    const next = products.filter(p => String(p.id) !== String(id));
+    if (next.length === products.length) {
+      return { success: false, error: 'Product not found in catalog.' };
+    }
+    const saved = setLocalStore('products', next);
+    if (!saved.ok) return { success: false, error: saved.error };
     return { success: true, message: 'Product removed' };
   },
 
@@ -349,6 +511,7 @@ export const api = {
           body: JSON.stringify({ image: imageBase64, filename })
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to upload image') };
       } catch (err) {
         console.warn('Falling back to base64 image representation:', err.message);
       }
@@ -356,7 +519,7 @@ export const api = {
 
     return {
       success: true,
-      message: 'Photo uploaded to local storage successfully',
+      message: 'Photo ready for local storage',
       url: imageBase64
     };
   },
@@ -479,7 +642,7 @@ export const api = {
         (a.username && a.username.toLowerCase() === cleanEmail)
       );
 
-      const expectedPassword = match?.password || 'admin123';
+      const hasCustomPwd = Boolean(match?.password);
 
       if (!adminPassword) {
         return {
@@ -489,7 +652,7 @@ export const api = {
         };
       }
 
-      if (adminPassword !== expectedPassword && adminPassword !== 'admin123') {
+      if (hasCustomPwd ? (adminPassword !== match.password) : (adminPassword !== 'admin123')) {
         return {
           success: false,
           error: 'Incorrect Admin Password. Access denied.'
@@ -536,16 +699,21 @@ export const api = {
     }
 
     const admins = getLocalStore('admins', []);
-    const match = admins.find(a => a.username.toLowerCase() === username.trim().toLowerCase());
-    if (match && (match.password === password || (username === 'admin' && password === 'admin123'))) {
+    const cleanUser = String(username || '').trim().toLowerCase();
+    const match = admins.find(a =>
+      ((a.username || '').toLowerCase() === cleanUser) ||
+      ((a.email || '').toLowerCase() === cleanUser)
+    );
+    const pwdOk = match && (match.password ? match.password === password : password === 'admin123');
+    if (pwdOk) {
       return {
         success: true,
         token: 'admin-jwt-token-' + Date.now(),
         user: {
           role: 'admin',
           id: match.id,
-          username: match.username,
-          name: match.name || match.username
+          username: match.username || match.email,
+          name: match.name || match.username || match.email
         }
       };
     }
@@ -615,7 +783,8 @@ export const api = {
       createdAt: new Date().toISOString()
     };
     admins.push(newAdmin);
-    setLocalStore('admins', admins);
+    const saved = setLocalStore('admins', admins);
+    if (!saved.ok) return { success: false, error: saved.error };
 
     return {
       success: true,
@@ -651,13 +820,14 @@ export const api = {
     }
 
     const admins = getLocalStore('admins', []);
-    const target = admins.find(a => a.id === id);
+    const target = admins.find(a => String(a.id) === String(id));
     if (!target) return { error: 'Admin account not found' };
 
     target.password = newPassword;
     target.updatedAt = new Date().toISOString();
-    setLocalStore('admins', admins);
-    return { success: true, message: `Password for admin '${target.username}' updated successfully` };
+    const saved = setLocalStore('admins', admins);
+    if (!saved.ok) return { success: false, error: saved.error };
+    return { success: true, message: `Password for admin '${target.username || target.email}' updated successfully` };
   },
 
   changeSelfPassword: async (currentPassword, newPassword, token, currentUsername = 'admin') => {
@@ -680,16 +850,24 @@ export const api = {
     }
 
     const admins = getLocalStore('admins', []);
-    const target = admins.find(a => a.username.toLowerCase() === currentUsername.toLowerCase()) || admins[0];
+    const cleanCurrent = String(currentUsername || '').trim().toLowerCase();
+    const target = admins.find(a =>
+      ((a.username || '').toLowerCase() === cleanCurrent) ||
+      ((a.email || '').toLowerCase() === cleanCurrent)
+    ) || admins[0];
     if (!target) return { error: 'Admin account not found' };
 
-    if (target.password !== currentPassword && currentPassword !== 'admin123') {
+    const currentMatches = target.password
+      ? target.password === currentPassword
+      : currentPassword === 'admin123';
+    if (!currentMatches) {
       return { error: 'Current password is incorrect' };
     }
 
     target.password = newPassword;
     target.updatedAt = new Date().toISOString();
-    setLocalStore('admins', admins);
+    const saved = setLocalStore('admins', admins);
+    if (!saved.ok) return { success: false, error: saved.error };
     return { success: true, message: 'Your password has been changed successfully' };
   },
 
@@ -709,7 +887,7 @@ export const api = {
     }
 
     let admins = getLocalStore('admins', []);
-    const target = admins.find(a => a.id === id);
+    const target = admins.find(a => String(a.id) === String(id));
     if (!target) return { error: 'Admin account not found' };
 
     const targetEmail = (target.email || target.username || '').toLowerCase();
@@ -720,8 +898,9 @@ export const api = {
       return { error: 'You cannot remove your own active admin account' };
     }
 
-    admins = admins.filter(a => a.id !== id);
-    setLocalStore('admins', admins);
+    admins = admins.filter(a => String(a.id) !== String(id));
+    const saved = setLocalStore('admins', admins);
+    if (!saved.ok) return { success: false, error: saved.error };
     return { success: true, message: `Admin access for '${target.name || target.username}' removed successfully` };
   },
 
@@ -748,31 +927,64 @@ export const api = {
     }
 
     if (!orderResult) {
-      const total = orderData.totalAmount || orderData.items?.reduce((s, i) => s + (i.price * i.quantity), 0) || 0;
-      if (total < 100) {
+      const settings = getLocalStore('settings', defaultData.settings || {});
+      const minOrder = Number(settings.minOrderAmount) || 100;
+      const itemsList = Array.isArray(orderData.items) ? orderData.items : [];
+      const computedTotal = itemsList.reduce(
+        (s, i) => s + Math.max(0, Number(i.price) || 0) * Math.max(1, Math.floor(Number(i.quantity) || 1)),
+        0
+      );
+      const total = orderData.totalAmount !== undefined ? Number(orderData.totalAmount) : computedTotal;
+      if (!Number.isFinite(total) || total < minOrder) {
         return {
-          error: `Minimum order value must be ₹100. Your current order total is ₹${total}. Please add items worth at least ₹${100 - total} more to proceed.`
+          error: `Minimum order value must be ₹${minOrder}. Your current order total is ₹${total}. Please add items worth at least ₹${Math.max(0, minOrder - total)} more to proceed.`
         };
       }
 
+      const existingOrders = mergeOrdersById(
+        getLocalStore('orders', []),
+        readRawJson('gs_order_history', [])
+      );
+      const existingIds = new Set(existingOrders.map(o => String(o.id)));
+      let orderId = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+      while (existingIds.has(orderId)) {
+        orderId = `ORD-${Math.floor(10000 + Math.random() * 90000)}`;
+      }
+
+      // Deduct stock locally for matching catalog products
+      const localProds = getLocalStore('products', defaultData.products || []);
+      if (Array.isArray(localProds) && itemsList.length > 0) {
+        let touched = false;
+        for (const item of itemsList) {
+          const prod = localProds.find(p => String(p.id) === String(item.id || item.productId));
+          if (prod && prod.stock !== undefined) {
+            const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
+            prod.stock = Math.max(0, Number(prod.stock) - qty);
+            if (prod.stock === 0) prod.inStock = false;
+            touched = true;
+          }
+        }
+        if (touched) setLocalStore('products', localProds);
+      }
+
+      const now = new Date().toISOString();
       orderResult = {
         ...orderData,
-        id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`,
+        id: orderId,
         totalAmount: total,
         status: 'Pending',
-        createdAt: new Date().toISOString()
+        createdAt: now,
+        updatedAt: now,
+        statusHistory: [{ status: 'Pending', timestamp: now, note: 'Delivery request received by store' }]
       };
     }
 
-    // Persist to both localStorage stores so tracking works instantly
-    try {
-      const orders = getLocalStore('orders', []);
-      const history = getLocalStore('gs_order_history', []);
-      orders.unshift(orderResult);
-      history.unshift(orderResult);
-      setLocalStore('orders', orders);
-      setLocalStore('gs_order_history', history);
-    } catch (e) {}
+    // Persist to both ygs_orders and gs_order_history consistently (deduplicated)
+    const orders = mergeOrdersById([orderResult], getLocalStore('orders', []));
+    const history = mergeOrdersById([orderResult], readRawJson('gs_order_history', []));
+    const savedOrders = setLocalStore('orders', orders);
+    if (!savedOrders.ok) return { success: false, error: savedOrders.error };
+    writeRawJson('gs_order_history', history);
 
     return {
       success: true,
@@ -808,28 +1020,16 @@ export const api = {
       }
     }
 
-    // Merge with local orders
+    // Merge with local orders (including legacy ygs_gs_order_history if any), preferring newest status
     const localStoreOrders = getLocalStore('orders', []);
-    let historyOrders = [];
-    try {
-      historyOrders = JSON.parse(localStorage.getItem('gs_order_history') || '[]');
-    } catch (e) {}
-
-    const allPool = [
-      ...(serverOrders || []),
-      ...localStoreOrders,
-      ...historyOrders
-    ];
-
-    // Deduplicate by ID
-    const seen = new Set();
-    let deduplicated = [];
-    for (const o of allPool) {
-      if (o && o.id && !seen.has(o.id)) {
-        seen.add(o.id);
-        deduplicated.push(o);
-      }
-    }
+    const historyOrders = readRawJson('gs_order_history', []);
+    const legacyHistory = getLocalStore('gs_order_history', []);
+    let deduplicated = mergeOrdersById(
+      serverOrders || [],
+      localStoreOrders,
+      historyOrders,
+      legacyHistory
+    );
 
     if (queryOrPhone) {
       const q = String(queryOrPhone).trim().toLowerCase();
@@ -880,9 +1080,14 @@ export const api = {
   },
 
   updateOrderStatus: async (id, status, token, note = '') => {
+    const validStatuses = ['Pending', 'Accepted', 'Packing', 'Out for Delivery', 'Delivered', 'Cancelled'];
+    if (!validStatuses.includes(status)) {
+      return { success: false, error: `Invalid order status: ${status}` };
+    }
+
     if (API_BASE) {
       try {
-        const res = await fetch(`${API_BASE}/orders/${id}/status`, {
+        const res = await fetch(`${API_BASE}/orders/${encodeURIComponent(id)}/status`, {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
@@ -891,21 +1096,44 @@ export const api = {
           body: JSON.stringify({ status, note })
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to update order status') };
       } catch (err) {
         console.warn('Falling back to local order status update:', err.message);
       }
     }
 
-    const orders = getLocalStore('orders', []);
-    const order = orders.find(o => o.id === id);
-    if (order) {
-      order.status = status;
-      order.updatedAt = new Date().toISOString();
-      if (note) order.adminNote = note;
-      setLocalStore('orders', orders);
-      return { success: true, message: 'Order status updated', order };
+    const orders = mergeOrdersById(
+      getLocalStore('orders', []),
+      readRawJson('gs_order_history', []),
+      getLocalStore('gs_order_history', [])
+    );
+    const order = orders.find(o => String(o.id) === String(id));
+    if (!order) return { success: false, error: 'Order not found' };
+
+    const now = new Date().toISOString();
+    const updatedOrder = {
+      ...order,
+      status,
+      updatedAt: now,
+      ...(note ? { adminNote: note } : {}),
+      statusHistory: [
+        ...(Array.isArray(order.statusHistory) ? order.statusHistory : []),
+        { status, timestamp: now, note: note || `Order marked as ${status}` }
+      ]
+    };
+
+    const nextOrders = orders.map(o => (String(o.id) === String(id) ? updatedOrder : o));
+    const saved = setLocalStore('orders', nextOrders);
+    if (!saved.ok) return { success: false, error: saved.error };
+
+    // Keep customer history in sync
+    const history = readRawJson('gs_order_history', []);
+    if (Array.isArray(history) && history.length > 0) {
+      const nextHistory = history.map(o => (String(o.id) === String(id) ? { ...o, ...updatedOrder } : o));
+      writeRawJson('gs_order_history', nextHistory);
     }
-    return { error: 'Order not found' };
+
+    return { success: true, message: 'Order status updated', order: updatedOrder };
   },
 
   // ==========================================
@@ -926,6 +1154,9 @@ export const api = {
   },
 
   createOffer: async (offerData, token) => {
+    if (!offerData?.title || !offerData.title.trim()) {
+      return { success: false, error: 'Offer title is required' };
+    }
     if (API_BASE) {
       try {
         const res = await fetch(`${API_BASE}/offers`, {
@@ -937,12 +1168,14 @@ export const api = {
           body: JSON.stringify(offerData)
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to create offer') };
       } catch (err) {
         console.warn('Falling back to local createOffer:', err.message);
       }
     }
 
-    const offers = getLocalStore('offers', defaultData.offers || []);
+    const stored = getLocalStore('offers', defaultData.offers || []);
+    const offers = Array.isArray(stored) ? [...stored] : [];
     const newOffer = {
       ...offerData,
       id: `offer-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`,
@@ -970,14 +1203,16 @@ export const api = {
     };
 
     offers.unshift(newOffer);
-    setLocalStore('offers', offers);
+    const saved = setLocalStore('offers', offers);
+    if (!saved.ok) return { success: false, error: saved.error };
+    setLocalStore('offers_initialized', true);
     return { success: true, message: `Offer "${newOffer.title}" created successfully!`, offer: newOffer };
   },
 
   updateOffer: async (id, offerData, token) => {
     if (API_BASE) {
       try {
-        const res = await fetch(`${API_BASE}/offers/${id}`, {
+        const res = await fetch(`${API_BASE}/offers/${encodeURIComponent(id)}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -986,31 +1221,48 @@ export const api = {
           body: JSON.stringify(offerData)
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to update offer') };
       } catch (err) {
         console.warn('Falling back to local updateOffer:', err.message);
       }
     }
 
-    const offers = getLocalStore('offers', defaultData.offers || []);
-    const idx = offers.findIndex(o => o.id === id);
+    const stored = getLocalStore('offers', defaultData.offers || []);
+    const offers = Array.isArray(stored) ? [...stored] : [];
+    const idx = offers.findIndex(o => String(o.id) === String(id));
     if (idx !== -1) {
+      const existing = offers[idx];
       const updated = {
-        ...offers[idx],
+        ...existing,
         ...offerData,
-        id: offers[idx].id,
+        id: existing.id,
+        createdAt: existing.createdAt,
+        title: offerData.title !== undefined ? String(offerData.title).trim() : existing.title,
+        tagline: offerData.tagline !== undefined ? String(offerData.tagline).trim() : existing.tagline,
+        code: offerData.code !== undefined ? String(offerData.code || '').trim().toUpperCase() : existing.code,
+        discountValue: offerData.discountValue !== undefined ? (Number(offerData.discountValue) || 0) : existing.discountValue,
+        bogoBuyQty: offerData.bogoBuyQty !== undefined ? Math.max(1, Number(offerData.bogoBuyQty) || 1) : existing.bogoBuyQty,
+        bogoGetQty: offerData.bogoGetQty !== undefined ? Math.max(1, Number(offerData.bogoGetQty) || 1) : existing.bogoGetQty,
+        targetProductIds: Array.isArray(offerData.targetProductIds) ? offerData.targetProductIds : existing.targetProductIds,
+        minOrderAmount: offerData.minOrderAmount !== undefined ? Math.max(0, Number(offerData.minOrderAmount) || 0) : existing.minOrderAmount,
+        maxDiscount: offerData.maxDiscount !== undefined
+          ? (offerData.maxDiscount === '' || offerData.maxDiscount === null ? null : Number(offerData.maxDiscount))
+          : existing.maxDiscount,
+        badgeText: offerData.badgeText !== undefined ? String(offerData.badgeText).trim() : existing.badgeText,
         updatedAt: new Date().toISOString()
       };
       offers[idx] = updated;
-      setLocalStore('offers', offers);
+      const saved = setLocalStore('offers', offers);
+      if (!saved.ok) return { success: false, error: saved.error };
       return { success: true, message: `Offer "${updated.title}" updated successfully!`, offer: updated };
     }
-    return { error: 'Offer not found' };
+    return { success: false, error: 'Offer not found' };
   },
 
   toggleOfferLive: async (id, token) => {
     if (API_BASE) {
       try {
-        const res = await fetch(`${API_BASE}/offers/${id}/toggle-live`, {
+        const res = await fetch(`${API_BASE}/offers/${encodeURIComponent(id)}/toggle-live`, {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
@@ -1018,17 +1270,20 @@ export const api = {
           }
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to update offer status') };
       } catch (err) {
         console.warn('Falling back to local toggleOfferLive:', err.message);
       }
     }
 
-    const offers = getLocalStore('offers', defaultData.offers || []);
-    const offer = offers.find(o => o.id === id);
+    const stored = getLocalStore('offers', defaultData.offers || []);
+    const offers = Array.isArray(stored) ? [...stored] : [];
+    const offer = offers.find(o => String(o.id) === String(id));
     if (offer) {
       offer.isActive = !offer.isActive;
       offer.updatedAt = new Date().toISOString();
-      setLocalStore('offers', offers);
+      const saved = setLocalStore('offers', offers);
+      if (!saved.ok) return { success: false, error: saved.error };
       return {
         success: true,
         message: offer.isActive ? `Offer "${offer.title}" is now LIVE! 🎉` : `Offer "${offer.title}" is now PAUSED.`,
@@ -1036,31 +1291,35 @@ export const api = {
         offer
       };
     }
-    return { error: 'Offer not found' };
+    return { success: false, error: 'Offer not found' };
   },
 
   deleteOffer: async (id, token) => {
     if (API_BASE) {
       try {
-        const res = await fetch(`${API_BASE}/offers/${id}`, {
+        const res = await fetch(`${API_BASE}/offers/${encodeURIComponent(id)}`, {
           method: 'DELETE',
           headers: {
             Authorization: `Bearer ${token}`
           }
         });
         if (res.ok) return await res.json();
+        return { success: false, error: await readHttpError(res, 'Failed to delete offer') };
       } catch (err) {
         console.warn('Falling back to local deleteOffer:', err.message);
       }
     }
 
-    const offers = getLocalStore('offers', defaultData.offers || []);
-    const idx = offers.findIndex(o => o.id === id);
+    const stored = getLocalStore('offers', defaultData.offers || []);
+    const offers = Array.isArray(stored) ? [...stored] : [];
+    const idx = offers.findIndex(o => String(o.id) === String(id));
     if (idx !== -1) {
       const removed = offers.splice(idx, 1)[0];
-      setLocalStore('offers', offers);
+      const saved = setLocalStore('offers', offers);
+      if (!saved.ok) return { success: false, error: saved.error };
+      setLocalStore('offers_initialized', true);
       return { success: true, message: `Offer "${removed.title}" deleted.`, offer: removed };
     }
-    return { error: 'Offer not found' };
+    return { success: false, error: 'Offer not found' };
   }
 };

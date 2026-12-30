@@ -209,9 +209,11 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
     try {
       const res = await api.adminLogin(username, password);
       if (res.success && res.token) {
-        localStorage.setItem('gs_admin_token', res.token);
+        sessionStorage.setItem('gs_admin_token', res.token);
         const loggedUser = res.user?.username || res.admin?.username || username;
-        localStorage.setItem('gs_admin_user', loggedUser);
+        sessionStorage.setItem('gs_admin_user', loggedUser);
+        localStorage.removeItem('gs_admin_token');
+        localStorage.removeItem('gs_admin_user');
         setCurrentAdminUser(loggedUser);
         setToken(res.token);
       } else {
@@ -619,8 +621,10 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
   const handleStatusChange = async (orderId, newStatus) => {
     try {
       const res = await api.updateOrderStatus(orderId, newStatus, token);
-      if (res.success) {
+      if (res?.success) {
         loadOrders();
+      } else {
+        alert(res?.error || 'Failed to update status');
       }
     } catch (err) {
       alert('Failed to update status');
@@ -650,14 +654,14 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
   const openEditProduct = (prod) => {
     setEditingProduct(prod);
     setProductForm({
-      name: prod.name,
-      category: prod.category,
-      price: prod.price,
-      unit: prod.unit,
-      stock: prod.stock,
-      image: prod.image,
+      name: prod.name || '',
+      category: prod.category || 'dairy',
+      price: prod.price ?? '',
+      unit: prod.unit || '1 pc',
+      stock: prod.stock ?? 50,
+      image: prod.image || '',
       description: prod.description || '',
-      inStock: prod.inStock
+      inStock: prod.inStock !== false
     });
     setSelectedFile(null);
     setImagePreview(prod.image || '');
@@ -666,8 +670,41 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
     setProductModalOpen(true);
   };
 
+  // Compress oversized local photos so Android/browser localStorage quota is never exceeded
+  const compressImageFile = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read image file'));
+      reader.onload = (event) => {
+        const dataUrl = event.target.result;
+        if (file.type === 'image/gif' || file.type === 'image/svg+xml' || file.size <= 120 * 1024) {
+          resolve(dataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onerror = () => resolve(dataUrl);
+        img.onload = () => {
+          const maxDim = 800;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const scale = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
   // Local file selection from device
-  const handleLocalFileSelect = (e) => {
+  const handleLocalFileSelect = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -684,11 +721,12 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
     setProductFormError('');
     setSelectedFile(file);
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      setImagePreview(event.target.result);
-    };
-    reader.readAsDataURL(file);
+    try {
+      const compressed = await compressImageFile(file);
+      setImagePreview(compressed);
+    } catch {
+      setProductFormError('Could not load the selected photo. Please try another image.');
+    }
   };
 
   // Remove selected local image
@@ -741,27 +779,46 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
       return;
     }
 
+    const parsedPrice = Number(productForm.price);
+    if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
+      setProductFormError('Please enter a valid price greater than 0.');
+      return;
+    }
+    const parsedStock = productForm.stock !== '' && productForm.stock !== undefined
+      ? Math.max(0, parseInt(productForm.stock, 10) || 0)
+      : 0;
+
     const payload = {
       ...productForm,
+      name: productForm.name.trim(),
+      unit: productForm.unit.trim(),
+      description: (productForm.description || '').trim(),
+      price: parsedPrice,
+      stock: parsedStock,
+      inStock: Boolean(productForm.inStock),
       image: finalImageUrl
     };
 
     try {
       if (editingProduct) {
         const res = await api.updateProduct(editingProduct?.id, payload, token);
-        if (res.success) {
+        const ok = Boolean(res && (res.success || res.product || res.id));
+        if (ok) {
+          const updatedItem = res.product || (res.id ? res : { ...editingProduct, ...payload });
+          setProducts((prev) => prev.map((p) => (String(p.id) === String(editingProduct.id) ? { ...p, ...updatedItem } : p)));
           setProductModalOpen(false);
           loadProducts();
         } else {
-          setProductFormError(res.error || 'Failed to update product');
+          setProductFormError(res?.error || 'Failed to update product');
         }
       } else {
         const res = await api.addProduct(payload, token);
-        if (res.success) {
+        const ok = Boolean(res && (res.success || res.product || res.id));
+        if (ok) {
           setProductModalOpen(false);
           loadProducts();
         } else {
-          setProductFormError(res.error || 'Failed to add product');
+          setProductFormError(res?.error || 'Failed to add product');
         }
       }
     } catch (err) {
@@ -773,8 +830,11 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
     if (!window.confirm('Are you sure you want to remove this product from catalog?')) return;
     try {
       const res = await api.deleteProduct(id, token);
-      if (res.success) {
+      if (res?.success) {
+        setProducts((prev) => prev.filter((p) => String(p.id) !== String(id)));
         loadProducts();
+      } else {
+        alert(res?.error || 'Failed to delete product');
       }
     } catch (err) {
       alert('Failed to delete product');
@@ -783,25 +843,25 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
 
   // Direct In-Stock / Out-of-Stock Button Handler
   const handleSetStockStatus = async (productId, targetInStock) => {
+    const targetProd = products.find((p) => String(p.id) === String(productId));
+    const updatedStock = targetInStock ? (targetProd?.stock > 0 ? targetProd.stock : 25) : 0;
+
     // 1. Optimistic UI update for instant feedback
     setProducts((prev) =>
-      prev.map((p) => {
-        if (p.id === productId) {
-          const updatedStock = targetInStock ? (p.stock > 0 ? p.stock : 25) : 0;
-          return { ...p, inStock: targetInStock, stock: updatedStock };
-        }
-        return p;
-      })
+      prev.map((p) => (String(p.id) === String(productId) ? { ...p, inStock: targetInStock, stock: updatedStock } : p))
     );
 
     // 2. Persist update to backend / storage
     try {
-      const targetProd = products.find((p) => p.id === productId);
-      const updatedStock = targetInStock ? (targetProd?.stock > 0 ? targetProd.stock : 25) : 0;
-      await api.updateProduct(productId, { inStock: targetInStock, stock: updatedStock }, token);
+      const res = await api.updateProduct(productId, { inStock: targetInStock, stock: updatedStock }, token);
+      if (!res?.success && !res?.product && !res?.id) {
+        loadProducts();
+        alert(res?.error || 'Failed to update stock status');
+      }
     } catch (err) {
       console.error('Failed to update stock status:', err);
       loadProducts();
+      alert('Failed to update stock status');
     }
   };
 
@@ -810,24 +870,57 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
     const safeQty = Math.max(0, parseInt(newQty, 10) || 0);
     const inStock = safeQty > 0;
     setProducts((prev) =>
-      prev.map((p) => (p.id === productId ? { ...p, stock: safeQty, inStock } : p))
+      prev.map((p) => (String(p.id) === String(productId) ? { ...p, stock: safeQty, inStock } : p))
     );
     try {
-      await api.updateProduct(productId, { stock: safeQty, inStock }, token);
+      const res = await api.updateProduct(productId, { stock: safeQty, inStock }, token);
+      if (!res?.success && !res?.product && !res?.id) {
+        loadProducts();
+        alert(res?.error || 'Failed to update stock quantity');
+      }
     } catch (err) {
       console.error('Failed to update stock quantity:', err);
       loadProducts();
+      alert('Failed to update stock quantity');
     }
   };
 
   const handleSaveSettings = async (e) => {
     e.preventDefault();
+    const radius = parseFloat(settingsForm.maxDeliveryRadiusKm);
+    const minOrder = parseFloat(settingsForm.minOrderAmount);
+    const lat = parseFloat(settingsForm.latitude);
+    const lon = parseFloat(settingsForm.longitude);
+    if (!Number.isFinite(radius) || radius <= 0) {
+      alert('Delivery radius must be a positive number.');
+      return;
+    }
+    if (!Number.isFinite(minOrder) || minOrder < 0) {
+      alert('Minimum order amount cannot be negative.');
+      return;
+    }
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+      alert('Please enter valid store GPS latitude and longitude.');
+      return;
+    }
+    const payload = {
+      ...settingsForm,
+      latitude: lat,
+      longitude: lon,
+      maxDeliveryRadiusKm: radius,
+      minOrderAmount: minOrder
+    };
     try {
-      const res = await api.updateSettings(settingsForm, token);
-      if (res.success) {
+      const res = await api.updateSettings(payload, token);
+      if (res?.success) {
         setSettingsSaved(true);
-        onSettingsUpdated?.(res.settings);
+        if (res.settings) {
+          setSettingsForm((prev) => ({ ...prev, ...res.settings }));
+          onSettingsUpdated?.(res.settings);
+        }
         setTimeout(() => setSettingsSaved(false), 3000);
+      } else {
+        alert(res?.error || 'Failed to update store settings');
       }
     } catch (err) {
       alert('Failed to update store settings');

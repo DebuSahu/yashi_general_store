@@ -74,15 +74,22 @@ router.post('/', authenticateAdmin, (req, res) => {
     });
   }
 
+  const normPrice = Number(price);
+  if (!Number.isFinite(normPrice) || normPrice <= 0) {
+    return res.status(400).json({ error: 'Price must be a valid number greater than 0.' });
+  }
+  const normStock = stock !== undefined && stock !== '' ? Math.max(0, Math.floor(Number(stock) || 0)) : 50;
+
   const db = getDatabase();
   const newProduct = {
     id: `prod-${uuidv4().substring(0, 8)}`,
     name: name.trim(),
     category: normCategory,
-    price: Number(price),
+    price: normPrice,
+    mrp: normPrice,
     unit: unit.trim(),
-    stock: stock !== undefined ? Number(stock) : 50,
-    inStock: stock !== undefined ? Number(stock) > 0 : true,
+    stock: normStock,
+    inStock: normStock > 0,
     image: image?.trim() || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=80",
     description: description?.trim() || ""
   };
@@ -108,16 +115,42 @@ router.put('/:id', authenticateAdmin, (req, res) => {
   }
 
   const existing = db.products[index];
-  const { name, category, price, unit, stock, image, description, inStock } = req.body;
+  const { name, category, price, unit, stock, image, description, inStock, mrp } = req.body;
+
+  let nextPrice = existing.price;
+  if (price !== undefined) {
+    const parsedPrice = Number(price);
+    if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
+      return res.status(400).json({ error: 'Price must be a valid number greater than 0.' });
+    }
+    nextPrice = parsedPrice;
+  }
+
+  let nextCategory = existing.category;
+  if (category !== undefined) {
+    const normCategory = canonicalCategory(category);
+    if (!validCategories.includes(normCategory)) {
+      return res.status(400).json({
+        error: `Invalid category. Must be one of: dairy, icecream, vegetables, grocery, stationery, general store`
+      });
+    }
+    nextCategory = normCategory;
+  }
+
+  const nextStock = stock !== undefined && stock !== '' ? Math.max(0, Math.floor(Number(stock) || 0)) : existing.stock;
+  const nextMrp = mrp !== undefined
+    ? Math.max(nextPrice, Number(mrp) || nextPrice)
+    : (existing.mrp !== undefined && Number(existing.mrp) < nextPrice ? nextPrice : existing.mrp);
 
   const updatedProduct = {
     ...existing,
     name: name !== undefined ? name.trim() : existing.name,
-    category: category !== undefined ? category.toLowerCase() : existing.category,
-    price: price !== undefined ? Number(price) : existing.price,
+    category: nextCategory,
+    price: nextPrice,
+    ...(nextMrp !== undefined ? { mrp: nextMrp } : {}),
     unit: unit !== undefined ? unit.trim() : existing.unit,
-    stock: stock !== undefined ? Number(stock) : existing.stock,
-    inStock: inStock !== undefined ? Boolean(inStock) : (stock !== undefined ? Number(stock) > 0 : existing.inStock),
+    stock: nextStock,
+    inStock: inStock !== undefined ? Boolean(inStock) : (stock !== undefined ? nextStock > 0 : existing.inStock),
     image: image !== undefined ? image.trim() : existing.image,
     description: description !== undefined ? description.trim() : existing.description
   };

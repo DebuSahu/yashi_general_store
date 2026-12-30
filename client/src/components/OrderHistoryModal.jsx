@@ -28,11 +28,26 @@ export default function OrderHistoryModal({
 
   if (!isOpen) return null;
 
-  // Load orders from localStorage
+  // Load orders from localStorage, merging store orders so Admin status updates appear immediately
   const savedOrders = (() => {
     try {
-      const stored = localStorage.getItem('gs_order_history');
-      return stored ? JSON.parse(stored) : [];
+      const history = JSON.parse(localStorage.getItem('gs_order_history') || '[]');
+      const storeOrders = JSON.parse(localStorage.getItem('ygs_orders') || '[]');
+      const byId = new Map();
+      for (const o of [...(Array.isArray(history) ? history : []), ...(Array.isArray(storeOrders) ? storeOrders : [])]) {
+        if (!o || !o.id) continue;
+        const key = String(o.id);
+        const existing = byId.get(key);
+        const tsNew = new Date(o.updatedAt || o.createdAt || o.placedAt || 0).getTime() || 0;
+        const tsOld = existing ? (new Date(existing.updatedAt || existing.createdAt || existing.placedAt || 0).getTime() || 0) : -1;
+        if (!existing || tsNew >= tsOld) {
+          byId.set(key, existing ? { ...existing, ...o } : o);
+        }
+      }
+      return Array.from(byId.values()).sort(
+        (a, b) => (new Date(b.updatedAt || b.createdAt || b.placedAt || 0).getTime() || 0) -
+                  (new Date(a.updatedAt || a.createdAt || a.placedAt || 0).getTime() || 0)
+      );
     } catch {
       return [];
     }

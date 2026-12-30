@@ -216,6 +216,11 @@ export default function AdminOffersManager({
           text: res.message || 'Offer status updated'
         });
         setTimeout(() => setActionMsg({ type: '', text: '' }), 4000);
+      } else {
+        setActionMsg({
+          type: 'error',
+          text: res?.error || 'Failed to update offer status'
+        });
       }
     } catch (err) {
       alert('Failed to update offer: ' + err.message);
@@ -236,6 +241,11 @@ export default function AdminOffersManager({
           text: 'Offer deleted successfully'
         });
         setTimeout(() => setActionMsg({ type: '', text: '' }), 4000);
+      } else {
+        setActionMsg({
+          type: 'error',
+          text: res?.error || 'Failed to delete offer'
+        });
       }
     } catch (err) {
       alert('Failed to delete offer: ' + err.message);

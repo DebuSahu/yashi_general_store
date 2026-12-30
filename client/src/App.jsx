@@ -312,6 +312,29 @@ export default function App() {
 
       setProducts(prods);
 
+      // Keep prices/stock inside existing basket synchronized with latest catalog edits
+      setCart((prevCart) => {
+        if (!prevCart || Object.keys(prevCart).length === 0) return prevCart;
+        const byId = new Map(prods.map((p) => [String(p.id), p]));
+        let changed = false;
+        const nextCart = { ...prevCart };
+        for (const key of Object.keys(nextCart)) {
+          const latest = byId.get(String(key));
+          const cur = nextCart[key];
+          if (latest && cur && (
+            Number(latest.price) !== Number(cur.price) ||
+            latest.name !== cur.name ||
+            latest.unit !== cur.unit ||
+            latest.inStock !== cur.inStock ||
+            latest.mrp !== cur.mrp
+          )) {
+            nextCart[key] = { ...cur, ...latest, quantity: cur.quantity };
+            changed = true;
+          }
+        }
+        return changed ? nextCart : prevCart;
+      });
+
       if (offersRes?.offers && Array.isArray(offersRes.offers)) {
         setOffers(offersRes.offers);
       } else if (defaultData.offers && Array.isArray(defaultData.offers)) {
@@ -545,11 +568,16 @@ export default function App() {
     );
 
     try {
-      const target = products.find((p) => p.id === productId);
+      const target = products.find((p) => String(p.id) === String(productId));
       const updatedStock = inStock ? (target?.stock > 0 ? target.stock : 25) : 0;
-      await api.updateProduct(productId, { inStock, stock: updatedStock }, adminUser?.token);
+      const res = await api.updateProduct(productId, { inStock, stock: updatedStock }, adminUser?.token);
+      if (!res?.success && !res?.product && !res?.id) {
+        loadInitialData();
+        setToast({ type: 'error', title: 'Update Failed', message: res?.error || 'Could not update stock status.' });
+      }
     } catch (err) {
       console.error('Failed to update product stock:', err);
+      loadInitialData();
     }
   };
 

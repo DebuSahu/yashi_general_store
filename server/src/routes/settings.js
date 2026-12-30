@@ -47,11 +47,23 @@ router.put('/', authenticateAdmin, (req, res) => {
     longitude,
     mapsUrl,
     maxDeliveryRadiusKm,
-    minOrderAmount
+    minOrderAmount,
+    googleClientId,
+    emailWebhookUrl,
+    emailDeploymentId,
+    fast2smsApiKey,
+    twilioAccountSid,
+    twilioAuthToken,
+    twilioPhoneNumber
   } = req.body;
 
   const db = getDatabase();
   const existing = db.settings;
+
+  const parsedLat = latitude !== undefined ? parseFloat(latitude) : existing.latitude;
+  const parsedLon = longitude !== undefined ? parseFloat(longitude) : existing.longitude;
+  const parsedRadius = maxDeliveryRadiusKm !== undefined ? parseFloat(maxDeliveryRadiusKm) : existing.maxDeliveryRadiusKm;
+  const parsedMinOrder = minOrderAmount !== undefined ? parseFloat(minOrderAmount) : existing.minOrderAmount;
 
   db.settings = {
     ...existing,
@@ -60,17 +72,26 @@ router.put('/', authenticateAdmin, (req, res) => {
     phone: phone !== undefined ? phone.trim() : existing.phone,
     email: email !== undefined ? email.trim() : existing.email,
     address: address !== undefined ? address.trim() : existing.address,
-    latitude: latitude !== undefined ? parseFloat(latitude) : existing.latitude,
-    longitude: longitude !== undefined ? parseFloat(longitude) : existing.longitude,
+    latitude: Number.isFinite(parsedLat) ? parsedLat : existing.latitude,
+    longitude: Number.isFinite(parsedLon) ? parsedLon : existing.longitude,
     mapsUrl: mapsUrl !== undefined ? mapsUrl.trim() : (existing.mapsUrl || 'https://maps.app.goo.gl/36DwR1dGU2bfv7KD9'),
-    maxDeliveryRadiusKm: maxDeliveryRadiusKm !== undefined ? parseFloat(maxDeliveryRadiusKm) : existing.maxDeliveryRadiusKm,
-    minOrderAmount: minOrderAmount !== undefined ? parseFloat(minOrderAmount) : existing.minOrderAmount
+    maxDeliveryRadiusKm: Number.isFinite(parsedRadius) && parsedRadius > 0 ? parsedRadius : existing.maxDeliveryRadiusKm,
+    minOrderAmount: Number.isFinite(parsedMinOrder) && parsedMinOrder >= 0 ? parsedMinOrder : existing.minOrderAmount,
+    ...(googleClientId !== undefined ? { googleClientId: String(googleClientId).trim() } : {}),
+    ...(emailWebhookUrl !== undefined ? { emailWebhookUrl: String(emailWebhookUrl).trim() } : {}),
+    ...(emailDeploymentId !== undefined ? { emailDeploymentId: String(emailDeploymentId).trim() } : {}),
+    ...(fast2smsApiKey !== undefined ? { fast2smsApiKey: String(fast2smsApiKey).trim() } : {}),
+    ...(twilioAccountSid !== undefined ? { twilioAccountSid: String(twilioAccountSid).trim() } : {}),
+    ...(twilioAuthToken !== undefined ? { twilioAuthToken: String(twilioAuthToken).trim() } : {}),
+    ...(twilioPhoneNumber !== undefined ? { twilioPhoneNumber: String(twilioPhoneNumber).trim() } : {})
   };
 
   saveDatabase(db);
 
   const safeSettings = { ...db.settings };
   delete safeSettings.adminPasswordHash;
+  delete safeSettings.adminUsername;
+  delete safeSettings.admins;
 
   return res.json({
     success: true,

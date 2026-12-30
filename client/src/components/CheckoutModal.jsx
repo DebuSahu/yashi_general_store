@@ -294,7 +294,8 @@ export default function CheckoutModal({
 
         try {
           const existingHistory = JSON.parse(localStorage.getItem('gs_order_history') || '[]');
-          localStorage.setItem('gs_order_history', JSON.stringify([completedOrder, ...existingHistory]));
+          const filtered = existingHistory.filter((o) => String(o?.id) !== String(completedOrder.id));
+          localStorage.setItem('gs_order_history', JSON.stringify([completedOrder, ...filtered]));
         } catch (e) {}
 
         try {
