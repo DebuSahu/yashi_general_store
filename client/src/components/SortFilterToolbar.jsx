@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { SlidersHorizontal, ArrowUpDown, Grid, List, RotateCcw, X, Check } from 'lucide-react';
 import AppSelect from './AppSelect';
 import { registerBackHandler } from '../utils/backHandler';
+import { useScrollLock } from '../utils/scrollLock';
 
 export default function SortFilterToolbar({
   sortBy,
@@ -24,6 +25,8 @@ export default function SortFilterToolbar({
   onResetFilters
 }) {
   const [sheetOpen, setSheetOpen] = useState(false);
+
+  useScrollLock(sheetOpen);
 
   useEffect(() => {
     if (!sheetOpen) return;
@@ -216,7 +219,7 @@ export default function SortFilterToolbar({
       {sheetOpen && typeof document !== 'undefined' && createPortal(
         <div
           onClick={() => setSheetOpen(false)}
-          className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-end justify-center sm:hidden"
+          className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-end justify-center sm:hidden overflow-hidden overscroll-contain"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -250,7 +253,7 @@ export default function SortFilterToolbar({
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-5">
               {/* Sort */}
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-400 dark:text-[#7E8A84] mb-2">

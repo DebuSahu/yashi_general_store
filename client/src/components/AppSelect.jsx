@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, Check, X } from 'lucide-react';
 import { registerBackHandler } from '../utils/backHandler';
+import { useScrollLock } from '../utils/scrollLock';
 
 export default function AppSelect({
   value,
@@ -14,6 +15,8 @@ export default function AppSelect({
   ariaLabel
 }) {
   const [open, setOpen] = useState(false);
+
+  useScrollLock(open);
 
   useEffect(() => {
     if (!open) return;
@@ -52,7 +55,7 @@ export default function AppSelect({
       {open && typeof document !== 'undefined' && createPortal(
         <div
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-[200] bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-[200] bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden overscroll-contain"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -77,7 +80,7 @@ export default function AppSelect({
               </div>
             </div>
 
-            <div className="p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-h-[60dvh] overflow-y-auto space-y-1">
+            <div className="p-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] max-h-[60dvh] overflow-y-auto overscroll-contain space-y-1">
               {normalized.map((opt) => {
                 const isSelected = String(opt.value) === String(value);
                 return (

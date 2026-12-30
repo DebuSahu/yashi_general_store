@@ -22,6 +22,7 @@ import YGSLogo from './YGSLogo';
 import { GoogleGLogo } from './GoogleAuthModal';
 import { getUserFirstName } from '../utils/userHelper';
 import { registerBackHandler } from '../utils/backHandler';
+import { useScrollLock } from '../utils/scrollLock';
 
 export default function Navbar({
   searchTerm,
@@ -54,6 +55,8 @@ export default function Navbar({
 
   const searchContainerRef = useRef(null);
   const accountMenuRef = useRef(null);
+
+  useScrollLock(mobileMenuOpen);
 
   useEffect(() => {
     if (!mobileMenuOpen && !accountMenuOpen && !isSearchFocused) return;
@@ -514,11 +517,11 @@ export default function Navbar({
       {mobileMenuOpen && typeof document !== 'undefined' && createPortal(
         <div
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-end justify-center md:hidden"
+          className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-end justify-center md:hidden overflow-hidden overscroll-contain"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full bg-white dark:bg-[#151E1A] rounded-t-3xl border-t border-linen-200 dark:border-[#28352F] p-5 pb-8 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto animate-modal-in"
+            className="w-full bg-white dark:bg-[#151E1A] rounded-t-3xl border-t border-linen-200 dark:border-[#28352F] p-5 pb-[max(2rem,env(safe-area-inset-bottom))] space-y-4 shadow-2xl max-h-[85dvh] overflow-y-auto overscroll-contain animate-modal-in"
           >
             <div className="w-10 h-1 bg-linen-200 dark:bg-[#2F3E37] rounded-full mx-auto -mt-1" />
 

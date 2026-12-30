@@ -52,6 +52,7 @@ import {
 import YGSLogo from '../components/YGSLogo';
 import AppSelect from '../components/AppSelect';
 import { registerBackHandler } from '../utils/backHandler';
+import { useScrollLock } from '../utils/scrollLock';
 import { api } from '../api';
 import AdminOffersManager from '../components/AdminOffersManager';
 
@@ -185,6 +186,8 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
     emailWebhookUrl: shopSettings?.emailWebhookUrl || localStorage.getItem('ygs_email_webhook_url') || 'https://script.google.com/macros/s/AKfycbxGQA2IyTH85cT2I0FLZcH3I2-rcwmZUcdNM0h6JRi4RyYfswOEhDkJvK3ChGzNEDDb/exec'
   });
   const [settingsSaved, setSettingsSaved] = useState(false);
+
+  useScrollLock(Boolean(productModalOpen || addAdminModalOpen || resetPwdModalOpen));
 
   // Android Back button inside Admin Portal: close modal -> go to Orders tab -> return to storefront
   useEffect(() => {
@@ -2165,12 +2168,23 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
 
       {/* ADD / EDIT PRODUCT MODAL */}
       {productModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-linen-200 dark:border-[#24302A] p-6">
-            <h3 className="text-base font-extrabold text-ink-900 dark:text-white mb-4">
-              {editingProduct ? 'Edit Catalog Item' : 'Add New Item to Catalog'}
-            </h3>
+        <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden border border-linen-200 dark:border-[#24302A]">
+            <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 border-b border-linen-100 dark:border-[#24302A] flex items-center justify-between gap-2 shrink-0">
+              <h3 className="text-base font-extrabold text-ink-900 dark:text-white">
+                {editingProduct ? 'Edit Catalog Item' : 'Add New Item to Catalog'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setProductModalOpen(false)}
+                aria-label="Close modal"
+                className="p-1.5 rounded-full text-ink-400 dark:text-[#9CA6A1] hover:text-ink-900 dark:hover:text-white hover:bg-linen-100 dark:hover:bg-[#1D2823] transition-colors shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
+            <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain flex-1">
             {productFormError && (
               <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs">
                 {productFormError}
@@ -2202,12 +2216,12 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                     onChange={(val) => setProductForm({ ...productForm, category: val })}
                     label="Product category"
                     options={[
-                      { value: 'dairy', label: 'Dairy Products' },
+                      { value: 'dairy', label: 'Dairy' },
                       { value: 'icecream', label: 'Ice Cream' },
                       { value: 'vegetables', label: 'Vegetables' },
                       { value: 'grocery', label: 'Grocery' },
                       { value: 'stationery', label: 'Stationery' },
-                      { value: 'general store', label: 'General Store' }
+                      { value: 'general store', label: 'General' }
                     ]}
                     className="px-3 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-semibold text-ink-900 dark:text-white"
                   />
@@ -2232,7 +2246,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
-                    Unit (e.g. 1 kg / pack) *
+                    Unit *
                   </label>
                   <input
                     type="text"
@@ -2260,32 +2274,32 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
 
               {/* Product Photo: Browse from Local or Web URL */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-ink-700 dark:text-linen-200">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 whitespace-nowrap shrink-0">
                     Product Photo *
                   </label>
-                  <div className="flex items-center space-x-1 bg-linen-100 dark:bg-[#1D2823] p-0.5 rounded-lg text-[11px]">
+                  <div className="flex items-center space-x-1 bg-linen-100 dark:bg-[#1D2823] p-0.5 rounded-lg text-[11px] shrink-0">
                     <button
                       type="button"
                       onClick={() => setImageMode('browse')}
-                      className={`px-2 py-0.5 rounded-md font-bold transition ${
+                      className={`px-2.5 py-1 rounded-md font-bold whitespace-nowrap transition ${
                         imageMode === 'browse'
                           ? 'bg-white dark:bg-[#28362F] text-pine-700 dark:text-pine-200 shadow-sm'
                           : 'text-ink-500 dark:text-[#9CA6A1] hover:text-ink-900 dark:hover:text-linen-50'
                       }`}
                     >
-                      📁 Browse Local Photo
+                      Local photo
                     </button>
                     <button
                       type="button"
                       onClick={() => setImageMode('url')}
-                      className={`px-2 py-0.5 rounded-md font-bold transition ${
+                      className={`px-2.5 py-1 rounded-md font-bold whitespace-nowrap transition ${
                         imageMode === 'url'
                           ? 'bg-white dark:bg-[#28362F] text-pine-700 dark:text-pine-200 shadow-sm'
                           : 'text-ink-500 dark:text-[#9CA6A1] hover:text-ink-900 dark:hover:text-linen-50'
                       }`}
                     >
-                      🔗 Web URL
+                      Web URL
                     </button>
                   </div>
                 </div>
@@ -2457,15 +2471,16 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                 </button>
               </div>
             </form>
+            </div>
           </div>
         </div>
       )}
 
       {/* ADD NEW ADMIN MODAL (Passwordless Gmail authorization) */}
       {addAdminModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-linen-200 dark:border-[#24302A] p-6">
-            <div className="flex items-center justify-between pb-3 border-b border-linen-100 dark:border-[#24302A] mb-4">
+        <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-md w-full max-h-[90dvh] flex flex-col overflow-hidden border border-linen-200 dark:border-[#24302A] p-4 sm:p-6">
+            <div className="flex items-center justify-between pb-3 border-b border-linen-100 dark:border-[#24302A] mb-4 shrink-0">
               <h3 className="text-base font-extrabold text-ink-900 dark:text-white flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-pine-700 dark:text-pine-300" />
                 <span>Add Admin by Gmail ID</span>
@@ -2479,6 +2494,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
               </button>
             </div>
 
+            <div className="overflow-y-auto overscroll-contain flex-1">
             {addAdminError && (
               <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -2552,15 +2568,16 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                 </button>
               </div>
             </form>
+            </div>
           </div>
         </div>
       )}
 
       {/* RESET ADMIN PASSWORD MODAL */}
       {resetPwdModalOpen && targetAdminToReset && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-linen-200 dark:border-[#24302A] p-6">
-            <div className="flex items-center justify-between pb-3 border-b border-linen-100 dark:border-[#24302A] mb-4">
+        <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-md w-full max-h-[90dvh] flex flex-col overflow-hidden border border-linen-200 dark:border-[#24302A] p-4 sm:p-6">
+            <div className="flex items-center justify-between pb-3 border-b border-linen-100 dark:border-[#24302A] mb-4 shrink-0">
               <h3 className="text-base font-extrabold text-ink-900 dark:text-white flex items-center gap-2">
                 <KeyRound className="w-5 h-5 text-pine-700 dark:text-pine-300" />
                 <span>Reset Admin Password</span>
@@ -2574,6 +2591,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
               </button>
             </div>
 
+            <div className="overflow-y-auto overscroll-contain flex-1">
             <div className="mb-4 p-3 bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 rounded-xl text-xs text-pine-900 dark:text-pine-200">
               Resetting password for admin account: <strong>@{targetAdminToReset?.username || 'admin'}</strong> ({targetAdminToReset?.name || 'Store Admin'})
             </div>
@@ -2652,6 +2670,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
                 </button>
               </div>
             </form>
+            </div>
           </div>
         </div>
       )}

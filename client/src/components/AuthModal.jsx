@@ -128,8 +128,8 @@ export default function AuthModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
-        <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-linen-200 dark:border-[#24302A] p-5 sm:p-6 animate-in fade-in zoom-in-95 duration-150 transition-colors">
+      <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+        <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto overscroll-contain border border-linen-200 dark:border-[#24302A] p-5 sm:p-6 animate-in fade-in zoom-in-95 duration-150 transition-colors">
           
           {/* Header */}
           <div className="flex justify-between items-start mb-4">

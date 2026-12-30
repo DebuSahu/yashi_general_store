@@ -57,6 +57,7 @@ import { downloadInvoicePdf } from './utils/pdfInvoiceGenerator';
 import FestivalHeroBanner from './components/FestivalHeroBanner';
 import InstallAppBanner, { useInstallPrompt } from './components/InstallAppBanner';
 import { registerBackHandler } from './utils/backHandler';
+import { useScrollLock } from './utils/scrollLock';
 import { Smartphone, Download } from 'lucide-react';
 
 export default function App() {
@@ -181,6 +182,21 @@ export default function App() {
   const [eligibilityModalOpen, setEligibilityModalOpen] = useState(false);
   const [installGuideOpen, setInstallGuideOpen] = useState(false);
   const [orderPlacedSuccess, setOrderPlacedSuccess] = useState(null);
+
+  useScrollLock(
+    Boolean(
+      cartDrawerOpen ||
+      wishlistDrawerOpen ||
+      orderHistoryModalOpen ||
+      checkoutModalOpen ||
+      authModalOpen ||
+      orderTrackerOpen ||
+      eligibilityModalOpen ||
+      installGuideOpen ||
+      orderPlacedSuccess ||
+      quickViewProduct
+    )
+  );
 
   const installPrompt = useInstallPrompt();
   const handleInstallApp = async () => {
@@ -1676,8 +1692,8 @@ export default function App() {
 
       {/* LOCATION ELIGIBILITY CHECKER MODAL */}
       {eligibilityModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-card max-w-lg w-full overflow-hidden border border-linen-200 dark:border-[#28352F] p-5 sm:p-6 animate-modal-in text-ink-900 dark:text-linen-50">
+        <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-card max-w-lg w-full max-h-[90dvh] overflow-y-auto overscroll-contain border border-linen-200 dark:border-[#28352F] p-5 sm:p-6 animate-modal-in text-ink-900 dark:text-linen-50">
             <div className="flex justify-between items-center mb-3">
               <div className="flex items-center gap-2.5">
                 <span className="w-9 h-9 rounded-xl bg-pine-50 dark:bg-pine-900/50 text-pine-700 dark:text-pine-300 flex items-center justify-center">
@@ -1721,8 +1737,8 @@ export default function App() {
 
       {/* ORDER PLACED SUCCESS MODAL */}
       {orderPlacedSuccess && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-card max-w-md w-full overflow-hidden border border-linen-200 dark:border-[#28352F] p-6 text-center animate-modal-in text-ink-900 dark:text-linen-50">
+        <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-card max-w-md w-full max-h-[90dvh] overflow-y-auto overscroll-contain border border-linen-200 dark:border-[#28352F] p-6 text-center animate-modal-in text-ink-900 dark:text-linen-50">
             <div className="w-14 h-14 bg-pine-50 dark:bg-pine-900/50 text-pine-700 dark:text-pine-300 rounded-2xl flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -1817,11 +1833,11 @@ export default function App() {
       {installGuideOpen && (
         <div
           onClick={() => setInstallGuideOpen(false)}
-          className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden overscroll-contain"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-[#151E1A] w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-linen-200 dark:border-[#28352F] p-5 pb-8 sm:p-6 shadow-card animate-modal-in space-y-4"
+            className="bg-white dark:bg-[#151E1A] w-full sm:max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl border border-linen-200 dark:border-[#28352F] p-5 pb-[max(2rem,env(safe-area-inset-bottom))] sm:p-6 shadow-card animate-modal-in space-y-4"
           >
             <div className="w-10 h-1 bg-linen-200 dark:bg-[#2F3E37] rounded-full mx-auto sm:hidden -mt-1" />
             <div className="flex items-start justify-between gap-3">

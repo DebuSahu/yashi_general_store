@@ -318,7 +318,7 @@ export default function CheckoutModal({
 
   return createPortal(
     <>
-      <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-[2px] flex sm:items-center justify-center p-0 sm:p-4 overflow-hidden animate-in fade-in duration-200">
+      <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-[2px] flex sm:items-center justify-center p-0 sm:p-4 overflow-hidden overscroll-contain animate-in fade-in duration-200">
         <div className="bg-white dark:bg-[#151E1A] w-full sm:max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[92vh] sm:rounded-3xl shadow-2xl flex flex-col border-0 sm:border border-linen-200 dark:border-[#24302A] transition-colors overflow-hidden">
           
           {/* Header */}

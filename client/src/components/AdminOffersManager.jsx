@@ -26,6 +26,7 @@ import {
 import { api } from '../api';
 import AppSelect from './AppSelect';
 import { registerBackHandler } from '../utils/backHandler';
+import { useScrollLock } from '../utils/scrollLock';
 
 export const FESTIVAL_PRESETS = [
   {
@@ -144,6 +145,8 @@ export default function AdminOffersManager({
 }) {
   const [filter, setFilter] = useState('all'); // all, live, paused, bogo, festival
   const [modalOpen, setModalOpen] = useState(false);
+
+  useScrollLock(modalOpen);
 
   React.useEffect(() => {
     if (!modalOpen) return;
@@ -768,8 +771,8 @@ export default function AdminOffersManager({
 
       {/* CREATE / EDIT OFFER MODAL */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-linen-200 dark:border-[#24302A] flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200 text-ink-900 dark:text-white">
+        <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-linen-200 dark:border-[#24302A] flex flex-col max-h-[90dvh] animate-in zoom-in-95 duration-200 text-ink-900 dark:text-white">
             
             {/* Modal Header */}
             <div className="p-4 sm:p-5 border-b border-linen-100 dark:border-[#24302A] flex items-center justify-between shrink-0 bg-gradient-to-r from-pine-700 via-indigo-600 to-pine-800 text-white">
@@ -796,7 +799,7 @@ export default function AdminOffersManager({
             </div>
 
             {/* Modal Body */}
-            <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
+            <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain flex-1 space-y-4">
               
               {formError && (
                 <div className="p-3 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-xl text-xs flex items-center gap-2">

@@ -191,8 +191,8 @@ export default function CartDrawer({
   const suggestedItems = allProducts.filter((p) => !cartIds.has(p.id)).slice(0, 3);
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
-      <div className="absolute inset-0 bg-black/45 backdrop-blur-[2px]" onClick={onClose} />
+    <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain">
+      <div className="absolute inset-0 bg-black/45 backdrop-blur-[2px] touch-none" onClick={onClose} />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
         <div className="w-screen max-w-md bg-linen-50 dark:bg-[#111915] shadow-2xl flex flex-col border-l border-linen-200 dark:border-[#24302A] animate-drawer-in">

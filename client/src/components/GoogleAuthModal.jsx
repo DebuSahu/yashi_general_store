@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X, ShieldCheck, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { api } from '../api';
 import { registerBackHandler } from '../utils/backHandler';
+import { useScrollLock } from '../utils/scrollLock';
 import confetti from 'canvas-confetti';
 import { getUserFirstName } from '../utils/userHelper';
 
@@ -67,6 +68,8 @@ export default function GoogleAuthModal({
     typeof window !== 'undefined' && Boolean(window.Capacitor?.isNativePlatform?.());
   const hasNativeGooglePlugin =
     isNativeApp && Boolean(window.Capacitor?.Plugins?.NativeGoogleAuth?.signIn);
+
+  useScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) {
@@ -325,7 +328,7 @@ export default function GoogleAuthModal({
   const modalContent = (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[110] overflow-y-auto bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-[110] overflow-hidden overscroll-contain bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -355,7 +358,7 @@ export default function GoogleAuthModal({
         </div>
 
         {/* Body */}
-        <div className="p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4 overflow-y-auto">
+        <div className="p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4 overflow-y-auto overscroll-contain">
           {error && (
             <div className="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-xl text-rose-700 dark:text-rose-300 text-xs font-medium leading-relaxed flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />

@@ -131,8 +131,8 @@ export default function ProductDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-linen-200 dark:border-[#24302A] flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200 transition-colors">
+    <div className="fixed inset-0 z-50 overflow-hidden overscroll-contain bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+      <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-linen-200 dark:border-[#24302A] flex flex-col max-h-[90dvh] animate-in zoom-in-95 duration-200 transition-colors">
         
         {/* Top Header */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-linen-100 dark:border-[#24302A] bg-linen-50/80 dark:bg-[#17201C] shrink-0">
@@ -182,7 +182,7 @@ export default function ProductDetailModal({
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             
             {/* Left: Product Image & Badges */}
