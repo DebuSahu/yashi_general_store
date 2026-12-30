@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import androidx.core.graphics.Insets;
+import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -16,6 +17,9 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Register native Google Sign-In plugin BEFORE super.onCreate (Capacitor 6 requirement)
         registerPlugin(NativeGoogleAuthPlugin.class);
+        // Install AndroidX SplashScreen so theme cleanly switches to AppTheme.NoActionBar
+        // (prevents splash drawable leaking into native <select> dropdowns / dialogs)
+        SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
 
         Window window = getWindow();

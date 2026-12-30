@@ -906,20 +906,20 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
         {/* Quick Stats Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mb-5 sm:mb-6">
           <div className="bg-white dark:bg-[#151E1A] p-3 sm:p-4 rounded-2xl border border-linen-200 dark:border-[#24302A] shadow-sm">
-            <span className="text-[10px] sm:text-xs font-bold text-ink-500 dark:text-[#9CA6A1] uppercase tracking-wider block truncate">Total Requests</span>
-            <p className="text-xl sm:text-2xl font-bold text-ink-900 dark:text-white mt-0.5 sm:mt-1">{orders.length}</p>
+            <span className="text-[10px] sm:text-xs font-semibold text-ink-500 dark:text-[#9CA6A1] uppercase tracking-wider block truncate">Total Requests</span>
+            <p className="text-xl sm:text-2xl font-bold text-ink-900 dark:text-white mt-0.5 sm:mt-1 tabular-nums">{orders.length}</p>
           </div>
-          <div className="bg-white dark:bg-[#151E1A] p-3 sm:p-4 rounded-2xl border border-amber-200 dark:border-amber-900/60 shadow-sm bg-harvest-50/30 dark:bg-amber-950/20">
-            <span className="text-[10px] sm:text-xs font-bold text-amber-700 dark:text-harvest-400 uppercase tracking-wider block truncate">Pending Delivery</span>
-            <p className="text-xl sm:text-2xl font-bold text-amber-800 dark:text-amber-300 mt-0.5 sm:mt-1">{pendingCount}</p>
+          <div className="bg-harvest-50 dark:bg-[#231B15] p-3 sm:p-4 rounded-2xl border border-harvest-200 dark:border-[#4A3626] shadow-sm">
+            <span className="text-[10px] sm:text-xs font-semibold text-harvest-700 dark:text-harvest-400 uppercase tracking-wider block truncate">Pending Delivery</span>
+            <p className="text-xl sm:text-2xl font-bold text-harvest-700 dark:text-harvest-400 mt-0.5 sm:mt-1 tabular-nums">{pendingCount}</p>
           </div>
-          <div className="bg-white dark:bg-[#151E1A] p-3 sm:p-4 rounded-2xl border border-pine-200 dark:border-pine-900/60 shadow-sm bg-pine-50/60 dark:bg-pine-900/20">
-            <span className="text-[10px] sm:text-xs font-bold text-pine-700 dark:text-pine-400 uppercase tracking-wider block truncate">Delivered</span>
-            <p className="text-xl sm:text-2xl font-bold text-pine-800 dark:text-pine-300 mt-0.5 sm:mt-1">{deliveredCount}</p>
+          <div className="bg-pine-50/70 dark:bg-[#14231D] p-3 sm:p-4 rounded-2xl border border-pine-200 dark:border-[#244034] shadow-sm">
+            <span className="text-[10px] sm:text-xs font-semibold text-pine-700 dark:text-pine-400 uppercase tracking-wider block truncate">Delivered</span>
+            <p className="text-xl sm:text-2xl font-bold text-pine-800 dark:text-pine-300 mt-0.5 sm:mt-1 tabular-nums">{deliveredCount}</p>
           </div>
-          <div className="bg-white dark:bg-[#151E1A] p-3 sm:p-4 rounded-2xl border border-pine-200 dark:border-pine-900/60 shadow-sm bg-pine-50/60 dark:bg-pine-900/20">
-            <span className="text-[10px] sm:text-xs font-bold text-pine-700 dark:text-pine-300 uppercase tracking-wider block truncate">Total Products</span>
-            <p className="text-xl sm:text-2xl font-bold text-pine-800 dark:text-pine-200 mt-0.5 sm:mt-1">{products.length}</p>
+          <div className="bg-white dark:bg-[#151E1A] p-3 sm:p-4 rounded-2xl border border-linen-200 dark:border-[#24302A] shadow-sm">
+            <span className="text-[10px] sm:text-xs font-semibold text-pine-700 dark:text-pine-300 uppercase tracking-wider block truncate">Total Products</span>
+            <p className="text-xl sm:text-2xl font-bold text-ink-900 dark:text-white mt-0.5 sm:mt-1 tabular-nums">{products.length}</p>
           </div>
         </div>
 
@@ -961,7 +961,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
             }`}
           >
             <Tag className="w-4 h-4 shrink-0" />
-            <span>Offers & Deals ({offers.filter(o => o.isActive).length} Live)</span>
+            <span>Offers ({offers.filter(o => o.isActive).length})</span>
           </button>
 
           <button
@@ -973,7 +973,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
             }`}
           >
             <Sliders className="w-4 h-4 shrink-0" />
-            <span>Radius & Location</span>
+            <span>Zone &amp; Settings</span>
           </button>
 
           <button
@@ -981,7 +981,7 @@ export default function AdminDashboard({ onBackToStore, shopSettings, onSettings
               setActiveTab('admins');
               loadAdmins();
             }}
-            className={`py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition whitespace-nowrap ${
+            className={`col-span-2 sm:col-span-1 py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2 transition whitespace-nowrap ${
               activeTab === 'admins'
                 ? 'bg-pine-700 text-white shadow-sm'
                 : 'text-ink-500 dark:text-linen-200 hover:text-pine-700 dark:hover:text-pine-300 hover:bg-linen-50 dark:hover:bg-pine-800'

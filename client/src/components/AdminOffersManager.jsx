@@ -1167,7 +1167,7 @@ export default function AdminOffersManager({
                       className="w-4 h-4 text-pine-700 rounded focus:ring-pine-600"
                     />
                     <span className="text-xs font-bold text-ink-900 dark:text-linen-100">
-                      📢 Feature in Top Scrolling Announcement Ticker
+                      Feature in top announcement bar
                     </span>
                   </label>
 
