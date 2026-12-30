@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yashi-store-v1';
+const CACHE_NAME = 'yashi-store-v2';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -22,8 +22,12 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Skip external API calls and cross-origin auth requests
-  if (url.origin !== self.location.origin || url.pathname.includes('/api/')) {
+  // Skip external API calls, cross-origin auth requests, and APK binary downloads
+  if (
+    url.origin !== self.location.origin ||
+    url.pathname.includes('/api/') ||
+    url.pathname.toLowerCase().endsWith('.apk')
+  ) {
     return;
   }
 
