@@ -15,6 +15,8 @@ on:
 jobs:
   build-android:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -104,3 +106,35 @@ jobs:
         with:
           name: yashi-store-release-aab
           path: client/android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Publish public APK to GitHub Releases (direct download URL)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$HAS_KEYSTORE" = "true" ]; then
+            APK_SRC="client/android/app/build/outputs/apk/release/app-release.apk"
+            RELEASE_NOTE="Signed release APK (supports in-app Google Sign-In)."
+          else
+            APK_SRC="client/android/app/build/outputs/apk/debug/app-debug.apk"
+            RELEASE_NOTE="Debug APK build."
+          fi
+
+          if [ ! -f "$APK_SRC" ]; then
+            echo "APK not found at $APK_SRC"
+            exit 1
+          fi
+
+          cp "$APK_SRC" yashi-general-store.apk
+          VERSION_NAME=$(grep -m1 'versionName' client/android/app/build.gradle | sed -E 's/.*"([^"]+)".*/\1/')
+          VERSION_CODE=$(grep -m1 'versionCode' client/android/app/build.gradle | awk '{print $2}')
+          TAG="v${VERSION_NAME}"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" yashi-general-store.apk --clobber
+          else
+            gh release create "$TAG" yashi-general-store.apk \
+              --target "${{ github.sha }}" \
+              --title "Yashi General Store v${VERSION_NAME}" \
+              --notes "Direct Android APK download for Yashi General Store v${VERSION_NAME} (build ${VERSION_CODE}). ${RELEASE_NOTE} Open yashi-general-store.apk after download and tap Install." \
+              --latest
+          fi

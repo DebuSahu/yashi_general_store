@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Download, Smartphone, X, Share } from 'lucide-react';
+import { Download, X, Share } from 'lucide-react';
+import { ANDROID_APK_URL, ANDROID_APK_FILENAME, isNativeAndroidApp, isIOSDevice } from '../utils/appDownload';
 
 // Shared install prompt controller hook
 export function useInstallPrompt() {
@@ -11,11 +12,9 @@ export function useInstallPrompt() {
     const standalone =
       window.matchMedia?.('(display-mode: standalone)').matches ||
       window.navigator?.standalone === true ||
-      Boolean(window.Capacitor?.isNativePlatform?.());
+      isNativeAndroidApp();
     setIsInstalled(standalone);
-
-    const ua = window.navigator?.userAgent || '';
-    setIsIOS(/iPhone|iPad|iPod/i.test(ua) && !standalone);
+    setIsIOS(isIOSDevice() && !standalone);
 
     const handleBeforeInstall = (e) => {
       e.preventDefault();
@@ -50,8 +49,8 @@ export function useInstallPrompt() {
   return { canInstallNative: Boolean(deferredPrompt), isInstalled, isIOS, triggerInstall };
 }
 
-export default function InstallAppBanner({ onShowGuide }) {
-  const { canInstallNative, isInstalled, isIOS, triggerInstall } = useInstallPrompt();
+export default function InstallAppBanner({ onShowGuide, onApkDownload }) {
+  const { isInstalled, isIOS } = useInstallPrompt();
   const [dismissed, setDismissed] = useState(() => {
     try {
       return sessionStorage.getItem('ygs_install_dismissed') === '1';
@@ -61,7 +60,6 @@ export default function InstallAppBanner({ onShowGuide }) {
   });
 
   if (isInstalled || dismissed) return null;
-  if (!canInstallNative && !isIOS) return null;
 
   const handleDismiss = () => {
     setDismissed(true);
@@ -72,41 +70,46 @@ export default function InstallAppBanner({ onShowGuide }) {
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 md:hidden">
-      <div className="bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A] rounded-2xl p-3 flex items-center gap-3 shadow-sm">
+      <div className="bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#24302A] rounded-2xl p-3 flex items-center gap-2.5 shadow-sm">
         <img
           src="./icons/icon-192.png"
           alt="Yashi Store App"
           className="w-10 h-10 rounded-xl shrink-0"
         />
-        <div className="min-w-0 flex-1">
+        <button
+          type="button"
+          onClick={onShowGuide}
+          className="min-w-0 flex-1 text-left"
+        >
           <p className="text-xs font-semibold text-ink-900 dark:text-linen-50 leading-tight truncate">
             Get the Yashi Store app
           </p>
           <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] truncate mt-0.5">
             {isIOS
               ? 'Tap Share, then “Add to Home Screen”'
-              : 'Faster ordering · Works right from your home screen'}
+              : 'Direct Android APK · No Play Store needed'}
           </p>
-        </div>
+        </button>
 
-        {canInstallNative ? (
-          <button
-            type="button"
-            onClick={triggerInstall}
-            className="h-8 px-3 rounded-full bg-pine-700 hover:bg-pine-800 text-white text-[11px] font-semibold inline-flex items-center gap-1 shrink-0"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Install</span>
-          </button>
-        ) : (
+        {isIOS ? (
           <button
             type="button"
             onClick={onShowGuide}
             className="h-8 px-3 rounded-full bg-pine-50 dark:bg-pine-900/40 text-pine-800 dark:text-pine-300 text-[11px] font-semibold inline-flex items-center gap-1 shrink-0"
           >
-            {isIOS ? <Share className="w-3 h-3" /> : <Smartphone className="w-3 h-3" />}
+            <Share className="w-3 h-3" />
             <span>How</span>
           </button>
+        ) : (
+          <a
+            href={ANDROID_APK_URL}
+            download={ANDROID_APK_FILENAME}
+            onClick={() => onApkDownload?.()}
+            className="h-8 px-3 rounded-full bg-pine-700 hover:bg-pine-800 active:scale-95 text-white text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 transition-transform"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download</span>
+          </a>
         )}
 
         <button

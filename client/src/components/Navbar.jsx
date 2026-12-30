@@ -23,6 +23,7 @@ import { GoogleGLogo } from './GoogleAuthModal';
 import { getUserFirstName } from '../utils/userHelper';
 import { registerBackHandler } from '../utils/backHandler';
 import { useScrollLock } from '../utils/scrollLock';
+import { ANDROID_APK_URL, ANDROID_APK_FILENAME, isIOSDevice } from '../utils/appDownload';
 
 export default function Navbar({
   searchTerm,
@@ -397,6 +398,35 @@ export default function Navbar({
                     </button>
                   )}
 
+                  {onInstallApp && (
+                    isIOSDevice() ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          onInstallApp();
+                        }}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-pine-800 dark:text-pine-300 hover:bg-pine-50 dark:hover:bg-pine-900/40 transition-colors"
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>Install App</span>
+                      </button>
+                    ) : (
+                      <a
+                        href={ANDROID_APK_URL}
+                        download={ANDROID_APK_FILENAME}
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          onInstallApp('apk');
+                        }}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-pine-800 dark:text-pine-300 hover:bg-pine-50 dark:hover:bg-pine-900/40 transition-colors"
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>Download Android App (APK)</span>
+                      </a>
+                    )
+                  )}
+
                   {adminUser && (
                     <button
                       type="button"
@@ -656,17 +686,32 @@ export default function Navbar({
               )}
 
               {onInstallApp && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onInstallApp();
-                  }}
-                  className="w-full flex items-center gap-3 p-3 rounded-2xl bg-pine-50/70 dark:bg-pine-900/30 text-sm font-semibold text-pine-800 dark:text-pine-300"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Install Android / Home Screen App</span>
-                </button>
+                isIOSDevice() ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onInstallApp();
+                    }}
+                    className="w-full flex items-center gap-3 p-3 rounded-2xl bg-pine-50/70 dark:bg-pine-900/30 text-sm font-semibold text-pine-800 dark:text-pine-300"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Add App to Home Screen</span>
+                  </button>
+                ) : (
+                  <a
+                    href={ANDROID_APK_URL}
+                    download={ANDROID_APK_FILENAME}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onInstallApp('apk');
+                    }}
+                    className="w-full flex items-center gap-3 p-3 rounded-2xl bg-pine-50/70 dark:bg-pine-900/30 text-sm font-semibold text-pine-800 dark:text-pine-300"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download Android App (APK)</span>
+                  </a>
+                )
               )}
 
               {user && (

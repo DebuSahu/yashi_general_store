@@ -58,6 +58,7 @@ import FestivalHeroBanner from './components/FestivalHeroBanner';
 import InstallAppBanner, { useInstallPrompt } from './components/InstallAppBanner';
 import { registerBackHandler } from './utils/backHandler';
 import { useScrollLock } from './utils/scrollLock';
+import { ANDROID_APK_URL, ANDROID_APK_FILENAME } from './utils/appDownload';
 import { Smartphone, Download } from 'lucide-react';
 
 export default function App() {
@@ -199,11 +200,23 @@ export default function App() {
   );
 
   const installPrompt = useInstallPrompt();
-  const handleInstallApp = async () => {
-    const prompted = await installPrompt.triggerInstall();
-    if (!prompted) {
-      setInstallGuideOpen(true);
+  const handleApkDownload = () => {
+    setToast({
+      type: 'success',
+      title: 'Downloading Yashi Store APK',
+      message: 'Open the downloaded file and tap Install (allow Chrome if asked).'
+    });
+  };
+  const handleInstallApp = async (mode) => {
+    if (mode === 'apk') {
+      handleApkDownload();
+      return;
     }
+    if (installPrompt.isIOS) {
+      setInstallGuideOpen(true);
+      return;
+    }
+    setInstallGuideOpen(true);
   };
 
   // Android hardware/gesture Back button: close topmost overlay or step back before exiting
@@ -907,8 +920,11 @@ export default function App() {
         toggleTheme={toggleTheme}
       />
 
-      {/* 2.2 MOBILE INSTALL APP BANNER (Only shows when browser supports install & not installed) */}
-      <InstallAppBanner onShowGuide={() => setInstallGuideOpen(true)} />
+      {/* 2.2 MOBILE INSTALL APP BANNER (Hidden inside installed PWA or native Android app) */}
+      <InstallAppBanner
+        onShowGuide={() => setInstallGuideOpen(true)}
+        onApkDownload={handleApkDownload}
+      />
 
       {/* 3A. COMPACT MOBILE HERO CARD (<lg: lets users see Categories & Products immediately!) */}
       <section className="lg:hidden px-3 pt-3 pb-2">
@@ -1000,6 +1016,18 @@ export default function App() {
                 <MapPin className="w-4 h-4 text-pine-700 dark:text-pine-400" />
                 <span>Check {shopSettings?.maxDeliveryRadiusKm || 5} km zone</span>
               </button>
+
+              {!installPrompt.isInstalled && !installPrompt.isIOS && (
+                <a
+                  href={ANDROID_APK_URL}
+                  download={ANDROID_APK_FILENAME}
+                  onClick={handleApkDownload}
+                  className="h-12 px-5 rounded-full bg-harvest-500 hover:bg-harvest-600 text-white text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-all active:scale-[0.98]"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download App (APK)</span>
+                </a>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-linen-200 dark:border-[#24302A] text-xs font-medium text-ink-500 dark:text-[#9CA6A1]">
@@ -1544,14 +1572,28 @@ export default function App() {
                 >
                   Check delivery zone
                 </button>
-                <button
-                  type="button"
-                  onClick={handleInstallApp}
-                  className="inline-flex items-center gap-1.5 text-pine-300 hover:text-white font-medium transition-colors"
-                >
-                  <Smartphone className="w-3.5 h-3.5" />
-                  <span>Get Android app</span>
-                </button>
+                {!installPrompt.isInstalled && (
+                  installPrompt.isIOS ? (
+                    <button
+                      type="button"
+                      onClick={() => setInstallGuideOpen(true)}
+                      className="inline-flex items-center gap-1.5 text-pine-300 hover:text-white font-medium transition-colors"
+                    >
+                      <Smartphone className="w-3.5 h-3.5" />
+                      <span>Install app on iPhone</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={ANDROID_APK_URL}
+                      download={ANDROID_APK_FILENAME}
+                      onClick={handleApkDownload}
+                      className="inline-flex items-center gap-1.5 text-pine-300 hover:text-white font-medium transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download Android app (APK)</span>
+                    </a>
+                  )
+                )}
                 <a
                   href="./privacy-policy.html"
                   className="text-linen-200/60 hover:text-white transition-colors"
@@ -1863,10 +1905,24 @@ export default function App() {
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm text-ink-700 dark:text-linen-200">
+              {!installPrompt.isIOS && (
+                <div className="p-3.5 rounded-2xl bg-pine-50/70 dark:bg-pine-900/30 border border-pine-200/80 dark:border-pine-800/70 space-y-2">
+                  <p className="font-semibold text-pine-900 dark:text-pine-200 flex items-center gap-2">
+                    <Download className="w-4 h-4 text-pine-700 dark:text-pine-400" />
+                    <span>Direct Android App (.APK) — No Play Store needed</span>
+                  </p>
+                  <ol className="list-decimal list-inside text-xs text-ink-700 dark:text-linen-200/85 space-y-1 leading-relaxed">
+                    <li>Tap <strong>Download Android App (.APK)</strong> below.</li>
+                    <li>Open the downloaded <code>yashi-general-store.apk</code> file.</li>
+                    <li>Tap <strong>Install</strong> (allow “Install unknown apps” for Chrome if prompted).</li>
+                  </ol>
+                </div>
+              )}
+
               <div className="p-3.5 rounded-2xl bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#28352F] space-y-1.5">
                 <p className="font-semibold text-ink-900 dark:text-linen-50 flex items-center gap-2">
                   <Smartphone className="w-4 h-4 text-pine-700 dark:text-pine-400" />
-                  <span>Install on Android (Chrome)</span>
+                  <span>Alternative: Browser Home Screen (Android Chrome)</span>
                 </p>
                 <p className="text-xs text-ink-500 dark:text-[#9CA6A1] leading-relaxed">
                   Tap the <strong>⋮ menu</strong> at the top-right of Chrome, then choose <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.
@@ -1879,24 +1935,35 @@ export default function App() {
                   Tap the <strong>Share</strong> icon in Safari, scroll down, and tap <strong>“Add to Home Screen”</strong>.
                 </p>
               </div>
-
-              <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] leading-relaxed">
-                Android Google Play app packaging is included in this project (<code>client/android</code> + <code>PLAY_STORE_GUIDE.md</code>). Once published to Google Play Console, you can link your Play Store listing right here.
-              </p>
             </div>
 
-            {installPrompt.canInstallNative ? (
-              <button
-                type="button"
-                onClick={async () => {
-                  await installPrompt.triggerInstall();
-                  setInstallGuideOpen(false);
-                }}
-                className="w-full h-11 rounded-full bg-pine-700 hover:bg-pine-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2"
-              >
-                <Download className="w-4 h-4" />
-                <span>Install app now</span>
-              </button>
+            {!installPrompt.isIOS ? (
+              <div className="space-y-2">
+                <a
+                  href={ANDROID_APK_URL}
+                  download={ANDROID_APK_FILENAME}
+                  onClick={() => {
+                    handleApkDownload();
+                    setInstallGuideOpen(false);
+                  }}
+                  className="w-full h-11 rounded-full bg-pine-700 hover:bg-pine-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download Android App (.APK)</span>
+                </a>
+                {installPrompt.canInstallNative && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await installPrompt.triggerInstall();
+                      setInstallGuideOpen(false);
+                    }}
+                    className="w-full h-10 rounded-full bg-linen-100 dark:bg-[#1D2823] hover:bg-linen-200 dark:hover:bg-[#25332C] text-ink-700 dark:text-linen-200 text-xs font-semibold"
+                  >
+                    Or add Web App to Home Screen
+                  </button>
+                )}
+              </div>
             ) : (
               <button
                 type="button"
