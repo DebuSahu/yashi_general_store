@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ShieldCheck, ArrowRight, Lock, Eye, EyeOff, Settings, AlertCircle, CheckCircle2, Mail, User } from 'lucide-react';
+import { X, ShieldCheck, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { api } from '../api';
 import confetti from 'canvas-confetti';
 import { getUserFirstName } from '../utils/userHelper';
@@ -44,27 +44,19 @@ export default function GoogleAuthModal({
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [error, setError] = useState('');
 
-  // Quick Gmail sign-in fallback (works inside Android APK even when Google Cloud origin isn't whitelisted yet)
-  const [manualEmail, setManualEmail] = useState('');
-  const [manualName, setManualName] = useState('');
-
   const DEFAULT_GOOGLE_CLIENT_ID = '59926349381-1t44eucqdpgl1c4d2gghh8qf3coddf5r.apps.googleusercontent.com';
 
-  const [googleClientId, setGoogleClientId] = useState(() => {
-    try {
-      return (
-        shopSettings?.googleClientId ||
-        import.meta.env.VITE_GOOGLE_CLIENT_ID ||
-        localStorage.getItem('ygs_google_client_id') ||
-        DEFAULT_GOOGLE_CLIENT_ID
-      );
-    } catch {
-      return DEFAULT_GOOGLE_CLIENT_ID;
-    }
-  });
-
-  const [showConfigSetup, setShowConfigSetup] = useState(false);
-  const [tempClientIdInput, setTempClientIdInput] = useState('');
+  const googleClientId =
+    shopSettings?.googleClientId ||
+    import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+    (() => {
+      try {
+        return localStorage.getItem('ygs_google_client_id') || '';
+      } catch {
+        return '';
+      }
+    })() ||
+    DEFAULT_GOOGLE_CLIENT_ID;
 
   const [pendingAdminUser, setPendingAdminUser] = useState(null);
   const [adminPassword, setAdminPassword] = useState('');
@@ -72,14 +64,8 @@ export default function GoogleAuthModal({
 
   const isNativeApp =
     typeof window !== 'undefined' && Boolean(window.Capacitor?.isNativePlatform?.());
-  const currentOrigin =
-    typeof window !== 'undefined' ? window.location.origin : '';
-
-  useEffect(() => {
-    if (shopSettings?.googleClientId && !googleClientId) {
-      setGoogleClientId(shopSettings.googleClientId);
-    }
-  }, [shopSettings]);
+  const hasNativeGooglePlugin =
+    isNativeApp && Boolean(window.Capacitor?.Plugins?.NativeGoogleAuth?.signIn);
 
   useEffect(() => {
     if (!isOpen) {
@@ -87,12 +73,10 @@ export default function GoogleAuthModal({
       setIsSigningIn(false);
       setPendingAdminUser(null);
       setAdminPassword('');
-      setShowConfigSetup(false);
       return;
     }
 
-    // On native Capacitor WebView, skip auto-rendering GIS iframe which triggers origin_mismatch
-    // unless user explicitly triggers Google sign-in after registering https://localhost.
+    // Native Android app uses the native Google Account Picker — never render web GIS iframe
     if (isNativeApp) return;
 
     const initGoogleGis = () => {
@@ -134,7 +118,7 @@ export default function GoogleAuthModal({
 
   const handleGisCredentialResponse = (response) => {
     if (!response?.credential) {
-      setError('No credential received from Google.');
+      setError('No credential received from Google. Please try again.');
       return;
     }
     const payload = parseGoogleJwt(response.credential);
@@ -151,12 +135,58 @@ export default function GoogleAuthModal({
     });
   };
 
-  const handleTriggerGoogleOAuth = () => {
+  // Native Android Google Sign-In (stays 100% INSIDE the app — never opens Chrome!)
+  const handleNativeGoogleSignIn = async () => {
+    setError('');
+    setIsSigningIn(true);
+    try {
+      const account = await window.Capacitor.Plugins.NativeGoogleAuth.signIn({
+        serverClientId: (googleClientId || '').trim()
+      });
+
+      if (!account?.email) {
+        setError('Could not retrieve your Gmail address from Google.');
+        setIsSigningIn(false);
+        return;
+      }
+
+      await handleVerifiedGoogleProfile({
+        email: account.email,
+        name: account.name || 'Customer',
+        avatar: account.avatar || null,
+        googleSub: account.googleSub || null,
+        idToken: account.idToken || null,
+        verified: true
+      });
+    } catch (err) {
+      const code = String(err?.code || '');
+      const msg = err?.message || 'Google Sign-In failed.';
+      // Silent cancel if user simply dismissed the Android account chooser
+      if (code === '12501') {
+        setError('');
+      } else {
+        setError(msg);
+      }
+      setIsSigningIn(false);
+    }
+  };
+
+  // Trigger Google Sign-In (Native picker on Android, GIS/OAuth popup on Web)
+  const handleTriggerGoogleSignIn = () => {
+    if (hasNativeGooglePlugin) {
+      handleNativeGoogleSignIn();
+      return;
+    }
+
+    if (isNativeApp) {
+      setError('Please install the latest v1.2.0 Android APK so native Google Sign-In is available.');
+      return;
+    }
+
     setError('');
     const activeId = (googleClientId || '').trim();
-
     if (!activeId) {
-      setShowConfigSetup(true);
+      setError('Google OAuth Client ID is not configured.');
       return;
     }
 
@@ -169,14 +199,12 @@ export default function GoogleAuthModal({
           prompt: 'select_account',
           error_callback: () => {
             setIsSigningIn(false);
-            setError(
-              `Google popup couldn't complete for ${currentOrigin}. Use the Gmail form below to sign in instantly, or register ${currentOrigin} in Google Cloud Console.`
-            );
+            setError('Google Sign-In popup was closed or blocked. Please allow popups and try again.');
           },
           callback: async (tokenResponse) => {
             if (tokenResponse?.error) {
               setIsSigningIn(false);
-              setError(`Google Sign-In canceled or blocked (${tokenResponse.error}). You can use the Gmail sign-in form below.`);
+              setError(`Google Sign-In could not complete (${tokenResponse.error}).`);
               return;
             }
             if (tokenResponse?.access_token) {
@@ -186,7 +214,7 @@ export default function GoogleAuthModal({
                 });
                 const userInfo = await res.json();
                 if (userInfo?.email) {
-                  handleVerifiedGoogleProfile({
+                  await handleVerifiedGoogleProfile({
                     email: userInfo.email,
                     name: userInfo.name || userInfo.given_name || 'Customer',
                     avatar: userInfo.picture || null,
@@ -194,7 +222,7 @@ export default function GoogleAuthModal({
                     verified: true
                   });
                 } else {
-                  setError('Could not retrieve email from Google. Please use the Gmail form below.');
+                  setError('Could not retrieve your Gmail address from Google.');
                   setIsSigningIn(false);
                 }
               } catch (fetchErr) {
@@ -211,25 +239,8 @@ export default function GoogleAuthModal({
       }
     }
 
-    setError(`Google Sign-In isn't available in this view for ${currentOrigin}. Please sign in with your Gmail address below.`);
+    setError('Google Sign-In is still loading. Please try again in a moment.');
     setIsSigningIn(false);
-  };
-
-  const handleManualGmailSubmit = (e) => {
-    e.preventDefault();
-    setError('');
-    const cleanEmail = manualEmail.trim().toLowerCase();
-    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      setError('Please enter a valid email address (for example: name@gmail.com).');
-      return;
-    }
-    const cleanName = manualName.trim() || cleanEmail.split('@')[0].replace(/[._\-+]/g, ' ');
-    handleVerifiedGoogleProfile({
-      email: cleanEmail,
-      name: cleanName,
-      avatar: null,
-      verified: false
-    });
   };
 
   const handleVerifiedGoogleProfile = async (account, passwordToVerify = '') => {
@@ -276,7 +287,7 @@ export default function GoogleAuthModal({
         onLoginSuccess?.(res.user, res.token, res);
         onClose?.();
       } else {
-        setError(res?.error || 'Failed to sign in');
+        setError(res?.error || 'Failed to sign in with Google');
       }
     } catch (err) {
       setError('Sign-in error: ' + (err?.message || 'unknown error'));
@@ -296,26 +307,6 @@ export default function GoogleAuthModal({
     }
   };
 
-  const handleSaveClientId = (e) => {
-    e.preventDefault();
-    const trimmed = tempClientIdInput.trim();
-    if (!trimmed.includes('.apps.googleusercontent.com')) {
-      setError('Enter a valid Google OAuth Client ID ending with .apps.googleusercontent.com');
-      return;
-    }
-    setGoogleClientId(trimmed);
-    try {
-      localStorage.setItem('ygs_google_client_id', trimmed);
-    } catch {}
-    setShowConfigSetup(false);
-    setError('');
-    onShowToast?.({
-      type: 'success',
-      title: 'Google Client ID saved',
-      message: 'Google Sign-In updated.'
-    });
-  };
-
   const modalContent = (
     <div
       onClick={onClose}
@@ -331,7 +322,7 @@ export default function GoogleAuthModal({
             <GoogleGLogo className="w-6 h-6 shrink-0" />
             <div>
               <h3 className="font-display text-lg font-semibold text-ink-900 dark:text-linen-50 leading-tight">
-                Sign in
+                Sign in with Google
               </h3>
               <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1]">
                 Yashi General Store
@@ -348,8 +339,8 @@ export default function GoogleAuthModal({
           </button>
         </div>
 
-        {/* Content */}
-        <div className="p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4 overflow-y-auto">
+        {/* Body */}
+        <div className="p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-4 overflow-y-auto">
           {error && (
             <div className="p-3 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-xl text-rose-700 dark:text-rose-300 text-xs font-medium leading-relaxed flex items-start gap-2">
               <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
@@ -366,9 +357,13 @@ export default function GoogleAuthModal({
                 </div>
 
                 <div className="flex items-center gap-2.5 p-2.5 bg-white dark:bg-[#1D2823] rounded-xl border border-pine-100 dark:border-pine-900">
-                  <div className="w-8 h-8 rounded-full bg-pine-700 text-white font-semibold text-xs flex items-center justify-center shrink-0">
-                    {(pendingAdminUser.name || 'A').charAt(0).toUpperCase()}
-                  </div>
+                  {pendingAdminUser.avatar ? (
+                    <img src={pendingAdminUser.avatar} alt="" className="w-8 h-8 rounded-full object-cover shrink-0" />
+                  ) : (
+                    <div className="w-8 h-8 rounded-full bg-pine-700 text-white font-semibold text-xs flex items-center justify-center shrink-0">
+                      {(pendingAdminUser.name || 'A').charAt(0).toUpperCase()}
+                    </div>
+                  )}
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-ink-900 dark:text-white truncate">{pendingAdminUser.name}</p>
                     <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] truncate">{pendingAdminUser.email}</p>
@@ -418,124 +413,46 @@ export default function GoogleAuthModal({
                 </button>
               </div>
             </form>
-          ) : showConfigSetup ? (
-            <form onSubmit={handleSaveClientId} className="space-y-3">
-              <div className="p-3.5 bg-linen-50 dark:bg-[#1D2823] rounded-2xl border border-linen-200 dark:border-[#2B3A32] space-y-2">
-                <p className="text-xs font-semibold text-ink-900 dark:text-white flex items-center gap-1.5">
-                  <Settings className="w-4 h-4 text-pine-700 dark:text-pine-300" />
-                  <span>Google OAuth Client ID</span>
-                </p>
-                <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] leading-relaxed">
-                  Add <code className="px-1 py-0.5 rounded bg-linen-200/70 dark:bg-[#28362F]">{currentOrigin}</code> to Authorized JavaScript origins in Google Cloud Console for native OAuth popups.
-                </p>
-                <input
-                  type="text"
-                  required
-                  placeholder="xxx.apps.googleusercontent.com"
-                  value={tempClientIdInput}
-                  onChange={(e) => setTempClientIdInput(e.target.value)}
-                  className="w-full h-10 px-3 text-xs bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#2B3A32] rounded-xl font-mono text-ink-900 dark:text-white"
-                />
-              </div>
-
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowConfigSetup(false)}
-                  className="h-10 px-4 bg-linen-100 dark:bg-[#1D2823] text-ink-700 dark:text-linen-200 font-semibold text-xs rounded-full"
-                >
-                  Back
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 h-10 bg-pine-700 hover:bg-pine-800 text-white font-semibold text-xs rounded-full"
-                >
-                  Save Client ID
-                </button>
-              </div>
-            </form>
           ) : (
             <div className="space-y-4">
-              {/* Quick Gmail + Name Form (Always works in Android APK & browser!) */}
-              <form onSubmit={handleManualGmailSubmit} className="space-y-2.5">
-                <p className="text-xs font-medium text-ink-500 dark:text-[#9CA6A1]">
-                  Sign in with your Gmail address to save orders &amp; get receipts:
+              <div className="text-center space-y-1.5 pt-1">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] flex items-center justify-center">
+                  <GoogleGLogo className="w-8 h-8" />
+                </div>
+                <p className="text-xs sm:text-sm text-ink-500 dark:text-[#9CA6A1] max-w-xs mx-auto leading-relaxed pt-1">
+                  {isNativeApp
+                    ? 'Choose your Google account right inside the app to order and track deliveries.'
+                    : 'Sign in with your verified Google account to place orders and track deliveries.'}
                 </p>
-
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="email"
-                    required
-                    placeholder="you@gmail.com"
-                    value={manualEmail}
-                    onChange={(e) => setManualEmail(e.target.value)}
-                    className="w-full h-11 pl-10 pr-4 text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:outline-none focus:border-pine-600 text-ink-900 dark:text-white"
-                  />
-                </div>
-
-                <div className="relative">
-                  <User className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    placeholder="Your name (optional)"
-                    value={manualName}
-                    onChange={(e) => setManualName(e.target.value)}
-                    className="w-full h-11 pl-10 pr-4 text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:outline-none focus:border-pine-600 text-ink-900 dark:text-white"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSigningIn || !manualEmail.trim()}
-                  className="w-full h-11 rounded-full bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
-                >
-                  <span>{isSigningIn ? 'Signing in...' : 'Continue with Gmail'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-
-              {/* Divider */}
-              <div className="flex items-center gap-3">
-                <div className="h-px flex-1 bg-linen-200 dark:bg-[#24302A]" />
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-400 dark:text-[#7E8A84]">
-                  Or Google OAuth
-                </span>
-                <div className="h-px flex-1 bg-linen-200 dark:bg-[#24302A]" />
               </div>
 
-              {/* Google OAuth Button */}
-              <div className="flex flex-col items-center gap-2">
+              <div className="flex flex-col items-center gap-2.5">
                 {!isNativeApp && <div ref={googleBtnContainerRef} className="flex justify-center w-full" />}
                 <button
                   type="button"
-                  onClick={handleTriggerGoogleOAuth}
+                  onClick={handleTriggerGoogleSignIn}
                   disabled={isSigningIn}
-                  className="w-full h-11 px-4 bg-white dark:bg-[#1D2823] hover:bg-linen-50 dark:hover:bg-[#25332C] text-ink-900 dark:text-white font-semibold text-xs sm:text-sm rounded-full border border-linen-200 dark:border-[#2B3A32] flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
+                  className="w-full h-12 px-5 bg-white dark:bg-[#1D2823] hover:bg-linen-50 dark:hover:bg-[#25332C] text-ink-900 dark:text-white font-semibold text-sm rounded-full border-2 border-linen-200 dark:border-[#2B3A32] hover:border-pine-600 flex items-center justify-center gap-3 transition-colors disabled:opacity-50 shadow-sm"
                 >
-                  <GoogleGLogo className="w-4 h-4 shrink-0" />
-                  <span>{isSigningIn ? 'Connecting...' : 'Sign in with Google popup'}</span>
+                  <GoogleGLogo className="w-5 h-5 shrink-0" />
+                  <span>{isSigningIn ? 'Opening Google...' : 'Continue with Google'}</span>
+                  <ArrowRight className="w-4 h-4 text-pine-700 dark:text-pine-400 ml-auto shrink-0" />
                 </button>
-                {isNativeApp && (
-                  <p className="text-[10px] text-center text-ink-400 dark:text-[#7E8A84] leading-relaxed">
-                    Using the Gmail box above works right away in the Android app. For the Google popup, add <code>https://localhost</code> to Authorized JavaScript origins in Google Cloud Console.
-                  </p>
-                )}
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-linen-100 dark:border-[#24302A] text-[10px] text-ink-400 dark:text-[#7E8A84]">
-                <span className="inline-flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3 text-pine-700 dark:text-pine-400" />
-                  No customer password needed
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowConfigSetup(true)}
-                  className="hover:text-pine-700 dark:hover:text-pine-300 inline-flex items-center gap-1"
-                >
-                  <Settings className="w-3 h-3" />
-                  OAuth settings
-                </button>
+              <div className="p-3.5 bg-linen-50 dark:bg-[#1D2823] rounded-2xl border border-linen-200 dark:border-[#2B3A32] space-y-1.5 text-[11px] text-ink-500 dark:text-[#9CA6A1]">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-pine-700 dark:text-pine-400 shrink-0" />
+                  <span>Verified Gmail sign-in only</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-pine-700 dark:text-pine-400 shrink-0" />
+                  <span>{isNativeApp ? 'Stays inside the app (no Chrome redirect)' : 'Instant account selection with Google'}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-pine-700 dark:text-pine-400 shrink-0" />
+                  <span>Saves your order history &amp; PDF receipts</span>
+                </div>
               </div>
             </div>
           )}

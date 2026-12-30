@@ -364,18 +364,18 @@ export default function CheckoutModal({
           {/* Content Body */}
           <div className="p-3.5 sm:p-6 overflow-y-auto flex-1 space-y-4 pb-6 overscroll-contain">
             
-            {/* STEP 1: GMAIL SIGN IN / GUEST (NO MOBILE/OTP REQUIRED AT LOGIN) */}
+            {/* STEP 1: STRICT GOOGLE / GMAIL SIGN IN */}
             {step === 1 && (
-              <div className="space-y-4 max-w-md mx-auto py-2">
+              <div className="space-y-4 max-w-md mx-auto py-4">
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-pine-100 dark:bg-pine-950 text-pine-700 dark:text-pine-300 rounded-2xl flex items-center justify-center mx-auto mb-2">
+                  <div className="w-14 h-14 bg-pine-50 dark:bg-pine-950/60 border border-pine-100 dark:border-pine-800 rounded-2xl flex items-center justify-center mx-auto mb-3">
                     <GoogleGLogo className="w-7 h-7" />
                   </div>
-                  <h3 className="text-base font-bold text-ink-900 dark:text-white">
-                    Sign in with Gmail to Complete Delivery
+                  <h3 className="font-display text-xl font-semibold text-ink-900 dark:text-white">
+                    Sign in with Google to order
                   </h3>
-                  <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mt-1">
-                    Automatic 1-click passwordless login. Mobile number is only needed in the next step when confirming your address.
+                  <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mt-1.5 leading-relaxed">
+                    Use your verified Gmail account to confirm your delivery and receive receipts. Your mobile number is asked in the next step for doorstep contact.
                   </p>
                 </div>
 
@@ -386,48 +386,15 @@ export default function CheckoutModal({
                   </div>
                 )}
 
-                {/* Primary Google Sign-in Button */}
                 <button
                   type="button"
                   onClick={() => setGoogleModalOpen(true)}
-                  className="w-full py-3 px-4 bg-white dark:bg-[#1D2823] hover:bg-linen-50 dark:hover:bg-[#26342D] text-ink-900 dark:text-white font-bold text-xs sm:text-sm rounded-2xl border-2 border-linen-200 dark:border-[#2B3A32] hover:border-linen-300 shadow-sm flex items-center justify-center gap-3 transition active:scale-98 group"
+                  className="w-full h-12 px-5 bg-white dark:bg-[#1D2823] hover:bg-linen-50 dark:hover:bg-[#26342D] text-ink-900 dark:text-white font-semibold text-sm rounded-full border-2 border-linen-200 dark:border-[#2B3A32] hover:border-pine-600 shadow-sm flex items-center justify-center gap-3 transition"
                 >
-                  <GoogleGLogo className="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform" />
-                  <span>Continue with Google / Gmail (No Password)</span>
+                  <GoogleGLogo className="w-5 h-5 shrink-0" />
+                  <span>Continue with Google</span>
+                  <ArrowRight className="w-4 h-4 text-pine-700 dark:text-pine-400 ml-auto shrink-0" />
                 </button>
-
-                <div className="relative flex py-0.5 items-center">
-                  <div className="flex-grow border-t border-linen-200 dark:border-[#2B3A32]" />
-                  <span className="flex-shrink mx-3 text-[10px] text-ink-400 dark:text-[#9CA6A1] font-bold uppercase">
-                    Or Quick Guest Checkout
-                  </span>
-                  <div className="flex-grow border-t border-linen-200 dark:border-[#2B3A32]" />
-                </div>
-
-                <form onSubmit={handleContinueAsGuest} className="space-y-3">
-                  <div>
-                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
-                      Your Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Ramesh Kumar"
-                      value={guestName}
-                      onChange={(e) => setGuestName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 font-semibold dark:text-white"
-                      autoFocus
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={!guestName.trim()}
-                    className="w-full py-2.5 bg-pine-700 hover:bg-pine-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50"
-                  >
-                    Proceed to Address & Delivery Details →
-                  </button>
-                </form>
               </div>
             )}
 

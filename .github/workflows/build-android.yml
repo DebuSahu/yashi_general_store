@@ -49,16 +49,6 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x client/android/gradlew
 
-      - name: Build Debug APK (ready to install on any Android phone)
-        working-directory: client/android
-        run: ./gradlew assembleDebug --no-daemon
-
-      - name: Upload Debug APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: yashi-store-debug-apk
-          path: client/android/app/build/outputs/apk/debug/app-debug.apk
-
       - name: Decode Release Keystore (if GitHub Secrets are configured)
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -66,12 +56,42 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then
             printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 --decode > "${{ runner.temp }}/release.jks"
             echo "ANDROID_KEYSTORE_PATH=${{ runner.temp }}/release.jks" >> "$GITHUB_ENV"
-            echo "Signing release AAB with configured keystore."
+            echo "HAS_KEYSTORE=true" >> "$GITHUB_ENV"
+            echo "Signing release APK and AAB with configured keystore."
           else
-            echo "No ANDROID_KEYSTORE_BASE64 secret found; building unsigned AAB."
+            echo "HAS_KEYSTORE=false" >> "$GITHUB_ENV"
+            echo "No ANDROID_KEYSTORE_BASE64 secret found; building debug APK and unsigned AAB."
           fi
 
-      - name: Build Release AAB (Signed if secrets set, for Google Play Console)
+      - name: Build Signed Release APK (same SHA-1 as Play Store — best for testing Google Sign-In)
+        if: env.HAS_KEYSTORE == 'true'
+        working-directory: client/android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Upload Signed Release APK artifact
+        if: env.HAS_KEYSTORE == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: yashi-store-release-apk
+          path: client/android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Build Debug APK (fallback when no keystore secret is set)
+        if: env.HAS_KEYSTORE != 'true'
+        working-directory: client/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Debug APK artifact
+        if: env.HAS_KEYSTORE != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: yashi-store-debug-apk
+          path: client/android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Build Release AAB (for Google Play Console)
         working-directory: client/android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}

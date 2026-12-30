@@ -397,6 +397,9 @@ export default function App() {
   };
 
   const handleLogoutUser = () => {
+    try {
+      window.Capacitor?.Plugins?.NativeGoogleAuth?.signOut?.();
+    } catch {}
     setUser(null);
     setAdminUser(null);
     setIsAdminView(false);

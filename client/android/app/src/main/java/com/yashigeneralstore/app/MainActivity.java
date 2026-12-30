@@ -14,6 +14,8 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Register native Google Sign-In plugin BEFORE super.onCreate (Capacitor 6 requirement)
+        registerPlugin(NativeGoogleAuthPlugin.class);
         super.onCreate(savedInstanceState);
 
         Window window = getWindow();
@@ -24,7 +26,7 @@ public class MainActivity extends BridgeActivity {
         window.setNavigationBarColor(barColor);
         window.getDecorView().setBackgroundColor(barColor);
 
-        // Opt into explicit inset handling so Android 15/16 edge-to-edge NEVER overlaps the header
+        // Explicit inset handling so Android 15/16 edge-to-edge NEVER overlaps the header
         WindowCompat.setDecorFitsSystemWindows(window, false);
 
         WindowInsetsControllerCompat controller =

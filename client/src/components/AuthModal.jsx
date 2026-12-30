@@ -213,12 +213,12 @@ export default function AuthModal({
             <div className="space-y-4">
               
               <div className="bg-pine-50 dark:bg-pine-950/40 p-3.5 rounded-2xl border border-pine-200 dark:border-pine-800/60 text-xs text-pine-950 dark:text-pine-200 space-y-1">
-                <p className="font-extrabold flex items-center gap-1.5">
+                <p className="font-semibold flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-pine-700 shrink-0" />
-                  <span>Instant 1-Click Login via Gmail</span>
+                  <span>Verified Google Sign-In</span>
                 </p>
                 <p className="text-[11px] text-pine-800 dark:text-pine-300/80 leading-relaxed">
-                  No password or mobile OTP needed to browse and manage your account. (Mobile number is only asked later when placing your home delivery order).
+                  Sign in with your Gmail account to place orders and track deliveries. Your mobile number is only asked when confirming your delivery address.
                 </p>
               </div>
 
