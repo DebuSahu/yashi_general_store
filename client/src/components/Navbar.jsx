@@ -1,24 +1,22 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  ShoppingCart,
-  Store,
+  ShoppingBag,
   ShieldCheck,
-  User,
   Search,
   PackageCheck,
-  PhoneCall,
   MapPin,
   Heart,
   History,
-  Sparkles,
   Plus,
-  ArrowRight,
   Sun,
   Moon,
-  Mail,
   LogOut,
-  X
+  X,
+  ChevronDown,
+  User,
+  Menu,
+  Download
 } from 'lucide-react';
 import YGSLogo from './YGSLogo';
 import { GoogleGLogo } from './GoogleAuthModal';
@@ -37,10 +35,11 @@ export default function Navbar({
   onOpenGoogleAuth,
   onOpenOrders,
   onOpenAdmin,
+  onOpenLocationChecker,
+  onInstallApp,
   user,
   onLogoutUser,
   adminUser,
-  onLogoutAdmin,
   shopSettings,
   products = [],
   onAddToCart,
@@ -49,29 +48,28 @@ export default function Navbar({
   toggleTheme
 }) {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const searchContainerRef = useRef(null);
-  const mobileMenuRef = useRef(null);
+  const accountMenuRef = useRef(null);
 
-  const storePhone = shopSettings?.phone || '+91 98765 43210';
-  const storeEmail = shopSettings?.email || 'debusahu121@gmail.com';
   const userFirstName = user ? getUserFirstName(user) : '';
+  const maxRadius = shopSettings?.maxDeliveryRadiusKm || 5;
 
-  // Close dropdown on click outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (searchContainerRef.current && !searchContainerRef.current.contains(e.target)) {
         setIsSearchFocused(false);
       }
-      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
-        setMobileMenuOpen(false);
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
+        setAccountMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Filter products for autocomplete dropdown
   const autocompleteSuggestions = (searchTerm || '').trim().length >= 2
     ? (products || [])
         .filter((p) =>
@@ -81,7 +79,7 @@ export default function Navbar({
             (p?.category || '').toLowerCase().includes((searchTerm || '').toLowerCase())
           )
         )
-        .slice(0, 5)
+        .slice(0, 6)
     : [];
 
   const trendingTags = [
@@ -89,78 +87,91 @@ export default function Navbar({
     'Malai Paneer',
     'Amul Butter',
     'Fresh Potato',
-    'Aashirvaad Atta',
-    'Kulfi Ice Cream'
+    'Chakki Atta',
+    'Kulfi'
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-xs transition-colors duration-200 w-full max-w-full">
-      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 w-full max-w-full">
-        <div className="flex items-center justify-between min-h-[60px] sm:h-20 gap-2 sm:gap-4 py-2 sm:py-0 w-full">
-          
-          {/* Logo & Store Branding - Full Visibility on Mobile */}
-          <div
-            onClick={() => {
-              setSearchTerm('');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="flex items-center space-x-2 sm:space-x-3 cursor-pointer min-w-0 flex-1 sm:flex-initial"
-          >
-            <YGSLogo size="sm" className="sm:hidden shrink-0" />
-            <YGSLogo size="md" className="hidden sm:inline-flex shrink-0" />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-sm xs:text-base sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                  Yashi General Store
+    <header className="sticky top-0 z-40 bg-linen-50/95 dark:bg-[#0D1411]/95 backdrop-blur-md border-b border-linen-200 dark:border-[#24302A] transition-colors duration-200 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 md:h-[72px] gap-2.5 lg:gap-6">
+
+          {/* Left: Brand & Location Chip */}
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchTerm('');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="flex items-center gap-2 sm:gap-2.5 text-left group min-w-0"
+            >
+              <YGSLogo size="sm" className="md:hidden" />
+              <YGSLogo size="md" className="hidden md:inline-flex" />
+              <div className="min-w-0">
+                <span className="font-display text-[17px] md:text-[21px] font-semibold tracking-tight text-ink-900 dark:text-linen-50 block leading-none truncate">
+                  Yashi Store
                 </span>
-                <span className="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 text-[8px] sm:text-[11px] font-black px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-full uppercase tracking-wider shrink-0 border border-emerald-300 dark:border-emerald-800">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                  <span>5km Delivery</span>
+                <span className="hidden md:block text-[11px] font-medium text-ink-500 dark:text-[#9CA6A1] mt-0.5 truncate">
+                  General &amp; Fresh Grocery
+                </span>
+                <span className="md:hidden text-[10px] font-medium text-pine-700 dark:text-pine-400 mt-0.5 block truncate">
+                  Mirpur Cantt · {maxRadius} km
                 </span>
               </div>
-              <p className="text-[9px] sm:text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5 font-medium truncate">
-                <MapPin className="h-3 w-3 text-emerald-600 shrink-0" />
-                <span className="truncate">Mirpur Cantt, Kanpur • <span className="hidden sm:inline">Call: {storePhone}</span><span className="sm:hidden">{storePhone}</span></span>
-              </p>
-            </div>
+            </button>
+
+            {onOpenLocationChecker && (
+              <button
+                type="button"
+                onClick={onOpenLocationChecker}
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] hover:border-pine-300 dark:hover:border-pine-600 text-xs text-ink-700 dark:text-linen-200 transition-colors"
+                title="Check if your address is inside our delivery zone"
+              >
+                <MapPin className="w-3.5 h-3.5 text-pine-700 dark:text-pine-400 shrink-0" />
+                <span className="font-medium">Mirpur Cantt</span>
+                <span className="text-ink-400 dark:text-[#6E7C76]">·</span>
+                <span className="text-pine-700 dark:text-pine-400 font-semibold">{maxRadius} km</span>
+              </button>
+            )}
           </div>
 
-          {/* Desktop Search Bar with Instant Autocomplete */}
-          <div ref={searchContainerRef} className="hidden md:flex flex-1 max-w-md mx-3 relative">
+          {/* Center: Clean Search Bar (Desktop) */}
+          <div ref={searchContainerRef} className="hidden md:flex flex-1 max-w-xl relative">
             <div className="relative w-full">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                <Search className="h-4 w-4" />
-              </div>
+              <Search className="w-4 h-4 text-ink-400 dark:text-[#7E8A84] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Search milk, paneer, veggies, atta, stationery..."
+                placeholder="Search milk, paneer, vegetables, atta, stationery..."
                 value={searchTerm}
                 onFocus={() => setIsSearchFocused(true)}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
                   setIsSearchFocused(true);
                 }}
-                className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white dark:focus:bg-slate-750 transition font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                className="w-full h-11 pl-11 pr-10 text-sm bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full text-ink-900 dark:text-linen-50 placeholder:text-ink-400 dark:placeholder:text-[#7E8A84] focus:outline-none focus:border-pine-600 dark:focus:border-pine-400 focus:ring-2 focus:ring-pine-600/15 transition-all"
               />
               {searchTerm && (
                 <button
+                  type="button"
                   onClick={() => setSearchTerm('')}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold"
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-ink-400 hover:text-ink-900 dark:hover:text-white hover:bg-linen-100 dark:hover:bg-[#1D2823] transition-colors"
                 >
-                  ✕
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
             {/* Instant Search Suggestions Dropdown */}
             {isSearchFocused && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 space-y-2.5">
+              <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#151E1A] rounded-2xl shadow-card border border-linen-200 dark:border-[#28352F] p-3 z-50 animate-modal-in">
                 {autocompleteSuggestions.length > 0 ? (
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1 block mb-1.5">
-                      Matching Products ({autocompleteSuggestions.length})
-                    </span>
-                    <div className="space-y-1">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-400 dark:text-[#7E8A84] px-2 mb-1.5">
+                      Matches ({autocompleteSuggestions.length})
+                    </p>
+                    <div className="divide-y divide-linen-100 dark:divide-[#202B26]">
                       {autocompleteSuggestions.map((item) => (
                         <div
                           key={item.id}
@@ -168,21 +179,23 @@ export default function Navbar({
                             onOpenQuickView?.(item);
                             setIsSearchFocused(false);
                           }}
-                          className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition"
+                          className="flex items-center justify-between px-2 py-2 rounded-xl hover:bg-linen-50 dark:hover:bg-[#1C2621] cursor-pointer transition-colors"
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="flex items-center gap-3 min-w-0">
                             <img
                               src={item.image}
                               alt={item.name}
-                              className="w-9 h-9 rounded-lg object-cover bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200 dark:border-slate-700"
+                              className="w-10 h-10 rounded-lg object-cover bg-linen-100 dark:bg-[#1C2621] shrink-0"
                               onError={(e) => { e.currentTarget.src = './images/hero_banner.jpg'; }}
                             />
                             <div className="min-w-0">
-                              <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                              <p className="text-sm font-semibold text-ink-900 dark:text-linen-50 truncate">
                                 {item.name}
                               </p>
-                              <p className="text-[10px] text-emerald-700 dark:text-emerald-400 font-black">
-                                ₹{item.price} <span className="text-slate-400 dark:text-slate-500 font-normal">/ {item.unit}</span>
+                              <p className="text-xs text-ink-500 dark:text-[#9CA6A1] tabular-nums">
+                                <span className="font-semibold text-pine-700 dark:text-pine-400">₹{item.price}</span>
+                                <span className="mx-1.5 text-linen-300 dark:text-[#3A4A42]">·</span>
+                                <span>{item.unit}</span>
                               </p>
                             </div>
                           </div>
@@ -193,25 +206,24 @@ export default function Navbar({
                               e.stopPropagation();
                               onAddToCart?.(item);
                             }}
-                            className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:text-emerald-300 transition active:scale-95 shadow-2xs"
+                            className="w-8 h-8 rounded-full bg-pine-50 dark:bg-pine-900/50 hover:bg-pine-700 text-pine-700 dark:text-pine-300 hover:text-white flex items-center justify-center transition-colors shrink-0"
                             title="Add to cart"
                           >
-                            <Plus className="w-3.5 h-3.5" />
+                            <Plus className="w-4 h-4" />
                           </button>
                         </div>
                       ))}
                     </div>
                   </div>
                 ) : searchTerm.trim().length >= 2 ? (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-2">
-                    No products found for "{searchTerm}"
+                  <p className="text-sm text-ink-500 dark:text-[#9CA6A1] text-center py-4">
+                    No products found for “{searchTerm}”
                   </p>
                 ) : (
-                  <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1 flex items-center gap-1 mb-1.5">
-                      <Sparkles className="w-3 h-3 text-amber-500" />
-                      <span>Trending Searches</span>
-                    </span>
+                  <div className="p-1">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-400 dark:text-[#7E8A84] mb-2">
+                      Popular searches
+                    </p>
                     <div className="flex flex-wrap gap-1.5">
                       {trendingTags.map((tag) => (
                         <button
@@ -221,7 +233,7 @@ export default function Navbar({
                             setSearchTerm(tag);
                             setIsSearchFocused(false);
                           }}
-                          className="text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 px-2.5 py-1 rounded-xl text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition"
+                          className="text-xs font-medium bg-linen-100 dark:bg-[#1D2823] hover:bg-pine-50 dark:hover:bg-pine-900/50 hover:text-pine-700 dark:hover:text-pine-300 px-3 py-1.5 rounded-full text-ink-700 dark:text-linen-200 transition-colors"
                         >
                           {tag}
                         </button>
@@ -233,352 +245,436 @@ export default function Navbar({
             )}
           </div>
 
-          {/* Mobile Right: Single Clean Profile / Settings Trigger (Leaves Store Title Uncluttered!) */}
-          <div ref={mobileMenuRef} className="md:hidden relative shrink-0">
-            {user ? (
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="flex items-center gap-1.5 p-1 rounded-full border-2 border-emerald-400 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/80 active:scale-95 transition shadow-sm"
-                title="Account & Settings Menu"
-              >
-                {user?.avatar ? (
-                  <img
-                    src={user.avatar}
-                    alt={userFirstName}
-                    className="w-8 h-8 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="w-8 h-8 rounded-full bg-emerald-600 text-white text-xs font-black flex items-center justify-center">
-                    {userFirstName.charAt(0).toUpperCase()}
-                  </div>
-                )}
-              </button>
-            ) : (
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={onOpenGoogleAuth}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-black text-slate-800 dark:text-white bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xs active:scale-95"
-                >
-                  <GoogleGLogo className="w-4 h-4" />
-                  <span>Sign In</span>
-                </button>
-              </div>
-            )}
-
-            {/* Mobile Profile & Actions Bottom Sheet Drawer (Never Clipped, 100% Readable!) */}
-            {mobileMenuOpen && user && typeof document !== 'undefined' && createPortal(
-              <div
-                onClick={() => setMobileMenuOpen(false)}
-                className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 md:hidden animate-in fade-in duration-200"
-              >
-                <div
-                  ref={mobileMenuRef}
-                  onClick={(e) => e.stopPropagation()}
-                  className="w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-slate-200 dark:border-slate-800 p-5 space-y-4 animate-in slide-in-from-bottom duration-200 max-h-[90vh] overflow-y-auto pb-8 text-slate-900 dark:text-white"
-                >
-                  {/* Drag Handle on mobile */}
-                  <div className="w-12 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mx-auto -mt-1 mb-2 sm:hidden" />
-
-                  {/* Header with Title & Close Button */}
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                    <span className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      My Account & Settings
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                    >
-                      <X className="w-5 h-5" />
-                    </button>
-                  </div>
-
-                  {/* User Profile Card */}
-                  <div className="flex items-center gap-3 p-3.5 bg-emerald-50 dark:bg-emerald-950/60 rounded-2xl border border-emerald-200 dark:border-emerald-800">
-                    {user?.avatar ? (
-                      <img
-                        src={user.avatar}
-                        alt={userFirstName}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-emerald-400 shrink-0"
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-emerald-600 text-white font-black text-base flex items-center justify-center shrink-0">
-                        {userFirstName.charAt(0).toUpperCase()}
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <p className="text-sm font-black text-slate-900 dark:text-white truncate">
-                        {user?.name || userFirstName}
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                        {user?.email || 'Logged in via Gmail'}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Menu Actions */}
-                  <div className="space-y-2 text-xs font-bold text-slate-700 dark:text-slate-300">
-                    {/* Appearance Switcher */}
-                    <button
-                      type="button"
-                      onClick={() => toggleTheme?.()}
-                      className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
-                        <span>Appearance Theme</span>
-                      </span>
-                      <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/80">
-                        {theme === 'dark' ? 'Dark Mode 🌙' : 'Light Mode ☀️'}
-                      </span>
-                    </button>
-
-                    {/* Admin Portal if admin */}
-                    {adminUser && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          onOpenAdmin?.();
-                        }}
-                        className="w-full flex items-center justify-between p-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white shadow-md transition"
-                      >
-                        <span className="flex items-center gap-2.5 font-black">
-                          <ShieldCheck className="w-5 h-5 text-yellow-300" />
-                          <span>Store Owner Admin Portal</span>
-                        </span>
-                        <span className="text-xs bg-white/20 text-white px-2.5 py-0.5 rounded-full font-black">
-                          Enter →
-                        </span>
-                      </button>
-                    )}
-
-                    {/* Past Orders */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        onOpenOrderHistory?.();
-                      }}
-                      className="w-full flex items-center gap-2.5 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition border border-transparent hover:border-slate-200"
-                    >
-                      <History className="w-4 h-4 text-slate-500" />
-                      <span>Past Orders & Reorder</span>
-                    </button>
-
-                    {/* Track Delivery */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        onOpenOrders?.();
-                      }}
-                      className="w-full flex items-center gap-2.5 p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition border border-transparent hover:border-slate-200"
-                    >
-                      <PackageCheck className="w-4 h-4 text-emerald-600" />
-                      <span>Track Live Orders</span>
-                    </button>
-
-                    {/* Wishlist */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        onOpenWishlist?.();
-                      }}
-                      className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition border border-transparent hover:border-slate-200"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Heart className="w-4 h-4 text-rose-500" />
-                        <span>My Wishlist</span>
-                      </span>
-                      {wishlistCount > 0 && (
-                        <span className="text-xs font-black bg-rose-500 text-white px-2 py-0.5 rounded-full">
-                          {wishlistCount}
-                        </span>
-                      )}
-                    </button>
-
-                    {/* Logout */}
-                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          onLogoutUser?.();
-                        }}
-                        className="w-full flex items-center gap-2.5 p-3 rounded-2xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition font-black"
-                      >
-                        <LogOut className="w-4 h-4" />
-                        <span>Sign Out of Account</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>,
-              document.body
-            )}
-          </div>
-
-          {/* Desktop Only: Action Buttons Toolbar (Hidden on Mobile) */}
-          <div className="hidden md:flex items-center space-x-1.5 shrink-0">
-            
-            {/* DARK THEME TOGGLE BUTTON */}
+          {/* Right: Streamlined Desktop Actions (Theme, Orders/Account menu, Wishlist, Cart) */}
+          <div className="hidden md:flex items-center gap-1.5 shrink-0">
             <button
+              type="button"
               onClick={toggleTheme}
-              className="p-1.5 sm:p-2 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition active:scale-95"
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="w-10 h-10 rounded-full flex items-center justify-center text-ink-500 dark:text-linen-200 hover:bg-linen-100 dark:hover:bg-[#1D2823] transition-colors"
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              {theme === 'dark' ? (
-                <Sun className="h-4 w-4 sm:h-5 sm:w-5" />
-              ) : (
-                <Moon className="h-4 w-4 sm:h-5 sm:w-5" />
-              )}
+              {theme === 'dark' ? <Sun className="w-[18px] h-[18px] text-harvest-400" /> : <Moon className="w-[18px] h-[18px]" />}
             </button>
 
-            {/* STORE ADMIN PORTAL BUTTON (Visible ONLY when logged in as authorized admin) */}
-            {adminUser && (
-              <button
-                onClick={onOpenAdmin}
-                className="flex items-center space-x-1 px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs font-black rounded-xl shadow-xs transition active:scale-95 shrink-0 bg-purple-600 hover:bg-purple-700 text-white"
-                title="Store Admin Portal (Manage Orders, Inventory & Store Settings)"
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>Admin Portal</span>
-              </button>
-            )}
-
-            {/* Desktop Only: Wishlist Button */}
             <button
+              type="button"
               onClick={onOpenWishlist}
-              className="hidden sm:inline-flex relative p-1.5 sm:p-2 text-slate-700 dark:text-slate-300 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-800 rounded-xl transition active:scale-95"
-              title="My Wishlist"
+              className="relative w-10 h-10 rounded-full flex items-center justify-center text-ink-500 dark:text-linen-200 hover:bg-linen-100 dark:hover:bg-[#1D2823] transition-colors"
+              title="Saved wishlist"
+              aria-label="Wishlist"
             >
-              <Heart className="h-4 w-4 sm:h-5 sm:w-5" />
+              <Heart className="w-[18px] h-[18px]" />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-rose-500 text-white font-black text-[9px] sm:text-[10px] w-4 h-4 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-xs">
+                <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 bg-harvest-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center tabular-nums">
                   {wishlistCount}
                 </span>
               )}
             </button>
 
-            {/* Desktop Only: Past Orders History Button */}
-            <button
-              onClick={onOpenOrderHistory}
-              className="hidden md:flex items-center space-x-1 px-2.5 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition"
-              title="View past order history & 1-click reorder"
-            >
-              <History className="h-4 w-4 text-slate-600 dark:text-slate-400" />
-              <span>Past Orders</span>
-            </button>
-
-            {/* Desktop Only: Track Orders Button */}
-            <button
-              onClick={onOpenOrders}
-              className="hidden lg:flex items-center space-x-1 px-3 py-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 rounded-xl border border-emerald-200 dark:border-emerald-800 transition"
-              title="Track existing delivery requests"
-            >
-              <PackageCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-              <span>Track Orders</span>
-            </button>
-
-            {/* Customer Profile / Gmail Login - ONLY FIRST NAME ON TOP */}
-            {user ? (
-              <div className="flex items-center space-x-1.5 sm:space-x-2 bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl shrink-0 shadow-2xs">
-                {user?.avatar ? (
-                  <img
-                    src={user.avatar}
-                    alt={userFirstName}
-                    className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover shrink-0 border border-emerald-300 shadow-2xs"
-                  />
-                ) : (
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-600 text-white text-[10px] sm:text-[11px] font-black flex items-center justify-center shrink-0 shadow-2xs">
-                    {userFirstName.charAt(0).toUpperCase()}
-                  </div>
-                )}
-                <div className="text-left min-w-0">
-                  <span
-                    className="text-[11px] sm:text-xs font-black text-emerald-950 dark:text-emerald-200 leading-none block truncate max-w-[65px] sm:max-w-[105px]"
-                    title={`Signed in as ${userFirstName} (${user?.email || ''})`}
-                  >
-                    {userFirstName}
-                  </span>
-                </div>
-                <button
-                  onClick={onLogoutUser}
-                  className="text-[10px] text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 font-bold underline ml-0.5 sm:ml-1 shrink-0"
-                  title="Sign out of account"
-                >
-                  Logout
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-1">
-                {/* 1-Click Google Sign In */}
+            {/* Account & Orders Dropdown */}
+            <div ref={accountMenuRef} className="relative">
+              {user ? (
                 <button
                   type="button"
-                  onClick={onOpenGoogleAuth}
-                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-black text-slate-800 dark:text-white bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition shadow-2xs hover:border-slate-300 active:scale-95 shrink-0"
-                  title="Sign in instantly with Gmail (No password)"
+                  onClick={() => setAccountMenuOpen((o) => !o)}
+                  className="h-10 pl-1.5 pr-3 rounded-full bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] hover:border-pine-300 dark:hover:border-pine-600 flex items-center gap-2 transition-colors"
                 >
-                  <GoogleGLogo className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden xs:inline">Gmail</span>
+                  {user?.avatar ? (
+                    <img
+                      src={user.avatar}
+                      alt={userFirstName}
+                      className="w-7 h-7 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-7 h-7 rounded-full bg-pine-700 text-white text-xs font-semibold flex items-center justify-center">
+                      {userFirstName.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                  <span className="text-xs font-semibold text-ink-900 dark:text-linen-50 max-w-[84px] truncate">
+                    {userFirstName}
+                  </span>
+                  <ChevronDown className="w-3.5 h-3.5 text-ink-400" />
                 </button>
-
+              ) : (
                 <button
-                  onClick={onOpenAuth}
-                  className="hidden sm:flex items-center space-x-1 px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-black text-emerald-900 dark:text-emerald-200 bg-emerald-100/90 dark:bg-emerald-950 hover:bg-emerald-200 rounded-xl transition shrink-0"
+                  type="button"
+                  onClick={() => setAccountMenuOpen((o) => !o)}
+                  className="h-10 px-3.5 rounded-full bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] hover:border-pine-300 dark:hover:border-pine-600 text-xs font-semibold text-ink-900 dark:text-linen-50 flex items-center gap-1.5 transition-colors"
                 >
-                  <User className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                  <span>Login</span>
+                  <User className="w-4 h-4 text-ink-500 dark:text-[#9CA6A1]" />
+                  <span>Account</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-ink-400" />
                 </button>
-              </div>
-            )}
+              )}
 
-            {/* Desktop Only: Cart Button (Mobile has full cart bar in bottom floating nav) */}
+              {accountMenuOpen && (
+                <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-[#151E1A] rounded-2xl shadow-card border border-linen-200 dark:border-[#28352F] p-2 z-50 animate-modal-in">
+                  {user ? (
+                    <div className="px-3 py-2.5 mb-1 border-b border-linen-100 dark:border-[#24302A]">
+                      <p className="text-sm font-semibold text-ink-900 dark:text-linen-50 truncate">
+                        {user?.name || userFirstName}
+                      </p>
+                      <p className="text-xs text-ink-500 dark:text-[#9CA6A1] truncate mt-0.5">
+                        {user?.email || 'Verified customer'}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="p-1.5 mb-1 border-b border-linen-100 dark:border-[#24302A] space-y-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          onOpenGoogleAuth?.();
+                        }}
+                        className="w-full py-2 px-3 rounded-xl bg-linen-50 dark:bg-[#1D2823] hover:bg-linen-100 dark:hover:bg-[#25332C] border border-linen-200 dark:border-[#2C3A33] text-xs font-semibold text-ink-900 dark:text-linen-50 flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <GoogleGLogo className="w-4 h-4" />
+                        <span>Sign in with Google</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          onOpenAuth?.();
+                        }}
+                        className="w-full py-1.5 text-[11px] font-medium text-ink-500 dark:text-[#9CA6A1] hover:text-pine-700 dark:hover:text-pine-300 transition-colors"
+                      >
+                        More sign-in options
+                      </button>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      onOpenOrders?.();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-ink-700 dark:text-linen-200 hover:bg-linen-50 dark:hover:bg-[#1D2823] transition-colors"
+                  >
+                    <PackageCheck className="w-4 h-4 text-pine-700 dark:text-pine-400" />
+                    <span>Track live order</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      onOpenOrderHistory?.();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-ink-700 dark:text-linen-200 hover:bg-linen-50 dark:hover:bg-[#1D2823] transition-colors"
+                  >
+                    <History className="w-4 h-4 text-ink-500 dark:text-[#9CA6A1]" />
+                    <span>Order history &amp; reorder</span>
+                  </button>
+
+                  {onOpenLocationChecker && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        onOpenLocationChecker();
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-ink-700 dark:text-linen-200 hover:bg-linen-50 dark:hover:bg-[#1D2823] transition-colors"
+                    >
+                      <MapPin className="w-4 h-4 text-ink-500 dark:text-[#9CA6A1]" />
+                      <span>Check {maxRadius} km delivery zone</span>
+                    </button>
+                  )}
+
+                  {adminUser && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        onOpenAdmin?.();
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 mt-1 rounded-xl text-xs font-semibold text-pine-800 dark:text-pine-300 bg-pine-50 dark:bg-pine-900/40 hover:bg-pine-100 dark:hover:bg-pine-900/70 transition-colors"
+                    >
+                      <ShieldCheck className="w-4 h-4" />
+                      <span>Admin Dashboard</span>
+                    </button>
+                  )}
+
+                  {user && (
+                    <div className="pt-1 mt-1 border-t border-linen-100 dark:border-[#24302A]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAccountMenuOpen(false);
+                          onLogoutUser?.();
+                        }}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span>Sign out</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Primary Basket Pill */}
             <button
+              type="button"
               onClick={onOpenCart}
-              className="hidden sm:flex relative items-center space-x-1 sm:space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl font-black text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition active:scale-95 shrink-0"
+              className="h-10 pl-3.5 pr-4 ml-1 rounded-full bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 text-white text-xs font-semibold flex items-center gap-2 shadow-sm transition-all active:scale-[0.98] tabular-nums"
             >
-              <ShoppingCart className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              <span>₹{cartTotal}</span>
+              <ShoppingBag className="w-4 h-4" />
+              <span>{cartCount > 0 ? `₹${cartTotal}` : 'Basket'}</span>
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-yellow-400 text-slate-900 font-black text-[10px] w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-sm">
+                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-harvest-500 text-white text-[11px] font-bold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
             </button>
           </div>
 
+          {/* Mobile Right: Compact Theme + Account/Menu Trigger */}
+          <div className="flex md:hidden items-center gap-1 shrink-0">
+            {onOpenLocationChecker && (
+              <button
+                type="button"
+                onClick={onOpenLocationChecker}
+                className="h-8 px-2.5 rounded-full bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] text-[11px] font-semibold text-pine-700 dark:text-pine-300 inline-flex items-center gap-1"
+                aria-label="Check delivery zone"
+              >
+                <MapPin className="w-3 h-3" />
+                <span>{maxRadius} km</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="w-8 h-8 rounded-full flex items-center justify-center text-ink-500 dark:text-linen-200 hover:bg-linen-100 dark:hover:bg-[#1D2823] transition-colors"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-harvest-400" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] text-ink-900 dark:text-linen-50 overflow-hidden"
+              aria-label="Open menu"
+            >
+              {user ? (
+                user?.avatar ? (
+                  <img src={user.avatar} alt={userFirstName} className="w-full h-full object-cover" />
+                ) : (
+                  <span className="w-full h-full bg-pine-700 text-white text-xs font-semibold flex items-center justify-center">
+                    {userFirstName.charAt(0).toUpperCase()}
+                  </span>
+                )
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Search Input */}
-        <div className="md:hidden pb-2 pt-0.5 w-full">
+        {/* Mobile Search Bar */}
+        <div className="md:hidden pb-2.5">
           <div className="relative w-full">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-              <Search className="h-3.5 w-3.5" />
-            </div>
+            <Search className="w-4 h-4 text-ink-400 dark:text-[#7E8A84] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search milk, vegetables, atta, stationery..."
+              placeholder="Search milk, veggies, atta, stationery..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
+              className="w-full h-9 pl-10 pr-9 text-xs bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#28352F] rounded-full text-ink-900 dark:text-linen-50 placeholder:text-ink-400 dark:placeholder:text-[#7E8A84] focus:outline-none focus:border-pine-600 transition-colors"
             />
             {searchTerm && (
               <button
+                type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-ink-400 hover:text-ink-900 dark:hover:text-white"
               >
-                ✕
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
         </div>
-
       </div>
+
+      {/* Mobile Menu Bottom Sheet */}
+      {mobileMenuOpen && typeof document !== 'undefined' && createPortal(
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-[2px] flex items-end justify-center md:hidden"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full bg-white dark:bg-[#151E1A] rounded-t-3xl border-t border-linen-200 dark:border-[#28352F] p-5 pb-8 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto animate-modal-in"
+          >
+            <div className="w-10 h-1 bg-linen-200 dark:bg-[#2F3E37] rounded-full mx-auto -mt-1" />
+
+            <div className="flex items-center justify-between pb-2 border-b border-linen-100 dark:border-[#24302A]">
+              <span className="font-display text-lg font-semibold text-ink-900 dark:text-linen-50">
+                Account &amp; Menu
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-1.5 rounded-full text-ink-400 hover:bg-linen-100 dark:hover:bg-[#1D2823]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {user ? (
+              <div className="flex items-center gap-3 p-3.5 bg-linen-50 dark:bg-[#1D2823] rounded-2xl border border-linen-200 dark:border-[#28352F]">
+                {user?.avatar ? (
+                  <img src={user.avatar} alt={userFirstName} className="w-11 h-11 rounded-full object-cover shrink-0" />
+                ) : (
+                  <div className="w-11 h-11 rounded-full bg-pine-700 text-white font-semibold flex items-center justify-center shrink-0">
+                    {userFirstName.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-ink-900 dark:text-linen-50 truncate">{user?.name || userFirstName}</p>
+                  <p className="text-xs text-ink-500 dark:text-[#9CA6A1] truncate">{user?.email || 'Verified account'}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenGoogleAuth?.();
+                  }}
+                  className="w-full py-3 px-4 rounded-2xl bg-pine-700 hover:bg-pine-800 text-white text-sm font-semibold flex items-center justify-center gap-2.5 transition-colors"
+                >
+                  <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center">
+                    <GoogleGLogo className="w-3.5 h-3.5" />
+                  </span>
+                  <span>Continue with Google</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenAuth?.();
+                  }}
+                  className="w-full py-2 text-xs font-medium text-ink-500 dark:text-[#9CA6A1]"
+                >
+                  Other sign-in options
+                </button>
+              </div>
+            )}
+
+            <div className="space-y-1">
+              {adminUser && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenAdmin?.();
+                  }}
+                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-pine-50 dark:bg-pine-900/40 text-pine-800 dark:text-pine-300 text-sm font-semibold"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Admin Dashboard</span>
+                  </span>
+                  <span className="text-xs">Open →</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenOrders?.();
+                }}
+                className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-linen-50 dark:hover:bg-[#1D2823] text-sm font-medium text-ink-700 dark:text-linen-200"
+              >
+                <PackageCheck className="w-4 h-4 text-pine-700 dark:text-pine-400" />
+                <span>Track live orders</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenOrderHistory?.();
+                }}
+                className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-linen-50 dark:hover:bg-[#1D2823] text-sm font-medium text-ink-700 dark:text-linen-200"
+              >
+                <History className="w-4 h-4 text-ink-500 dark:text-[#9CA6A1]" />
+                <span>Past orders &amp; reorder</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenWishlist?.();
+                }}
+                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-linen-50 dark:hover:bg-[#1D2823] text-sm font-medium text-ink-700 dark:text-linen-200"
+              >
+                <span className="flex items-center gap-3">
+                  <Heart className="w-4 h-4 text-harvest-500" />
+                  <span>Saved wishlist</span>
+                </span>
+                {wishlistCount > 0 && (
+                  <span className="text-xs font-semibold bg-harvest-500 text-white px-2 py-0.5 rounded-full">
+                    {wishlistCount}
+                  </span>
+                )}
+              </button>
+
+              {onOpenLocationChecker && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenLocationChecker();
+                  }}
+                  className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-linen-50 dark:hover:bg-[#1D2823] text-sm font-medium text-ink-700 dark:text-linen-200"
+                >
+                  <MapPin className="w-4 h-4 text-ink-500 dark:text-[#9CA6A1]" />
+                  <span>Check {maxRadius} km delivery zone</span>
+                </button>
+              )}
+
+              {onInstallApp && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onInstallApp();
+                  }}
+                  className="w-full flex items-center gap-3 p-3 rounded-2xl bg-pine-50/70 dark:bg-pine-900/30 text-sm font-semibold text-pine-800 dark:text-pine-300"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Install Android / Home Screen App</span>
+                </button>
+              )}
+
+              {user && (
+                <div className="pt-2 border-t border-linen-100 dark:border-[#24302A]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onLogoutUser?.();
+                    }}
+                    className="w-full flex items-center gap-3 p-3 rounded-2xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-sm font-medium"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Sign out</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </header>
   );
 }

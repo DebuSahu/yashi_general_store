@@ -2,12 +2,11 @@ import React, { useEffect } from 'react';
 import { CheckCircle2, AlertCircle, Heart, ShoppingBag, Sparkles, X } from 'lucide-react';
 
 export default function Toast({ toast, onClose }) {
-
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => {
       onClose?.();
-    }, toast?.duration || 3500);
+    }, toast?.duration || 3000);
     return () => clearTimeout(timer);
   }, [toast, onClose]);
 
@@ -16,59 +15,44 @@ export default function Toast({ toast, onClose }) {
   const getIcon = () => {
     switch (toast?.type) {
       case 'cart':
-        return <ShoppingBag className="w-5 h-5 text-emerald-400 animate-bounce" />;
+        return <ShoppingBag className="w-4 h-4 text-pine-300" />;
       case 'wishlist':
-        return <Heart className="w-5 h-5 text-rose-400 fill-rose-400 animate-pulse" />;
+        return <Heart className="w-4 h-4 text-harvest-400 fill-harvest-400" />;
       case 'coupon':
-        return <Sparkles className="w-5 h-5 text-amber-400 animate-spin" />;
+        return <Sparkles className="w-4 h-4 text-harvest-400" />;
       case 'error':
-        return <AlertCircle className="w-5 h-5 text-red-400" />;
+        return <AlertCircle className="w-4 h-4 text-rose-400" />;
       case 'success':
       default:
-        return <CheckCircle2 className="w-5 h-5 text-emerald-400" />;
-    }
-  };
-
-  const getBorderColor = () => {
-    switch (toast?.type) {
-      case 'wishlist':
-        return 'border-rose-500/60 shadow-rose-950/40';
-      case 'coupon':
-        return 'border-amber-500/60 shadow-amber-950/40';
-      case 'error':
-        return 'border-red-500/60 shadow-red-950/40';
-      case 'cart':
-      case 'success':
-      default:
-        return 'border-emerald-500/60 shadow-emerald-950/40';
+        return <CheckCircle2 className="w-4 h-4 text-pine-300" />;
     }
   };
 
   return (
-    <div className="fixed top-16 sm:top-20 inset-x-3 sm:inset-x-auto sm:right-4 z-[99999] sm:max-w-sm pointer-events-none animate-in fade-in slide-in-from-top-4 duration-300">
-      <div
-        className={`pointer-events-auto flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-950 text-white border-2 shadow-2xl backdrop-blur-xl ${getBorderColor()}`}
-      >
+    <div className="fixed bottom-24 md:bottom-6 right-4 left-4 md:left-auto z-[99999] md:max-w-sm pointer-events-none animate-modal-in">
+      <div className="pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-pine-950 dark:bg-[#1A2520] text-linen-50 border border-pine-800/80 dark:border-[#2F4038] shadow-lift">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="shrink-0 p-1.5 rounded-xl bg-slate-900 border border-slate-800 shadow-inner">
+          <span className="shrink-0 w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center">
             {getIcon()}
-          </div>
+          </span>
           <div className="min-w-0">
             {toast?.title && (
-              <p className="text-xs font-black tracking-tight leading-tight truncate text-white">
+              <p className="text-xs font-semibold text-white leading-tight truncate">
                 {toast.title}
               </p>
             )}
-            <p className="text-xs font-semibold leading-tight mt-0.5 text-slate-200 break-words">
+            <p className="text-[11px] text-linen-200/80 leading-snug mt-0.5 truncate">
               {toast?.message}
             </p>
           </div>
         </div>
         <button
+          type="button"
           onClick={onClose}
-          className="shrink-0 p-1.5 text-slate-400 hover:text-white rounded-lg transition bg-white/10 hover:bg-white/20 active:scale-95"
+          aria-label="Close notification"
+          className="shrink-0 p-1 text-linen-200/60 hover:text-white rounded-full transition-colors"
         >
-          <X className="w-4 h-4" />
+          <X className="w-3.5 h-3.5" />
         </button>
       </div>
     </div>

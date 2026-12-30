@@ -133,14 +133,14 @@ export default function OrderHistoryModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 transition-colors">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-linen-200 dark:border-[#24302A] flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 transition-colors">
         
         {/* Header */}
-        <div className="bg-slate-900 text-white p-4 sm:p-5 flex items-center justify-between">
+        <div className="bg-pine-900 text-white p-4 sm:p-5 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Package className="w-5 h-5 text-emerald-400" />
-            <h3 className="text-base sm:text-lg font-black text-white">My Order History</h3>
+            <Package className="w-5 h-5 text-pine-400" />
+            <h3 className="text-base sm:text-lg font-bold text-white">My Order History</h3>
             <span className="bg-white/10 text-white text-xs font-bold px-2 py-0.5 rounded-full">
               {savedOrders.length} {savedOrders.length === 1 ? 'order' : 'orders'}
             </span>
@@ -156,17 +156,17 @@ export default function OrderHistoryModal({
         {/* Orders List */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {savedOrders.length === 0 ? (
-            <div className="py-12 flex flex-col items-center justify-center text-center text-slate-400 dark:text-slate-500">
-              <div className="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-3">
-                <ShoppingBag className="w-8 h-8 text-slate-400 dark:text-slate-500" />
+            <div className="py-12 flex flex-col items-center justify-center text-center text-ink-400 dark:text-ink-500">
+              <div className="w-16 h-16 rounded-full bg-linen-100 dark:bg-[#1D2823] flex items-center justify-center mb-3">
+                <ShoppingBag className="w-8 h-8 text-ink-400 dark:text-ink-500" />
               </div>
-              <h4 className="text-base font-bold text-slate-700 dark:text-slate-200">No Past Orders Found</h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs">
+              <h4 className="text-base font-bold text-ink-700 dark:text-linen-100">No Past Orders Found</h4>
+              <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mt-1 max-w-xs">
                 Your completed delivery requests will appear here so you can easily track or reorder them in 1-click!
               </p>
               <button
                 onClick={onClose}
-                className="mt-4 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition"
+                className="mt-4 px-4 py-2 bg-pine-700 hover:bg-pine-700 text-white text-xs font-bold rounded-xl transition"
               >
                 Start Shopping Now
               </button>
@@ -187,27 +187,27 @@ export default function OrderHistoryModal({
               return (
                 <div
                   key={order.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 overflow-hidden shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition"
+                  className="rounded-2xl border border-linen-200 dark:border-[#24302A] bg-white dark:bg-[#17201C] overflow-hidden shadow-sm hover:border-linen-300 dark:hover:border-slate-700 transition"
                 >
                   {/* Order summary bar */}
-                  <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-800/60">
+                  <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-linen-50/70 dark:bg-[#1D2823]/60">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-black text-slate-900 dark:text-white text-sm">
+                        <span className="font-bold text-ink-900 dark:text-white text-sm">
                           {order.id}
                         </span>
                         <span
-                          className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+                          className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
                             (order.status || '').toLowerCase() === 'delivered'
-                              ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
+                              ? 'bg-pine-100 dark:bg-pine-950 text-pine-800 dark:text-pine-300 border border-pine-300 dark:border-pine-800'
                               : 'bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800'
                           }`}
                         >
                           {order.status || 'Received'}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                      <p className="text-xs text-ink-500 dark:text-[#9CA6A1] flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-ink-400 dark:text-ink-500" />
                         <span>{dateStr}</span>
                         <span>•</span>
                         <span>{(order.items || []).length} items</span>
@@ -215,14 +215,14 @@ export default function OrderHistoryModal({
                     </div>
 
                     <div className="flex items-center gap-2 sm:self-center">
-                      <span className="text-base font-black text-emerald-700 dark:text-emerald-400 mr-2">
+                      <span className="text-base font-bold text-pine-700 dark:text-pine-400 mr-2">
                         ₹{order.totalAmount}
                       </span>
 
                       {/* Reorder Button */}
                       <button
                         onClick={() => handleReorderClick(order)}
-                        className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-1 active:scale-95"
+                        className="px-3 py-1.5 bg-pine-700 hover:bg-pine-700 text-white font-extrabold text-xs rounded-xl shadow-sm transition flex items-center gap-1 active:scale-95"
                         title="Reorder all items in this order"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
@@ -232,7 +232,7 @@ export default function OrderHistoryModal({
                       {/* Details expand */}
                       <button
                         onClick={() => toggleExpand(order.id)}
-                        className="p-1.5 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition"
+                        className="p-1.5 text-ink-500 hover:text-ink-900 dark:hover:text-linen-50 hover:bg-linen-200 dark:hover:bg-[#2B3A32] rounded-lg transition"
                       >
                         {isExpanded ? (
                           <ChevronUp className="w-4 h-4" />
@@ -245,9 +245,9 @@ export default function OrderHistoryModal({
 
                   {/* Expanded Items & Actions */}
                   {isExpanded && (
-                    <div className="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3 bg-white dark:bg-slate-900">
+                    <div className="p-4 border-t border-linen-100 dark:border-[#24302A] space-y-3 bg-white dark:bg-[#151E1A]">
                       <div className="space-y-2">
-                        <span className="text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider block">
+                        <span className="text-xs font-bold text-ink-700 dark:text-linen-200 uppercase tracking-wider block">
                           Ordered Items:
                         </span>
                         <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -256,10 +256,10 @@ export default function OrderHistoryModal({
                               key={idx}
                               className="py-1.5 flex justify-between items-center text-xs"
                             >
-                              <span className="font-semibold text-slate-800 dark:text-slate-200">
+                              <span className="font-semibold text-ink-900 dark:text-linen-100">
                                 {it.quantity}x {it.name || it.id}
                               </span>
-                              <span className="font-bold text-slate-600 dark:text-slate-400">
+                              <span className="font-bold text-ink-500 dark:text-[#9CA6A1]">
                                 ₹{it.itemTotal || (it.price * it.quantity) || 0}
                               </span>
                             </div>
@@ -267,13 +267,13 @@ export default function OrderHistoryModal({
                         </div>
                       </div>
 
-                      <div className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/80 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
-                        <div className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
-                          <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <div className="text-xs text-ink-500 dark:text-[#9CA6A1] bg-linen-50 dark:bg-[#1D2823]/80 p-2.5 rounded-xl border border-linen-200 dark:border-[#2B3A32] space-y-1">
+                        <div className="flex items-center gap-1 font-semibold text-ink-700 dark:text-linen-200">
+                          <MapPin className="w-3.5 h-3.5 text-pine-700 dark:text-pine-400" />
                           <span>Delivered to: {order.address}</span>
                         </div>
                         {order.distanceKm && (
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1]">
                             Distance from Yashi General Store: <strong>{order.distanceKm} km</strong>
                           </p>
                         )}
@@ -282,7 +282,7 @@ export default function OrderHistoryModal({
                       <div className="flex items-center justify-between pt-2">
                         <button
                           onClick={() => handlePrintReceipt(order)}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 py-1.5 rounded-xl transition"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-ink-500 dark:text-linen-200 hover:text-ink-900 dark:hover:text-white bg-linen-100 dark:bg-[#1D2823] hover:bg-linen-200 dark:hover:bg-[#2B3A32] px-3 py-1.5 rounded-xl transition"
                         >
                           <Printer className="w-3.5 h-3.5" />
                           <span>Print Bill / Receipt</span>
@@ -293,7 +293,7 @@ export default function OrderHistoryModal({
                             onClose();
                             onTrackOrder(order);
                           }}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300 underline"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-pine-700 dark:text-pine-400 hover:text-pine-900 dark:hover:text-pine-300 underline"
                         >
                           <span>Live Track This Order &rarr;</span>
                         </button>
@@ -306,10 +306,10 @@ export default function OrderHistoryModal({
           )}
         </div>
 
-        <div className="p-3.5 px-6 bg-slate-50 dark:bg-slate-800/90 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+        <div className="p-3.5 px-6 bg-linen-50 dark:bg-[#1D2823]/90 border-t border-linen-100 dark:border-[#24302A] flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-bold text-xs rounded-xl transition"
+            className="px-4 py-2 bg-linen-200 dark:bg-[#28362F] hover:bg-slate-300 dark:hover:bg-[#34453C] text-ink-900 dark:text-white font-bold text-xs rounded-xl transition"
           >
             Close
           </button>

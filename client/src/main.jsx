@@ -4,6 +4,20 @@ import App from './App.jsx';
 import 'leaflet/dist/leaflet.css';
 import './index.css';
 
+// Register Service Worker for offline caching & PWA installability (skip inside native Capacitor shell)
+if (
+  typeof window !== 'undefined' &&
+  'serviceWorker' in navigator &&
+  !window.Capacitor?.isNativePlatform?.() &&
+  (window.location.protocol === 'https:' ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1')
+) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -21,16 +35,16 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 font-sans text-slate-900">
-          <div className="max-w-md w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 text-center space-y-4">
-            <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-2xl font-black">
-              YGS
+        <div className="min-h-screen bg-linen-50 flex items-center justify-center p-4 font-sans text-ink-900">
+          <div className="max-w-md w-full bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-linen-200 text-center space-y-4">
+            <div className="w-14 h-14 bg-pine-700 text-linen-50 rounded-2xl flex items-center justify-center mx-auto text-lg font-display font-semibold">
+              Y<span className="text-harvest-400">G</span>S
             </div>
-            <h1 className="text-xl font-black text-slate-900">
+            <h1 className="font-display text-2xl font-semibold text-ink-900">
               Yashi General Store
             </h1>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              We encountered a display issue while rendering the store. Please refresh the page to load the latest version.
+            <p className="text-xs sm:text-sm text-ink-500 leading-relaxed">
+              We ran into a display issue while loading the store. Please reload to refresh.
             </p>
             {this.state.error?.message && (
               <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs text-left font-mono break-all max-h-24 overflow-y-auto">
@@ -41,10 +55,10 @@ class ErrorBoundary extends React.Component {
               onClick={() => {
                 try {
                   localStorage.removeItem('gs_cart');
-                } catch (e) {}
+                } catch {}
                 window.location.reload();
               }}
-              className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition active:scale-98"
+              className="w-full h-11 bg-pine-700 hover:bg-pine-800 text-white font-semibold text-sm rounded-full transition-colors"
             >
               Reload Store
             </button>

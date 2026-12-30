@@ -318,17 +318,17 @@ export default function CheckoutModal({
 
   return createPortal(
     <>
-      <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex sm:items-center justify-center p-0 sm:p-4 overflow-hidden animate-in fade-in duration-200">
-        <div className="bg-white dark:bg-slate-900 w-full sm:max-w-2xl h-full sm:h-auto sm:max-h-[92vh] sm:rounded-3xl shadow-2xl flex flex-col border-0 sm:border border-slate-200 dark:border-slate-800 transition-colors overflow-hidden">
+      <div className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-[2px] flex sm:items-center justify-center p-0 sm:p-4 overflow-hidden animate-in fade-in duration-200">
+        <div className="bg-white dark:bg-[#151E1A] w-full sm:max-w-2xl h-full sm:h-auto sm:max-h-[92vh] sm:rounded-3xl shadow-2xl flex flex-col border-0 sm:border border-linen-200 dark:border-[#24302A] transition-colors overflow-hidden">
           
           {/* Header */}
-          <div className="bg-gradient-to-r from-emerald-700 via-green-600 to-emerald-600 text-white p-3.5 sm:p-5 flex items-center justify-between shrink-0 shadow-sm">
+          <div className="bg-pine-800 text-white p-3.5 sm:p-5 flex items-center justify-between shrink-0 shadow-sm">
             <div className="min-w-0">
               <div className="flex items-center space-x-2">
                 <span className="p-1 rounded-xl bg-white/20 shrink-0">
-                  <Truck className="w-5 h-5 text-yellow-300" />
+                  <Truck className="w-5 h-5 text-harvest-400" />
                 </span>
-                <h2 className="text-base sm:text-xl font-black leading-tight truncate">
+                <h2 className="text-base sm:text-xl font-bold leading-tight truncate">
                   {step === 1 ? 'Customer Identification' : 'Checkout & Delivery Details'}
                 </h2>
               </div>
@@ -345,16 +345,16 @@ export default function CheckoutModal({
           </div>
 
           {/* Step Indicator */}
-          <div className="bg-emerald-50 dark:bg-emerald-950/40 px-4 sm:px-6 py-2.5 border-b border-emerald-100 dark:border-emerald-900/60 flex items-center justify-between text-xs font-bold shrink-0">
-            <div className={`flex items-center gap-1.5 ${step === 1 ? 'text-emerald-800 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500'}`}>
-              <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${step === 1 ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400'}`}>
+          <div className="bg-pine-50 dark:bg-pine-950/40 px-4 sm:px-6 py-2.5 border-b border-pine-100 dark:border-pine-900/60 flex items-center justify-between text-xs font-bold shrink-0">
+            <div className={`flex items-center gap-1.5 ${step === 1 ? 'text-pine-800 dark:text-pine-300' : 'text-ink-400 dark:text-ink-500'}`}>
+              <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step === 1 ? 'bg-pine-700 text-white' : 'bg-linen-200 dark:bg-[#1D2823] text-ink-700 dark:text-[#9CA6A1]'}`}>
                 1
               </span>
               <span>1. Sign In (Gmail)</span>
             </div>
-            <div className="h-0.5 w-10 sm:w-16 bg-slate-200 dark:bg-slate-700" />
-            <div className={`flex items-center gap-1.5 ${step === 2 ? 'text-emerald-800 dark:text-emerald-300' : 'text-slate-400 dark:text-slate-500'}`}>
-              <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${step === 2 ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400'}`}>
+            <div className="h-0.5 w-10 sm:w-16 bg-linen-200 dark:bg-[#28362F]" />
+            <div className={`flex items-center gap-1.5 ${step === 2 ? 'text-pine-800 dark:text-pine-300' : 'text-ink-400 dark:text-ink-500'}`}>
+              <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step === 2 ? 'bg-pine-700 text-white' : 'bg-linen-200 dark:bg-[#1D2823] text-ink-700 dark:text-[#9CA6A1]'}`}>
                 2
               </span>
               <span>2. Delivery & Address</span>
@@ -368,13 +368,13 @@ export default function CheckoutModal({
             {step === 1 && (
               <div className="space-y-4 max-w-md mx-auto py-2">
                 <div className="text-center">
-                  <div className="w-12 h-12 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded-2xl flex items-center justify-center mx-auto mb-2">
+                  <div className="w-12 h-12 bg-pine-100 dark:bg-pine-950 text-pine-700 dark:text-pine-300 rounded-2xl flex items-center justify-center mx-auto mb-2">
                     <GoogleGLogo className="w-7 h-7" />
                   </div>
-                  <h3 className="text-base font-black text-slate-900 dark:text-white">
+                  <h3 className="text-base font-bold text-ink-900 dark:text-white">
                     Sign in with Gmail to Complete Delivery
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mt-1">
                     Automatic 1-click passwordless login. Mobile number is only needed in the next step when confirming your address.
                   </p>
                 </div>
@@ -390,23 +390,23 @@ export default function CheckoutModal({
                 <button
                   type="button"
                   onClick={() => setGoogleModalOpen(true)}
-                  className="w-full py-3 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-800 dark:text-white font-black text-xs sm:text-sm rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-slate-300 shadow-sm flex items-center justify-center gap-3 transition active:scale-98 group"
+                  className="w-full py-3 px-4 bg-white dark:bg-[#1D2823] hover:bg-linen-50 dark:hover:bg-[#26342D] text-ink-900 dark:text-white font-bold text-xs sm:text-sm rounded-2xl border-2 border-linen-200 dark:border-[#2B3A32] hover:border-linen-300 shadow-sm flex items-center justify-center gap-3 transition active:scale-98 group"
                 >
                   <GoogleGLogo className="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform" />
                   <span>Continue with Google / Gmail (No Password)</span>
                 </button>
 
                 <div className="relative flex py-0.5 items-center">
-                  <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
-                  <span className="flex-shrink mx-3 text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase">
+                  <div className="flex-grow border-t border-linen-200 dark:border-[#2B3A32]" />
+                  <span className="flex-shrink mx-3 text-[10px] text-ink-400 dark:text-ink-500 font-bold uppercase">
                     Or Quick Guest Checkout
                   </span>
-                  <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
+                  <div className="flex-grow border-t border-linen-200 dark:border-[#2B3A32]" />
                 </div>
 
                 <form onSubmit={handleContinueAsGuest} className="space-y-3">
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Your Full Name *
                     </label>
                     <input
@@ -415,7 +415,7 @@ export default function CheckoutModal({
                       placeholder="e.g. Ramesh Kumar"
                       value={guestName}
                       onChange={(e) => setGuestName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 font-semibold dark:text-white"
+                      className="w-full px-3.5 py-2.5 text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 font-semibold dark:text-white"
                       autoFocus
                     />
                   </div>
@@ -423,7 +423,7 @@ export default function CheckoutModal({
                   <button
                     type="submit"
                     disabled={!guestName.trim()}
-                    className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50"
+                    className="w-full py-2.5 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50"
                   >
                     Proceed to Address & Delivery Details →
                   </button>
@@ -445,7 +445,7 @@ export default function CheckoutModal({
                 {/* Customer Contact & Name */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Customer Name *
                     </label>
                     <input
@@ -454,18 +454,18 @@ export default function CheckoutModal({
                       placeholder="e.g. Ramesh Kumar"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 font-semibold dark:text-white"
+                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 font-semibold dark:text-white"
                     />
                   </div>
 
                   {/* MOBILE NUMBER: Strictly Blank & Required! */}
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1 flex items-center justify-between">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1 flex items-center justify-between">
                       <span>Mobile Number for Delivery Call *</span>
-                      <span className="text-[10px] text-rose-600 dark:text-rose-400 font-black">Required</span>
+                      <span className="text-[10px] text-rose-600 dark:text-rose-400 font-bold">Required</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-xs font-bold text-slate-500 pointer-events-none">
+                      <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-xs font-bold text-ink-500 pointer-events-none">
                         +91
                       </span>
                       <input
@@ -477,7 +477,7 @@ export default function CheckoutModal({
                         placeholder="Enter 10-digit mobile number"
                         value={deliveryPhone}
                         onChange={(e) => setDeliveryPhone(e.target.value.replace(/[^0-9]/g, ''))}
-                        className="w-full pl-12 pr-4 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 font-semibold dark:text-white placeholder:text-slate-400"
+                        className="w-full pl-12 pr-4 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 font-semibold dark:text-white placeholder:text-ink-400"
                       />
                     </div>
                   </div>
@@ -485,16 +485,16 @@ export default function CheckoutModal({
 
                 {/* Account info pill */}
                 {user?.email && (
-                  <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs text-slate-600 dark:text-slate-400">
-                    <Mail className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Logged in as: <strong className="text-slate-900 dark:text-white">{user.email}</strong></span>
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-linen-100 dark:bg-[#1D2823] rounded-xl text-xs text-ink-500 dark:text-[#9CA6A1]">
+                    <Mail className="w-3.5 h-3.5 text-pine-700" />
+                    <span>Logged in as: <strong className="text-ink-900 dark:text-white">{user.email}</strong></span>
                   </div>
                 )}
 
                 {/* Delivery Slots Selection */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-emerald-600" />
+                  <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1.5 flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-pine-700" />
                     <span>Choose Delivery Slot *</span>
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -506,12 +506,12 @@ export default function CheckoutModal({
                           onClick={() => setDeliverySlot(slot.id)}
                           className={`p-2.5 rounded-xl border text-center cursor-pointer transition select-none ${
                             isSelected
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-950 dark:text-emerald-200 shadow-2xs'
-                              : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-emerald-300'
+                              ? 'bg-pine-50 dark:bg-pine-950/60 border-pine-600 text-pine-950 dark:text-pine-200 shadow-sm'
+                              : 'bg-linen-50 dark:bg-[#1D2823] border-linen-200 dark:border-[#2B3A32] hover:border-pine-300'
                           }`}
                         >
-                          <p className="text-xs font-black">{slot.title}</p>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
+                          <p className="text-xs font-bold">{slot.title}</p>
+                          <p className="text-[10px] text-ink-500 dark:text-[#9CA6A1] mt-0.5 font-medium">
                             {slot.time}
                           </p>
                         </div>
@@ -522,7 +522,7 @@ export default function CheckoutModal({
 
                 {/* Delivery Address fields */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                     Complete House/Street Address *
                   </label>
                   <textarea
@@ -531,13 +531,13 @@ export default function CheckoutModal({
                     placeholder="e.g. House No. 24, Near Cantt Railway Crossing / Harris Ganj, Kanpur"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 font-medium dark:text-white"
+                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 font-medium dark:text-white"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Nearby Landmark
                     </label>
                     <input
@@ -545,12 +545,12 @@ export default function CheckoutModal({
                       placeholder="e.g. Opposite Water Tank"
                       value={landmark}
                       onChange={(e) => setLandmark(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 dark:text-white"
+                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 dark:text-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Special Notes / Doorstep Instructions
                     </label>
                     <input
@@ -558,15 +558,15 @@ export default function CheckoutModal({
                       placeholder="e.g. Ring bell twice, leave at door"
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500 dark:text-white"
+                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 dark:text-white"
                     />
                   </div>
                 </div>
 
                 {/* Payment Method Selector */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1">
-                    <CreditCard className="w-3.5 h-3.5 text-emerald-600" />
+                  <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1.5 flex items-center gap-1">
+                    <CreditCard className="w-3.5 h-3.5 text-pine-700" />
                     <span>Select Payment Method *</span>
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -579,16 +579,16 @@ export default function CheckoutModal({
                           onClick={() => setPaymentMethod(pm.id)}
                           className={`p-2.5 rounded-xl border cursor-pointer transition select-none flex items-center gap-2.5 ${
                             isSelected
-                              ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-950 dark:text-emerald-200 shadow-2xs'
-                              : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-emerald-300'
+                              ? 'bg-pine-50 dark:bg-pine-950/60 border-pine-600 text-pine-950 dark:text-pine-200 shadow-sm'
+                              : 'bg-linen-50 dark:bg-[#1D2823] border-linen-200 dark:border-[#2B3A32] hover:border-pine-300'
                           }`}
                         >
-                          <div className={`p-1.5 rounded-lg ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                          <div className={`p-1.5 rounded-lg ${isSelected ? 'bg-pine-700 text-white' : 'bg-linen-200 dark:bg-[#28362F] text-ink-500 dark:text-linen-200'}`}>
                             <Icon className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
-                            <p className="text-xs font-black leading-tight truncate">{pm.title}</p>
-                            <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight truncate mt-0.5">{pm.desc}</p>
+                            <p className="text-xs font-bold leading-tight truncate">{pm.title}</p>
+                            <p className="text-[10px] text-ink-500 dark:text-[#9CA6A1] leading-tight truncate mt-0.5">{pm.desc}</p>
                           </div>
                         </div>
                       );
@@ -596,12 +596,12 @@ export default function CheckoutModal({
                   </div>
 
                   {paymentMethod === 'upi' && (
-                    <div className="mt-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
+                    <div className="mt-2 p-3 rounded-xl bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] flex items-center justify-between text-xs">
                       <div className="space-y-0.5">
-                        <span className="font-bold text-slate-800 dark:text-white">Scan & Pay via any UPI App</span>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">Pay directly upon delivery or to Store UPI: <strong>yashistore@upi</strong></p>
+                        <span className="font-bold text-ink-900 dark:text-white">Scan & Pay via any UPI App</span>
+                        <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1]">Pay directly upon delivery or to Store UPI: <strong>yashistore@upi</strong></p>
                       </div>
-                      <span className="px-2 py-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                      <span className="px-2 py-1 bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded font-mono text-[10px] font-bold text-pine-700 dark:text-pine-400">
                         QR READY
                       </span>
                     </div>
@@ -609,7 +609,7 @@ export default function CheckoutModal({
                 </div>
 
                 {/* Interactive Location Picker & Haversine Distance Check */}
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="pt-2 border-t border-linen-100 dark:border-[#24302A]">
                   <LocationPicker
                     shopLat={shopSettings?.latitude || 26.4519124}
                     shopLon={shopSettings?.longitude || 80.3537057}
@@ -621,24 +621,24 @@ export default function CheckoutModal({
                 </div>
 
                 {/* Order Cost Breakdown in Checkout */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
-                  <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                <div className="p-3.5 rounded-2xl bg-linen-50 dark:bg-[#1D2823]/80 border border-linen-200 dark:border-[#2B3A32] text-xs space-y-1.5">
+                  <div className="flex justify-between text-ink-500 dark:text-[#9CA6A1]">
                     <span>Subtotal ({items.length} items):</span>
-                    <span className="font-bold text-slate-800 dark:text-white">₹{totalAmount}</span>
+                    <span className="font-bold text-ink-900 dark:text-white">₹{totalAmount}</span>
                   </div>
                   {couponDiscount > 0 && (
-                    <div className="flex justify-between text-emerald-700 dark:text-emerald-400 font-bold">
+                    <div className="flex justify-between text-pine-700 dark:text-pine-400 font-bold">
                       <span>Coupon Discount ({appliedCoupon.code}):</span>
                       <span>-₹{couponDiscount}</span>
                     </div>
                   )}
-                  <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                  <div className="flex justify-between text-ink-500 dark:text-[#9CA6A1]">
                     <span>Local Delivery (≤ 5km):</span>
-                    <span className="font-black text-emerald-700 dark:text-emerald-400 uppercase">FREE</span>
+                    <span className="font-bold text-pine-700 dark:text-pine-400 uppercase">FREE</span>
                   </div>
-                  <div className="flex justify-between text-sm font-black text-slate-900 dark:text-white pt-1.5 border-t border-slate-200 dark:border-slate-700">
+                  <div className="flex justify-between text-sm font-bold text-ink-900 dark:text-white pt-1.5 border-t border-linen-200 dark:border-[#2B3A32]">
                     <span>Payable Amount:</span>
-                    <span className="text-emerald-700 dark:text-emerald-400 text-base">₹{finalPayable}</span>
+                    <span className="text-pine-700 dark:text-pine-400 text-base">₹{finalPayable}</span>
                   </div>
                 </div>
 
@@ -647,13 +647,13 @@ export default function CheckoutModal({
                   <button
                     type="submit"
                     disabled={submitting || (locationData && !locationData.isEligible) || (deliveryPhone || '').replace(/[^0-9]/g, '').length < 10}
-                    className={`w-full py-3.5 px-4 rounded-2xl font-black text-sm text-white shadow-lg flex items-center justify-center space-x-2 transition active:scale-[0.99] ${
+                    className={`w-full py-3.5 px-4 rounded-2xl font-bold text-sm text-white shadow-lg flex items-center justify-center space-x-2 transition active:scale-[0.99] ${
                       (!locationData || locationData.isEligible) && (deliveryPhone || '').replace(/[^0-9]/g, '').length >= 10
-                        ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30'
-                        : 'bg-slate-400 dark:bg-slate-700 cursor-not-allowed opacity-75'
+                        ? 'bg-pine-700 hover:bg-pine-700 shadow-pine-700/30'
+                        : 'bg-slate-400 dark:bg-[#28362F] cursor-not-allowed opacity-75'
                     }`}
                   >
-                    <Truck className="w-5 h-5 text-yellow-300" />
+                    <Truck className="w-5 h-5 text-harvest-400" />
                     <span>
                       {submitting
                         ? 'Dispatching Delivery Request...'
@@ -678,20 +678,20 @@ export default function CheckoutModal({
           </div>
 
           {/* Sticky Bottom Action Bar (Guarantees Checkout Actions are Always Visible on Mobile & Desktop) */}
-          <div className="shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-3 sm:p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] z-20">
+          <div className="shrink-0 bg-white dark:bg-[#151E1A] border-t border-linen-200 dark:border-[#24302A] p-3 sm:p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] z-20">
             {step === 1 ? (
               <div className="flex items-center justify-between gap-2.5">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                  className="px-4 py-2.5 rounded-xl border border-linen-200 dark:border-[#2B3A32] text-ink-500 dark:text-linen-200 font-bold text-xs hover:bg-linen-100 dark:hover:bg-pine-800 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={() => setGoogleModalOpen(true)}
-                  className="flex-1 py-2.5 px-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-800 dark:text-white font-black text-xs sm:text-sm rounded-xl border-2 border-slate-200 dark:border-slate-700 shadow-xs flex items-center justify-center gap-2 transition active:scale-98"
+                  className="flex-1 py-2.5 px-3 bg-white dark:bg-[#1D2823] hover:bg-linen-50 dark:hover:bg-[#26342D] text-ink-900 dark:text-white font-bold text-xs sm:text-sm rounded-xl border-2 border-linen-200 dark:border-[#2B3A32] shadow-sm flex items-center justify-center gap-2 transition active:scale-98"
                 >
                   <GoogleGLogo className="w-4 h-4 shrink-0" />
                   <span>Continue with Google</span>
@@ -701,20 +701,20 @@ export default function CheckoutModal({
               <div className="flex items-center justify-between gap-3">
                 {/* Total amount summary */}
                 <div className="shrink-0 text-left">
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider">
+                  <p className="text-[10px] text-ink-500 dark:text-[#9CA6A1] font-bold uppercase tracking-wider">
                     Total Payable
                   </p>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-400">
+                    <span className="text-lg sm:text-xl font-bold text-pine-700 dark:text-pine-400">
                       ₹{finalPayable}
                     </span>
                     {couponDiscount > 0 && (
-                      <span className="text-[10px] font-bold text-slate-400 line-through">
+                      <span className="text-[10px] font-bold text-ink-400 line-through">
                         ₹{totalAmount}
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block">
+                  <span className="text-[10px] text-pine-700 dark:text-pine-400 font-bold block">
                     FREE Delivery (≤5km)
                   </span>
                 </div>
@@ -725,13 +725,13 @@ export default function CheckoutModal({
                     type="submit"
                     form="checkout-delivery-form"
                     disabled={submitting || (locationData && !locationData.isEligible) || (deliveryPhone || '').replace(/[^0-9]/g, '').length < 10}
-                    className={`w-full py-3 px-3.5 rounded-xl font-black text-xs sm:text-sm text-white shadow-md flex items-center justify-center space-x-1.5 transition active:scale-[0.99] ${
+                    className={`w-full py-3 px-3.5 rounded-xl font-bold text-xs sm:text-sm text-white shadow-md flex items-center justify-center space-x-1.5 transition active:scale-[0.99] ${
                       (!locationData || locationData.isEligible) && (deliveryPhone || '').replace(/[^0-9]/g, '').length >= 10
-                        ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30'
-                        : 'bg-slate-400 dark:bg-slate-700 cursor-not-allowed opacity-75'
+                        ? 'bg-pine-700 hover:bg-pine-700 shadow-pine-700/30'
+                        : 'bg-slate-400 dark:bg-[#28362F] cursor-not-allowed opacity-75'
                     }`}
                   >
-                    <Truck className="w-4 h-4 text-yellow-300 shrink-0" />
+                    <Truck className="w-4 h-4 text-harvest-400 shrink-0" />
                     <span className="truncate">
                       {submitting
                         ? 'Dispatching Request...'

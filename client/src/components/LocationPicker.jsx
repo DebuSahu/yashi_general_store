@@ -73,7 +73,7 @@ export default function LocationPicker({
       const shopIcon = L.divIcon({
         className: 'custom-shop-icon',
         html: `
-          <div style="background-color: #047857; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border: 2.5px solid white; font-weight: bold; font-size: 14px;">
+          <div style="background-color: #154734; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border: 2.5px solid white; font-weight: bold; font-size: 14px;">
             🏪
           </div>
         `,
@@ -89,8 +89,8 @@ export default function LocationPicker({
       // 5km Delivery Radius Circle
       circleRef.current = L.circle([shopLat, shopLon], {
         radius: maxRadiusKm * 1000,
-        color: '#10b981',
-        fillColor: '#10b981',
+        color: '#154734',
+        fillColor: '#215E44',
         fillOpacity: 0.14,
         weight: 2.5
       }).addTo(map);
@@ -99,7 +99,7 @@ export default function LocationPicker({
       const userIcon = L.divIcon({
         className: 'custom-user-icon',
         html: `
-          <div style="background-color: #ef4444; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border: 2px solid white; font-size: 15px;">
+          <div style="background-color: #C86D2D; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.3); border: 2px solid white; font-size: 15px;">
             📍
           </div>
         `,
@@ -188,8 +188,8 @@ export default function LocationPicker({
     <div className="space-y-3 w-full max-w-full">
       {/* Title & Actions */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-        <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
-          <MapPin className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+        <div className="flex items-center space-x-1.5 text-xs font-bold text-ink-900 dark:text-linen-100">
+          <MapPin className="w-4 h-4 text-pine-700 dark:text-pine-400 shrink-0" />
           <span>Set Delivery Point (Shop has a strict 5km limit)</span>
         </div>
 
@@ -197,7 +197,7 @@ export default function LocationPicker({
           type="button"
           onClick={handleDetectLocation}
           disabled={isLocating}
-          className="w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition active:scale-95 disabled:opacity-50"
+          className="w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-pine-700 hover:bg-pine-700 text-white shadow-sm transition active:scale-95 disabled:opacity-50"
         >
           <Navigation className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin' : ''}`} />
           <span>{isLocating ? 'Detecting GPS...' : '📍 Use My GPS Location'}</span>
@@ -205,18 +205,18 @@ export default function LocationPicker({
       </div>
 
       {geoError && (
-        <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 text-xs flex items-start gap-2">
-          <Info className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+        <div className="p-2.5 rounded-xl bg-harvest-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 text-xs flex items-start gap-2">
+          <Info className="w-4 h-4 text-harvest-600 flex-shrink-0 mt-0.5" />
           <p>{geoError}</p>
         </div>
       )}
 
       {/* Map Canvas */}
-      <div className="w-full h-44 sm:h-56 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 relative shadow-inner">
+      <div className="w-full h-44 sm:h-56 rounded-2xl overflow-hidden border border-linen-200 dark:border-[#2B3A32] relative shadow-inner">
         <div ref={mapContainerRef} className="w-full h-full" />
         
         {/* Floating helper overlay */}
-        <div className="absolute top-2 right-2 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 shadow-xs pointer-events-none">
+        <div className="absolute top-2 right-2 z-20 bg-white/95 dark:bg-[#151E1A]/95 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold text-ink-700 dark:text-linen-100 border border-linen-200 dark:border-[#24302A] shadow-sm pointer-events-none">
           🟢 5 km Delivery Zone (Tap map or use GPS)
         </div>
       </div>
@@ -225,31 +225,31 @@ export default function LocationPicker({
       <div
         className={`p-3.5 rounded-2xl border transition-all ${
           isEligible
-            ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200'
+            ? 'bg-pine-50 dark:bg-pine-950/60 border-pine-300 dark:border-pine-800 text-pine-950 dark:text-pine-200'
             : 'bg-red-50 dark:bg-red-950/60 border-red-300 dark:border-red-800 text-red-950 dark:text-red-200'
         }`}
       >
         <div className="flex items-start gap-3">
           {isEligible ? (
-            <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+            <CheckCircle className="w-5 h-5 text-pine-700 dark:text-pine-400 flex-shrink-0 mt-0.5" />
           ) : (
             <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
           )}
 
           <div className="flex-1">
             <div className="flex items-center justify-between flex-wrap gap-1">
-              <span className="text-xs font-black uppercase tracking-wider">
+              <span className="text-xs font-bold uppercase tracking-wider">
                 {isEligible ? 'Eligible For Delivery' : 'Outside 5km Delivery Zone'}
               </span>
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/90 dark:bg-slate-900/90 shadow-2xs">
-                Distance: <strong className={isEligible ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}>{distance} km</strong> / Max {maxRadiusKm} km
+              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/90 dark:bg-[#151E1A]/90 shadow-sm">
+                Distance: <strong className={isEligible ? 'text-pine-700 dark:text-pine-400' : 'text-red-700 dark:text-red-400'}>{distance} km</strong> / Max {maxRadiusKm} km
               </span>
             </div>
 
-            <p className="text-xs mt-1 text-slate-600 dark:text-slate-300">
+            <p className="text-xs mt-1 text-ink-500 dark:text-linen-200">
               {isEligible ? (
                 <span>
-                  Great! Your location is within our <strong className="text-emerald-800 dark:text-emerald-300">5 km delivery boundary</strong>. Our delivery partner can reach your doorstep.
+                  Great! Your location is within our <strong className="text-pine-800 dark:text-pine-300">5 km delivery boundary</strong>. Our delivery partner can reach your doorstep.
                 </span>
               ) : (
                 <span className="text-red-700 dark:text-red-300 font-medium">

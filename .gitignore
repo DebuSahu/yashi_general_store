@@ -30,3 +30,11 @@ yarn-error.log*
 # server/uploads/*
 # !server/uploads/.gitkeep
 
+# Android signing keys & build artifacts
+*.jks
+*.keystore
+client/android/local.properties
+client/android/app/build/
+client/android/build/
+client/android/.gradle/
+

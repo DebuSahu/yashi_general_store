@@ -12,7 +12,9 @@
     "build": "npm --prefix client install && npm --prefix client run build && npm --prefix server install",
     "start": "node server/src/server.js",
     "server": "node server/src/server.js",
-    "client": "npm --prefix client run dev"
+    "client": "npm --prefix client run dev",
+    "android:sync": "npm --prefix client run build && npx --prefix client cap sync android",
+    "android:open": "npx --prefix client cap open android"
   },
   "keywords": [
     "ecommerce",

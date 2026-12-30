@@ -1,0 +1,54 @@
+{
+  "name": "Yashi General Store — Fresh Groceries & Essentials",
+  "short_name": "Yashi Store",
+  "description": "Order fresh Amul & Namaste India dairy, farm vegetables, groceries, ice creams, and stationery with free 5 km local delivery in Mirpur Cantt, Kanpur.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF9F5",
+  "theme_color": "#154734",
+  "categories": ["shopping", "food", "lifestyle"],
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Shop Dairy",
+      "short_name": "Dairy",
+      "url": "./#section-dairy",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Fresh Vegetables",
+      "short_name": "Vegetables",
+      "url": "./#section-vegetables",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Grocery Staples",
+      "short_name": "Grocery",
+      "url": "./#section-grocery",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

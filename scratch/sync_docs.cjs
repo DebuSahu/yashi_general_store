@@ -24,26 +24,32 @@ if (fs.existsSync(distAssetsDir)) {
   fs.cpSync(distAssetsDir, docsAssetsDir, { recursive: true });
 }
 
-// 3. Copy client/dist/index.html to docs/index.html and docs/404.html
+// 3. Copy index.html -> docs/index.html and docs/404.html
 const distIndex = path.join(distDir, 'index.html');
-const docsIndex = path.join(docsDir, 'index.html');
-const docs404 = path.join(docsDir, '404.html');
+fs.copyFileSync(distIndex, path.join(docsDir, 'index.html'));
+fs.copyFileSync(distIndex, path.join(docsDir, '404.html'));
 
-fs.copyFileSync(distIndex, docsIndex);
-fs.copyFileSync(distIndex, docs404);
+// 4. Copy PWA & Play Store files (manifest, service worker, privacy policy, icons, .well-known)
+for (const fileName of ['manifest.webmanifest', 'sw.js', 'privacy-policy.html']) {
+  const src = path.join(distDir, fileName);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, path.join(docsDir, fileName));
+  }
+}
 
-// 4. Ensure .nojekyll exists
+for (const dirName of ['images', 'icons', '.well-known']) {
+  const srcDir = path.join(distDir, dirName);
+  if (fs.existsSync(srcDir)) {
+    const destDir = path.join(docsDir, dirName);
+    fs.mkdirSync(destDir, { recursive: true });
+    fs.cpSync(srcDir, destDir, { recursive: true });
+  }
+}
+
+// 5. Ensure .nojekyll exists
 const nojekyll = path.join(docsDir, '.nojekyll');
 if (!fs.existsSync(nojekyll)) {
   fs.writeFileSync(nojekyll, '');
-}
-
-// 5. Ensure docs/images exists and has public images from client/public/images
-const publicImagesDir = path.resolve(__dirname, '../client/public/images');
-const docsImagesDir = path.join(docsDir, 'images');
-if (fs.existsSync(publicImagesDir)) {
-  fs.mkdirSync(docsImagesDir, { recursive: true });
-  fs.cpSync(publicImagesDir, docsImagesDir, { recursive: true });
 }
 
 console.log('Synced successfully to docs/!');

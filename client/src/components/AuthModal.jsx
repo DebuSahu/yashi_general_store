@@ -128,17 +128,17 @@ export default function AuthModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-        <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 dark:border-slate-800 p-5 sm:p-6 animate-in fade-in zoom-in-95 duration-150 transition-colors">
+      <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+        <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-linen-200 dark:border-[#24302A] p-5 sm:p-6 animate-in fade-in zoom-in-95 duration-150 transition-colors">
           
           {/* Header */}
           <div className="flex justify-between items-start mb-4">
             <div className="flex items-center space-x-3">
               <div
-                className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-colors shadow-2xs ${
+                className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-colors shadow-sm ${
                   loginType === 'admin'
-                    ? 'bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300'
-                    : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                    ? 'bg-pine-100 dark:bg-pine-950 text-pine-700 dark:text-pine-200'
+                    : 'bg-pine-100 dark:bg-pine-950 text-pine-700 dark:text-pine-300'
                 }`}
               >
                 {loginType === 'admin' ? (
@@ -148,10 +148,10 @@ export default function AuthModal({
                 )}
               </div>
               <div>
-                <h3 className="text-base font-black text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-ink-900 dark:text-white">
                   {loginType === 'admin' ? 'Store Admin Portal' : 'Customer Account'}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-ink-500 dark:text-[#9CA6A1]">
                   {loginType === 'admin'
                     ? 'Manage inventory, radius & deliveries'
                     : '100% Passwordless Gmail Sign In'}
@@ -160,24 +160,24 @@ export default function AuthModal({
             </div>
             <button
               onClick={onClose}
-              className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition"
+              className="p-1 rounded-lg text-ink-400 hover:text-ink-500 dark:hover:text-linen-50 transition"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Unified Tab Switcher */}
-          <div className="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-4">
+          <div className="flex p-1 bg-linen-100 dark:bg-[#1D2823] rounded-2xl mb-4">
             <button
               type="button"
               onClick={() => {
                 setLoginType('user');
                 setError('');
               }}
-              className={`flex-1 py-2 text-xs font-black rounded-xl flex items-center justify-center gap-1.5 transition ${
+              className={`flex-1 py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition ${
                 loginType === 'user'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-400 shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-[#151E1A] text-pine-800 dark:text-pine-400 shadow-sm'
+                  : 'text-ink-500 dark:text-[#9CA6A1] hover:text-ink-900 dark:hover:text-linen-50'
               }`}
             >
               <User className="w-3.5 h-3.5" />
@@ -189,10 +189,10 @@ export default function AuthModal({
                 setLoginType('admin');
                 setError('');
               }}
-              className={`flex-1 py-2 text-xs font-black rounded-xl flex items-center justify-center gap-1.5 transition ${
+              className={`flex-1 py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition ${
                 loginType === 'admin'
-                  ? 'bg-white dark:bg-slate-900 text-purple-800 dark:text-purple-400 shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-[#151E1A] text-pine-800 dark:text-pine-300 shadow-sm'
+                  : 'text-ink-500 dark:text-[#9CA6A1] hover:text-ink-900 dark:hover:text-linen-50'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -212,12 +212,12 @@ export default function AuthModal({
           {loginType === 'user' && (
             <div className="space-y-4">
               
-              <div className="bg-emerald-50 dark:bg-emerald-950/40 p-3.5 rounded-2xl border border-emerald-200 dark:border-emerald-800/60 text-xs text-emerald-950 dark:text-emerald-200 space-y-1">
+              <div className="bg-pine-50 dark:bg-pine-950/40 p-3.5 rounded-2xl border border-pine-200 dark:border-pine-800/60 text-xs text-pine-950 dark:text-pine-200 space-y-1">
                 <p className="font-extrabold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-pine-700 shrink-0" />
                   <span>Instant 1-Click Login via Gmail</span>
                 </p>
-                <p className="text-[11px] text-emerald-800 dark:text-emerald-300/80 leading-relaxed">
+                <p className="text-[11px] text-pine-800 dark:text-pine-300/80 leading-relaxed">
                   No password or mobile OTP needed to browse and manage your account. (Mobile number is only asked later when placing your home delivery order).
                 </p>
               </div>
@@ -226,14 +226,14 @@ export default function AuthModal({
               <button
                 type="button"
                 onClick={() => setGoogleModalOpen(true)}
-                className="w-full py-3.5 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-900 dark:text-white font-black text-sm rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500 shadow-sm flex items-center justify-center gap-3 transition active:scale-98 group"
+                className="w-full py-3.5 px-4 bg-white dark:bg-[#1D2823] hover:bg-linen-50 dark:hover:bg-[#26342D] text-ink-900 dark:text-white font-bold text-sm rounded-2xl border-2 border-linen-200 dark:border-[#2B3A32] hover:border-pine-600 shadow-sm flex items-center justify-center gap-3 transition active:scale-98 group"
               >
                 <GoogleGLogo className="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform" />
                 <span>Continue with Google</span>
-                <ArrowRight className="w-4 h-4 text-emerald-600 ml-auto shrink-0" />
+                <ArrowRight className="w-4 h-4 text-pine-700 ml-auto shrink-0" />
               </button>
 
-              <p className="text-[11px] text-slate-400 dark:text-slate-500 text-center pt-1">
+              <p className="text-[11px] text-ink-400 dark:text-ink-500 text-center pt-1">
                 Authenticates directly with Google • Real phone or Chrome accounts only
               </p>
             </div>
@@ -244,9 +244,9 @@ export default function AuthModal({
             <form onSubmit={handleAdminLogin} className="space-y-4">
               
               {/* Quick 1-Click Demo Fill Banner */}
-              <div className="flex items-center justify-between text-[11px] bg-purple-50 dark:bg-purple-950/40 p-2.5 rounded-2xl border border-purple-200 dark:border-purple-800/80">
-                <div className="flex items-center gap-1.5 text-purple-900 dark:text-purple-300">
-                  <Lock className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
+              <div className="flex items-center justify-between text-[11px] bg-pine-50 dark:bg-pine-950/40 p-2.5 rounded-2xl border border-pine-200 dark:border-pine-800/80">
+                <div className="flex items-center gap-1.5 text-pine-900 dark:text-pine-200">
+                  <Lock className="w-3.5 h-3.5 text-pine-700 dark:text-pine-300 shrink-0" />
                   <span>Admin: <strong>admin</strong> / <strong>admin123</strong></span>
                 </div>
                 <button
@@ -255,18 +255,18 @@ export default function AuthModal({
                     setAdminUsername('admin');
                     setAdminPassword('admin123');
                   }}
-                  className="px-2.5 py-1 bg-purple-600 hover:bg-purple-700 text-white font-black text-[10px] rounded-xl transition active:scale-95 shadow-2xs"
+                  className="px-2.5 py-1 bg-pine-700 hover:bg-pine-700 text-white font-bold text-[10px] rounded-xl transition active:scale-95 shadow-sm"
                 >
                   Quick Fill
                 </button>
               </div>
 
               <div>
-                <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                   Admin Username *
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-ink-400 pointer-events-none">
                     <User className="w-4 h-4" />
                   </span>
                   <input
@@ -275,17 +275,17 @@ export default function AuthModal({
                     placeholder="Enter admin username (admin)"
                     value={adminUsername}
                     onChange={(e) => setAdminUsername(e.target.value)}
-                    className="w-full pl-9 pr-3.5 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 font-semibold text-slate-900 dark:text-white placeholder:text-slate-400"
+                    className="w-full pl-9 pr-3.5 py-2.5 text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 font-semibold text-ink-900 dark:text-white placeholder:text-ink-400"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                   Admin Password *
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-ink-400 pointer-events-none">
                     <Lock className="w-4 h-4" />
                   </span>
                   <input
@@ -294,12 +294,12 @@ export default function AuthModal({
                     placeholder="Enter secure password (admin123)"
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-500 font-semibold text-slate-900 dark:text-white placeholder:text-slate-400"
+                    className="w-full pl-9 pr-10 py-2.5 text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-600 font-semibold text-ink-900 dark:text-white placeholder:text-ink-400"
                   />
                   <button
                     type="button"
                     onClick={() => setShowAdminPassword(!showAdminPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-400 hover:text-ink-500 dark:hover:text-linen-50"
                   >
                     {showAdminPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -309,7 +309,7 @@ export default function AuthModal({
               <button
                 type="submit"
                 disabled={adminLoading || !adminUsername.trim() || !adminPassword}
-                className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-md shadow-purple-600/20 transition disabled:opacity-50 flex items-center justify-center gap-2 active:scale-98"
+                className="w-full py-2.5 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-pine-700/20 transition disabled:opacity-50 flex items-center justify-center gap-2 active:scale-98"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>{adminLoading ? 'Authenticating Admin...' : 'Sign In as Store Admin'}</span>

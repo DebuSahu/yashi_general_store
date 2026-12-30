@@ -126,11 +126,11 @@ export const FESTIVAL_PRESETS = [
 ];
 
 export const BANNER_THEMES = [
-  { id: 'festival', label: '🪔 Festival Gold (Diwali / Navratri)', gradient: 'from-amber-600 via-yellow-500 to-amber-700' },
-  { id: 'bogo', label: '🎁 Emerald BOGO (Green & Fresh)', gradient: 'from-emerald-700 via-teal-600 to-green-700' },
-  { id: 'holi', label: '🎨 Holi Rainbow (Festive Colors)', gradient: 'from-pink-600 via-purple-600 to-indigo-700' },
-  { id: 'mega', label: '👑 Royal Mega Sale (Purple & Violet)', gradient: 'from-purple-700 via-indigo-600 to-purple-900' },
-  { id: 'flash', label: '🔥 Crimson Flash Sale (Red & Orange)', gradient: 'from-rose-600 via-red-600 to-amber-600' }
+  { id: 'festival', label: '🪔 Festival Gold (Diwali / Navratri)', gradient: 'from-harvest-600 via-yellow-500 to-amber-700' },
+  { id: 'bogo', label: '🎁 Emerald BOGO (Green & Fresh)', gradient: 'from-pine-700 via-teal-600 to-green-700' },
+  { id: 'holi', label: '🎨 Holi Rainbow (Festive Colors)', gradient: 'from-pink-600 via-pine-700 to-indigo-700' },
+  { id: 'mega', label: '👑 Royal Mega Sale (Purple & Violet)', gradient: 'from-pine-700 via-indigo-600 to-pine-900' },
+  { id: 'flash', label: '🔥 Crimson Flash Sale (Red & Orange)', gradient: 'from-rose-600 via-red-600 to-harvest-600' }
 ];
 
 export default function AdminOffersManager({
@@ -398,13 +398,13 @@ export default function AdminOffersManager({
         <div
           className={`p-4 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 animate-in fade-in ${
             actionMsg.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+              ? 'bg-pine-50 text-pine-800 border border-pine-200 dark:bg-pine-950/60 dark:text-pine-300 dark:border-pine-800'
               : 'bg-red-50 text-red-800 border border-red-200 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800'
           }`}
         >
           <div className="flex items-center gap-2">
             {actionMsg.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-pine-700 dark:text-pine-400 shrink-0" />
             ) : (
               <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
             )}
@@ -421,18 +421,18 @@ export default function AdminOffersManager({
       )}
 
       {/* Header and Summary Cards */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      <div className="bg-white dark:bg-[#151E1A] rounded-3xl p-5 sm:p-6 border border-linen-200 dark:border-[#24302A] shadow-sm space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-purple-100 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300">
+              <span className="p-2 rounded-xl bg-pine-100 dark:bg-pine-950/80 text-pine-700 dark:text-pine-200">
                 <Sparkles className="w-5 h-5" />
               </span>
-              <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+              <h2 className="text-lg sm:text-xl font-bold text-ink-900 dark:text-white">
                 Offers & Festival Deals Control Center
               </h2>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mt-1">
               Create, customize, and make LIVE any offer: BOGO (Buy 1 Get 1 Free), 20%/30% discount, festival banners, on specific products or overall store.
             </p>
           </div>
@@ -440,7 +440,7 @@ export default function AdminOffersManager({
           <button
             type="button"
             onClick={() => openCreateModal()}
-            className="py-2.5 px-4 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-black text-xs sm:text-sm rounded-xl shadow-md shadow-purple-600/25 flex items-center justify-center gap-2 transition"
+            className="py-2.5 px-4 bg-pine-700 hover:bg-pine-700 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-pine-700/25 flex items-center justify-center gap-2 transition"
           >
             <Plus className="w-4 h-4" />
             <span>Create New Offer / Deal</span>
@@ -448,34 +448,34 @@ export default function AdminOffersManager({
         </div>
 
         {/* Quick Stats Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Deals</span>
-            <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-0.5">{offers.length}</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-2 border-t border-linen-100 dark:border-[#24302A]">
+          <div className="p-3 rounded-2xl bg-linen-50 dark:bg-[#1D2823]/60 border border-linen-200/80 dark:border-[#2B3A32]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-ink-500 dark:text-[#9CA6A1]">Total Deals</span>
+            <p className="text-xl sm:text-2xl font-bold text-ink-900 dark:text-white mt-0.5">{offers.length}</p>
           </div>
-          <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800">
+          <div className="p-3 rounded-2xl bg-pine-50 dark:bg-pine-950/50 border border-pine-200 dark:border-pine-800">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Live Now</span>
+              <span className="w-2 h-2 rounded-full bg-pine-600 " />
+              <span className="text-[10px] font-bold uppercase tracking-wider text-pine-800 dark:text-pine-300">Live Now</span>
             </div>
-            <p className="text-xl sm:text-2xl font-black text-emerald-800 dark:text-emerald-300 mt-0.5">{liveOffers.length}</p>
+            <p className="text-xl sm:text-2xl font-bold text-pine-800 dark:text-pine-300 mt-0.5">{liveOffers.length}</p>
           </div>
-          <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800">
-            <span className="text-[10px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-300">BOGO Deals</span>
-            <p className="text-xl sm:text-2xl font-black text-amber-800 dark:text-amber-300 mt-0.5">{bogoOffers.length}</p>
+          <div className="p-3 rounded-2xl bg-harvest-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">BOGO Deals</span>
+            <p className="text-xl sm:text-2xl font-bold text-amber-800 dark:text-amber-300 mt-0.5">{bogoOffers.length}</p>
           </div>
-          <div className="p-3 rounded-2xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800">
-            <span className="text-[10px] font-black uppercase tracking-wider text-purple-800 dark:text-purple-300">Hero Banners</span>
-            <p className="text-xl sm:text-2xl font-black text-purple-800 dark:text-purple-300 mt-0.5">{offers.filter(o => o.isActive && o.showHeroBanner).length}</p>
+          <div className="p-3 rounded-2xl bg-pine-50 dark:bg-pine-950/50 border border-pine-200 dark:border-pine-800">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-pine-800 dark:text-pine-200">Hero Banners</span>
+            <p className="text-xl sm:text-2xl font-bold text-pine-800 dark:text-pine-200 mt-0.5">{offers.filter(o => o.isActive && o.showHeroBanner).length}</p>
           </div>
         </div>
       </div>
 
       {/* 1-Click Festival Presets */}
-      <div className="bg-gradient-to-r from-purple-50 via-amber-50 to-emerald-50 dark:from-purple-950/40 dark:via-amber-950/30 dark:to-emerald-950/40 rounded-3xl p-4 sm:p-5 border border-purple-200 dark:border-purple-900/60 space-y-3">
+      <div className="bg-gradient-to-r from-pine-50 via-harvest-50 to-pine-50 dark:from-pine-950/40 dark:via-amber-950/30 dark:to-pine-950/40 rounded-3xl p-4 sm:p-5 border border-pine-200 dark:border-pine-900/60 space-y-3">
         <div className="flex items-center gap-2">
-          <PartyPopper className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+          <PartyPopper className="w-4 h-4 text-pine-700 dark:text-pine-300" />
+          <h3 className="text-xs sm:text-sm font-bold text-ink-900 dark:text-white">
             Instant Festival & Promo Templates (1-Click Launch)
           </h3>
         </div>
@@ -485,7 +485,7 @@ export default function AdminOffersManager({
               key={preset.id}
               type="button"
               onClick={() => openCreateModal(preset)}
-              className="px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-purple-600 hover:text-white text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 shadow-2xs transition active:scale-95 flex items-center gap-1.5"
+              className="px-3 py-1.5 bg-white dark:bg-[#1D2823] hover:bg-pine-700 hover:text-white text-ink-900 dark:text-linen-100 rounded-xl text-xs font-bold border border-linen-200 dark:border-[#2B3A32] shadow-sm transition active:scale-95 flex items-center gap-1.5"
             >
               <span>{preset.name}</span>
             </button>
@@ -501,8 +501,8 @@ export default function AdminOffersManager({
             onClick={() => setFilter('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
               filter === 'all'
-                ? 'bg-purple-600 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
+                ? 'bg-pine-700 text-white shadow-sm'
+                : 'bg-white dark:bg-[#1D2823] text-ink-500 dark:text-linen-200 border border-linen-200 dark:border-[#2B3A32] hover:bg-linen-50'
             }`}
           >
             All Offers ({offers.length})
@@ -512,11 +512,11 @@ export default function AdminOffersManager({
             onClick={() => setFilter('live')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap flex items-center gap-1 ${
               filter === 'live'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
+                ? 'bg-pine-700 text-white shadow-sm'
+                : 'bg-white dark:bg-[#1D2823] text-ink-500 dark:text-linen-200 border border-linen-200 dark:border-[#2B3A32] hover:bg-linen-50'
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="w-2 h-2 rounded-full bg-pine-400" />
             <span>Live Now ({liveOffers.length})</span>
           </button>
           <button
@@ -525,7 +525,7 @@ export default function AdminOffersManager({
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
               filter === 'paused'
                 ? 'bg-slate-700 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
+                : 'bg-white dark:bg-[#1D2823] text-ink-500 dark:text-linen-200 border border-linen-200 dark:border-[#2B3A32] hover:bg-linen-50'
             }`}
           >
             Paused ({pausedOffers.length})
@@ -535,8 +535,8 @@ export default function AdminOffersManager({
             onClick={() => setFilter('bogo')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
               filter === 'bogo'
-                ? 'bg-purple-600 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
+                ? 'bg-pine-700 text-white shadow-sm'
+                : 'bg-white dark:bg-[#1D2823] text-ink-500 dark:text-linen-200 border border-linen-200 dark:border-[#2B3A32] hover:bg-linen-50'
             }`}
           >
             🎁 BOGO Deals ({bogoOffers.length})
@@ -546,8 +546,8 @@ export default function AdminOffersManager({
             onClick={() => setFilter('festival')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
               filter === 'festival'
-                ? 'bg-purple-600 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
+                ? 'bg-pine-700 text-white shadow-sm'
+                : 'bg-white dark:bg-[#1D2823] text-ink-500 dark:text-linen-200 border border-linen-200 dark:border-[#2B3A32] hover:bg-linen-50'
             }`}
           >
             🪔 Festival Sales
@@ -557,20 +557,20 @@ export default function AdminOffersManager({
 
       {/* Offers Cards Grid */}
       {filteredOffers.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
+        <div className="bg-white dark:bg-[#151E1A] rounded-3xl p-10 text-center border border-linen-200 dark:border-[#24302A] shadow-sm space-y-3">
+          <div className="w-14 h-14 rounded-2xl bg-pine-50 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300 flex items-center justify-center mx-auto">
             <Tag className="w-7 h-7" />
           </div>
-          <h4 className="text-base font-black text-slate-900 dark:text-white">
+          <h4 className="text-base font-bold text-ink-900 dark:text-white">
             {filter === 'all' ? 'No offers created yet' : `No ${filter} offers found`}
           </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+          <p className="text-xs text-ink-500 dark:text-[#9CA6A1] max-w-sm mx-auto">
             Click the button below to launch a customized festival discount, BOGO offer, or store-wide sale in 1 click!
           </p>
           <button
             type="button"
             onClick={() => openCreateModal()}
-            className="py-2.5 px-4 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-md transition"
+            className="py-2.5 px-4 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl shadow-md transition"
           >
             Create Offer Now
           </button>
@@ -584,16 +584,16 @@ export default function AdminOffersManager({
             return (
               <div
                 key={offer.id}
-                className={`bg-white dark:bg-slate-900 rounded-3xl p-5 border transition-all duration-200 shadow-xs flex flex-col justify-between ${
+                className={`bg-white dark:bg-[#151E1A] rounded-3xl p-5 border transition-all duration-200 shadow-sm flex flex-col justify-between ${
                   isLive
-                    ? 'border-emerald-300 dark:border-emerald-800 shadow-emerald-500/5'
-                    : 'border-slate-200 dark:border-slate-800 opacity-80'
+                    ? 'border-pine-300 dark:border-pine-800 shadow-pine-600/5'
+                    : 'border-linen-200 dark:border-[#24302A] opacity-80'
                 }`}
               >
                 <div className="space-y-3.5">
                   {/* Top Badge & Live Toggle */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-white bg-gradient-to-r ${themeObj.gradient} shadow-xs`}>
+                    <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-white bg-gradient-to-r ${themeObj.gradient} shadow-sm`}>
                       {themeObj.label.split(' ')[0]} {offer.type.toUpperCase()}
                     </span>
 
@@ -601,25 +601,25 @@ export default function AdminOffersManager({
                     <button
                       type="button"
                       onClick={() => handleToggleLive(offer.id)}
-                      className={`px-3 py-1 rounded-full text-xs font-black flex items-center gap-1.5 transition active:scale-95 ${
+                      className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 transition active:scale-95 ${
                         isLive
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 shadow-2xs'
-                          : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-300 dark:border-slate-700'
+                          ? 'bg-pine-100 text-pine-800 dark:bg-pine-950/80 dark:text-pine-300 border border-pine-300 dark:border-pine-800 shadow-sm'
+                          : 'bg-linen-100 text-ink-500 dark:bg-[#1D2823] dark:text-[#9CA6A1] border border-linen-300 dark:border-[#2B3A32]'
                       }`}
                       title={isLive ? 'Click to Pause this deal' : 'Click to Make this deal LIVE on website'}
                     >
-                      <span className={`w-2 h-2 rounded-full ${isLive ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+                      <span className={`w-2 h-2 rounded-full ${isLive ? 'bg-pine-600 ' : 'bg-slate-400'}`} />
                       <span>{isLive ? 'LIVE NOW' : 'PAUSED'}</span>
                     </button>
                   </div>
 
                   {/* Title & Tagline */}
                   <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight">
+                    <h3 className="text-base sm:text-lg font-bold text-ink-900 dark:text-white leading-tight">
                       {offer.title}
                     </h3>
                     {offer.tagline && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">
+                      <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mt-1 font-medium">
                         {offer.tagline}
                       </p>
                     )}
@@ -628,44 +628,44 @@ export default function AdminOffersManager({
                   {/* Coupon Code Chip */}
                   <div className="flex items-center gap-2">
                     {offer.code ? (
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800">
-                        <span className="text-[10px] font-black text-purple-700 dark:text-purple-300 uppercase tracking-wider">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800">
+                        <span className="text-[10px] font-bold text-pine-700 dark:text-pine-200 uppercase tracking-wider">
                           CODE:
                         </span>
-                        <strong className="text-xs font-black text-purple-900 dark:text-purple-200 font-mono">
+                        <strong className="text-xs font-bold text-pine-900 dark:text-pine-200 font-mono">
                           {offer.code}
                         </strong>
                         <button
                           type="button"
                           onClick={() => handleCopyCode(offer.code)}
-                          className="text-purple-600 dark:text-purple-400 hover:text-purple-900"
+                          className="text-pine-700 dark:text-pine-300 hover:text-pine-900"
                           title="Copy promo code"
                         >
                           {copiedCode === offer.code ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                            <Check className="w-3.5 h-3.5 text-pine-700" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
                         </button>
                       </div>
                     ) : (
-                      <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-xl border border-emerald-200 dark:border-emerald-800">
+                      <span className="text-[11px] font-bold text-pine-700 dark:text-pine-400 bg-pine-50 dark:bg-pine-950/60 px-2.5 py-1 rounded-xl border border-pine-200 dark:border-pine-800">
                         ⚡ Instant Deal (Auto-applied in cart)
                       </span>
                     )}
 
                     {offer.badgeText && (
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded-lg bg-yellow-100 text-yellow-900 dark:bg-yellow-950/70 dark:text-yellow-300 border border-yellow-300 dark:border-yellow-700">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-yellow-100 text-yellow-900 dark:bg-yellow-950/70 dark:text-harvest-400 border border-yellow-300 dark:border-yellow-700">
                         Badge: {offer.badgeText}
                       </span>
                     )}
                   </div>
 
                   {/* Details Matrix */}
-                  <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 dark:bg-slate-800/60 p-3 rounded-2xl border border-slate-200/80 dark:border-slate-700">
+                  <div className="grid grid-cols-2 gap-2 text-xs bg-linen-50 dark:bg-[#1D2823]/60 p-3 rounded-2xl border border-linen-200/80 dark:border-[#2B3A32]">
                     <div>
-                      <span className="text-[10px] font-bold text-slate-400 uppercase block">Benefit</span>
-                      <span className="font-black text-slate-800 dark:text-white">
+                      <span className="text-[10px] font-bold text-ink-400 uppercase block">Benefit</span>
+                      <span className="font-bold text-ink-900 dark:text-white">
                         {offer.type === 'percent' && `${offer.discountValue}% OFF`}
                         {offer.type === 'flat' && `Flat ₹${offer.discountValue} OFF`}
                         {offer.type === 'bogo' && `Buy ${offer.bogoBuyQty || 1} Get ${offer.bogoGetQty || 1} FREE`}
@@ -674,25 +674,25 @@ export default function AdminOffersManager({
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-bold text-slate-400 uppercase block">Min Order</span>
-                      <span className="font-black text-slate-800 dark:text-white">
+                      <span className="text-[10px] font-bold text-ink-400 uppercase block">Min Order</span>
+                      <span className="font-bold text-ink-900 dark:text-white">
                         {offer.minOrderAmount > 0 ? `₹${offer.minOrderAmount}` : 'No Minimum'}
                       </span>
                     </div>
 
-                    <div className="col-span-2 pt-1 border-t border-slate-200 dark:border-slate-700">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase block">Applicable On</span>
-                      <span className="font-bold text-slate-800 dark:text-white flex items-center gap-1.5 mt-0.5">
+                    <div className="col-span-2 pt-1 border-t border-linen-200 dark:border-[#2B3A32]">
+                      <span className="text-[10px] font-bold text-ink-400 uppercase block">Applicable On</span>
+                      <span className="font-bold text-ink-900 dark:text-white flex items-center gap-1.5 mt-0.5">
                         {offer.scope === 'all' && (
                           <span>🌐 All Products in Store (Overall Basket)</span>
                         )}
                         {offer.scope === 'category' && (
-                          <span>📂 Category: <strong className="capitalize text-purple-700 dark:text-purple-300">{offer.targetCategory}</strong></span>
+                          <span>📂 Category: <strong className="capitalize text-pine-700 dark:text-pine-200">{offer.targetCategory}</strong></span>
                         )}
                         {offer.scope === 'product' && (
                           <span className="truncate">
                             🎯 Specific Items ({offer.targetProductIds?.length || 0}):{' '}
-                            <strong className="text-purple-700 dark:text-purple-300">
+                            <strong className="text-pine-700 dark:text-pine-200">
                               {offer.targetProductIds?.map(id => products.find(p => p.id === id)?.name || id).slice(0, 2).join(', ')}
                               {offer.targetProductIds?.length > 2 ? ` +${offer.targetProductIds.length - 2} more` : ''}
                             </strong>
@@ -703,14 +703,14 @@ export default function AdminOffersManager({
                   </div>
 
                   {/* Badges / Visibility indicators */}
-                  <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-2 text-[10px] font-bold text-ink-500 dark:text-[#9CA6A1]">
                     {offer.showInAnnouncement && (
-                      <span className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                      <span className="bg-linen-100 dark:bg-[#1D2823] px-2 py-0.5 rounded-md">
                         📢 In Scrolling Ticker
                       </span>
                     )}
                     {offer.showHeroBanner && (
-                      <span className="bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded-md font-black">
+                      <span className="bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded-md font-bold">
                         🌟 Homepage Hero Banner
                       </span>
                     )}
@@ -718,14 +718,14 @@ export default function AdminOffersManager({
                 </div>
 
                 {/* Card Action Buttons */}
-                <div className="flex items-center justify-between gap-2 pt-4 mt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex items-center justify-between gap-2 pt-4 mt-3 border-t border-linen-100 dark:border-[#24302A]">
                   <button
                     type="button"
                     onClick={() => handleToggleLive(offer.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-black transition active:scale-95 ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition active:scale-95 ${
                       isLive
-                        ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100'
-                        : 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100'
+                        ? 'text-amber-700 dark:text-amber-300 bg-harvest-50 dark:bg-amber-950/60 hover:bg-amber-100'
+                        : 'text-pine-700 dark:text-pine-300 bg-pine-50 dark:bg-pine-950/60 hover:bg-pine-100'
                     }`}
                   >
                     {isLive ? 'Pause Deal ⏸️' : 'Make Live 🚀'}
@@ -735,7 +735,7 @@ export default function AdminOffersManager({
                     <button
                       type="button"
                       onClick={() => openEditModal(offer)}
-                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-ink-700 dark:text-linen-200 hover:bg-linen-100 dark:hover:bg-pine-800 border border-linen-200 dark:border-[#2B3A32] transition flex items-center gap-1"
                     >
                       <Edit className="w-3.5 h-3.5" />
                       <span>Edit</span>
@@ -758,17 +758,17 @@ export default function AdminOffersManager({
 
       {/* CREATE / EDIT OFFER MODAL */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200 text-slate-900 dark:text-white">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-linen-200 dark:border-[#24302A] flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200 text-ink-900 dark:text-white">
             
             {/* Modal Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0 bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-800 text-white">
+            <div className="p-4 sm:p-5 border-b border-linen-100 dark:border-[#24302A] flex items-center justify-between shrink-0 bg-gradient-to-r from-pine-700 via-indigo-600 to-pine-800 text-white">
               <div className="flex items-center gap-2">
                 <span className="p-1.5 rounded-xl bg-white/20">
-                  <Sparkles className="w-5 h-5 text-yellow-300" />
+                  <Sparkles className="w-5 h-5 text-harvest-400" />
                 </span>
                 <div>
-                  <h3 className="text-base sm:text-lg font-black">
+                  <h3 className="text-base sm:text-lg font-bold">
                     {editingOffer ? 'Edit Offer / Festival Deal' : 'Create New Offer / Festival Deal'}
                   </h3>
                   <p className="text-[11px] text-white/80">
@@ -800,7 +800,7 @@ export default function AdminOffersManager({
                 {/* 1. Offer Title & Tagline */}
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Offer / Festival Name *
                     </label>
                     <input
@@ -809,12 +809,12 @@ export default function AdminOffersManager({
                       placeholder="e.g. Diwali Maha Bumper Sale 🪔"
                       value={form.title}
                       onChange={(e) => setForm({ ...form, title: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-bold focus:ring-2 focus:ring-purple-600 dark:text-white"
+                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-bold focus:ring-2 focus:ring-pine-700 dark:text-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Tagline / Customer Description
                     </label>
                     <input
@@ -822,15 +822,15 @@ export default function AdminOffersManager({
                       placeholder="e.g. Celebrate with 20% OFF on all sweets & provisions above ₹249!"
                       value={form.tagline}
                       onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-purple-600 dark:text-white"
+                      className="w-full px-3.5 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl focus:ring-2 focus:ring-pine-700 dark:text-white"
                     />
                   </div>
                 </div>
 
                 {/* 2. Offer Type Selection */}
                 <div>
-                  <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1">
-                    <Tag className="w-3.5 h-3.5 text-purple-600" />
+                  <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1.5 flex items-center gap-1">
+                    <Tag className="w-3.5 h-3.5 text-pine-700" />
                     <span>Offer Type *</span>
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -848,15 +848,15 @@ export default function AdminOffersManager({
                           onClick={() => setForm({ ...form, type: typeItem.id })}
                           className={`p-2.5 rounded-2xl border cursor-pointer select-none transition ${
                             isSelected
-                              ? 'bg-purple-50 dark:bg-purple-950/70 border-purple-500 text-purple-950 dark:text-purple-200 shadow-2xs'
-                              : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-purple-300'
+                              ? 'bg-pine-50 dark:bg-pine-950/70 border-pine-600 text-pine-950 dark:text-pine-200 shadow-sm'
+                              : 'bg-linen-50 dark:bg-[#1D2823] border-linen-200 dark:border-[#2B3A32] hover:border-pine-200'
                           }`}
                         >
-                          <div className={`p-1.5 rounded-lg w-max mb-1.5 ${isSelected ? 'bg-purple-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                          <div className={`p-1.5 rounded-lg w-max mb-1.5 ${isSelected ? 'bg-pine-700 text-white' : 'bg-linen-200 dark:bg-[#28362F] text-ink-500 dark:text-linen-200'}`}>
                             <Icon className="w-3.5 h-3.5" />
                           </div>
-                          <p className="text-xs font-black leading-tight">{typeItem.title}</p>
-                          <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">{typeItem.desc}</p>
+                          <p className="text-xs font-bold leading-tight">{typeItem.title}</p>
+                          <p className="text-[10px] text-ink-500 dark:text-[#9CA6A1] mt-0.5 leading-tight">{typeItem.desc}</p>
                         </div>
                       );
                     })}
@@ -864,11 +864,11 @@ export default function AdminOffersManager({
                 </div>
 
                 {/* 3. Offer Values depending on Type */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-3">
+                <div className="p-3.5 rounded-2xl bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] space-y-3">
                   {form.type === 'percent' && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                        <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                           Discount Percentage (%) *
                         </label>
                         <div className="relative">
@@ -880,25 +880,25 @@ export default function AdminOffersManager({
                             placeholder="e.g. 20"
                             value={form.discountValue}
                             onChange={(e) => setForm({ ...form, discountValue: e.target.value })}
-                            className="w-full pl-3 pr-8 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl font-bold dark:text-white"
+                            className="w-full pl-3 pr-8 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#34453C] rounded-xl font-bold dark:text-white"
                           />
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">%</span>
+                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-400">%</span>
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                        <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                           Max Discount Cap (₹) (Optional)
                         </label>
                         <div className="relative">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">₹</span>
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-400">₹</span>
                           <input
                             type="number"
                             min="1"
                             placeholder="e.g. 150 (Leave blank for no limit)"
                             value={form.maxDiscount}
                             onChange={(e) => setForm({ ...form, maxDiscount: e.target.value })}
-                            className="w-full pl-7 pr-3 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl font-bold dark:text-white"
+                            className="w-full pl-7 pr-3 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#34453C] rounded-xl font-bold dark:text-white"
                           />
                         </div>
                       </div>
@@ -907,11 +907,11 @@ export default function AdminOffersManager({
 
                   {form.type === 'flat' && (
                     <div>
-                      <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                         Flat Discount Amount (₹) *
                       </label>
                       <div className="relative max-w-xs">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">₹</span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-400">₹</span>
                         <input
                           type="number"
                           min="1"
@@ -919,7 +919,7 @@ export default function AdminOffersManager({
                           placeholder="e.g. 50"
                           value={form.discountValue}
                           onChange={(e) => setForm({ ...form, discountValue: e.target.value })}
-                          className="w-full pl-7 pr-3 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl font-bold dark:text-white"
+                          className="w-full pl-7 pr-3 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#34453C] rounded-xl font-bold dark:text-white"
                         />
                       </div>
                     </div>
@@ -928,7 +928,7 @@ export default function AdminOffersManager({
                   {form.type === 'bogo' && (
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                        <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                           Buy Quantity *
                         </label>
                         <input
@@ -937,11 +937,11 @@ export default function AdminOffersManager({
                           required
                           value={form.bogoBuyQty}
                           onChange={(e) => setForm({ ...form, bogoBuyQty: e.target.value })}
-                          className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl font-bold dark:text-white"
+                          className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#34453C] rounded-xl font-bold dark:text-white"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                        <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                           Get Free Quantity *
                         </label>
                         <input
@@ -950,41 +950,41 @@ export default function AdminOffersManager({
                           required
                           value={form.bogoGetQty}
                           onChange={(e) => setForm({ ...form, bogoGetQty: e.target.value })}
-                          className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl font-bold dark:text-white"
+                          className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#34453C] rounded-xl font-bold dark:text-white"
                         />
                       </div>
                     </div>
                   )}
 
                   {/* Coupon Code & Min Order */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-slate-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-linen-200 dark:border-[#2B3A32]">
                     <div>
-                      <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1 flex items-center justify-between">
+                      <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1 flex items-center justify-between">
                         <span>Coupon Code (Optional)</span>
-                        <span className="text-[10px] text-slate-400 font-normal">Blank = Auto-applied</span>
+                        <span className="text-[10px] text-ink-400 font-normal">Blank = Auto-applied</span>
                       </label>
                       <input
                         type="text"
                         placeholder="e.g. DIWALI20"
                         value={form.code}
                         onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
-                        className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl font-mono font-bold dark:text-white uppercase"
+                        className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#34453C] rounded-xl font-mono font-bold dark:text-white uppercase"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                      <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                         Minimum Order Value (₹)
                       </label>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">₹</span>
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-ink-400">₹</span>
                         <input
                           type="number"
                           min="0"
                           placeholder="e.g. 199 (0 for no min)"
                           value={form.minOrderAmount}
                           onChange={(e) => setForm({ ...form, minOrderAmount: e.target.value })}
-                          className="w-full pl-7 pr-3 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl font-bold dark:text-white"
+                          className="w-full pl-7 pr-3 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#34453C] rounded-xl font-bold dark:text-white"
                         />
                       </div>
                     </div>
@@ -993,8 +993,8 @@ export default function AdminOffersManager({
 
                 {/* 4. SCOPE / APPLICABILITY SELECTION (CORE CUSTOMIZATION) */}
                 <div className="space-y-3">
-                  <label className="block text-xs font-black text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-purple-600" />
+                  <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-pine-700" />
                     <span>Choose Where This Offer is Valid (Scope) *</span>
                   </label>
 
@@ -1009,26 +1009,26 @@ export default function AdminOffersManager({
                         onClick={() => setForm({ ...form, scope: scopeItem.id })}
                         className={`p-2.5 rounded-2xl border text-center cursor-pointer select-none transition ${
                           form.scope === scopeItem.id
-                            ? 'bg-purple-50 dark:bg-purple-950/70 border-purple-500 text-purple-950 dark:text-purple-200 shadow-2xs'
-                            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-purple-300'
+                            ? 'bg-pine-50 dark:bg-pine-950/70 border-pine-600 text-pine-950 dark:text-pine-200 shadow-sm'
+                            : 'bg-linen-50 dark:bg-[#1D2823] border-linen-200 dark:border-[#2B3A32] hover:border-pine-200'
                         }`}
                       >
-                        <p className="text-xs font-black">{scopeItem.label}</p>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{scopeItem.sub}</p>
+                        <p className="text-xs font-bold">{scopeItem.label}</p>
+                        <p className="text-[10px] text-ink-500 dark:text-[#9CA6A1] mt-0.5">{scopeItem.sub}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Scope: Category Dropdown */}
                   {form.scope === 'category' && (
-                    <div className="p-3 bg-purple-50/50 dark:bg-purple-950/40 rounded-2xl border border-purple-200 dark:border-purple-800 space-y-1.5 animate-in fade-in">
-                      <label className="block text-xs font-black text-purple-900 dark:text-purple-200">
+                    <div className="p-3 bg-pine-50/50 dark:bg-pine-950/40 rounded-2xl border border-pine-200 dark:border-pine-800 space-y-1.5 animate-in fade-in">
+                      <label className="block text-xs font-bold text-pine-900 dark:text-pine-200">
                         Select Target Category
                       </label>
                       <select
                         value={form.targetCategory}
                         onChange={(e) => setForm({ ...form, targetCategory: e.target.value })}
-                        className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl font-bold dark:text-white capitalize"
+                        className="w-full px-3 py-2 text-xs sm:text-sm bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-bold dark:text-white capitalize"
                       >
                         <option value="dairy">Dairy & Fresh Milk (Amul, Namaste India)</option>
                         <option value="vegetables">Fresh Farm Vegetables</option>
@@ -1042,16 +1042,16 @@ export default function AdminOffersManager({
 
                   {/* Scope: Searchable Product Picker */}
                   {form.scope === 'product' && (
-                    <div className="p-3 bg-purple-50/50 dark:bg-purple-950/40 rounded-2xl border border-purple-200 dark:border-purple-800 space-y-2.5 animate-in fade-in">
+                    <div className="p-3 bg-pine-50/50 dark:bg-pine-950/40 rounded-2xl border border-pine-200 dark:border-pine-800 space-y-2.5 animate-in fade-in">
                       <div className="flex items-center justify-between gap-2">
-                        <label className="text-xs font-black text-purple-900 dark:text-purple-200">
+                        <label className="text-xs font-bold text-pine-900 dark:text-pine-200">
                           Select Eligible Products ({form.targetProductIds.length} Selected)
                         </label>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => setForm({ ...form, targetProductIds: products.map(p => p.id) })}
-                            className="text-[10px] font-black text-purple-700 dark:text-purple-300 hover:underline"
+                            className="text-[10px] font-bold text-pine-700 dark:text-pine-200 hover:underline"
                           >
                             Select All
                           </button>
@@ -1059,7 +1059,7 @@ export default function AdminOffersManager({
                           <button
                             type="button"
                             onClick={() => setForm({ ...form, targetProductIds: [] })}
-                            className="text-[10px] font-black text-red-600 dark:text-red-400 hover:underline"
+                            className="text-[10px] font-bold text-red-600 dark:text-red-400 hover:underline"
                           >
                             Clear All
                           </button>
@@ -1068,13 +1068,13 @@ export default function AdminOffersManager({
 
                       {/* Product Search Box */}
                       <div className="relative">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
                         <input
                           type="text"
                           placeholder="Search product by name, brand, or category..."
                           value={productSearch}
                           onChange={(e) => setProductSearch(e.target.value)}
-                          className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl dark:text-white"
+                          className="w-full pl-8 pr-3 py-1.5 text-xs bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#2B3A32] rounded-xl dark:text-white"
                         />
                       </div>
 
@@ -1088,15 +1088,15 @@ export default function AdminOffersManager({
                               onClick={() => toggleProductSelect(prod.id)}
                               className={`p-2 rounded-xl border flex items-center justify-between gap-2.5 cursor-pointer transition select-none ${
                                 isSelected
-                                  ? 'bg-purple-100/70 dark:bg-purple-900/60 border-purple-500 shadow-2xs'
-                                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-purple-300'
+                                  ? 'bg-pine-100/70 dark:bg-pine-900/60 border-pine-600 shadow-sm'
+                                  : 'bg-white dark:bg-[#151E1A] border-linen-200 dark:border-[#24302A] hover:border-pine-200'
                               }`}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 {isSelected ? (
-                                  <CheckSquare className="w-4 h-4 text-purple-700 dark:text-purple-300 shrink-0" />
+                                  <CheckSquare className="w-4 h-4 text-pine-700 dark:text-pine-200 shrink-0" />
                                 ) : (
-                                  <Square className="w-4 h-4 text-slate-400 shrink-0" />
+                                  <Square className="w-4 h-4 text-ink-400 shrink-0" />
                                 )}
                                 <img
                                   src={prod.image || './images/cleaning_showcase.jpg'}
@@ -1105,15 +1105,15 @@ export default function AdminOffersManager({
                                   onError={(e) => { e.target.src = './images/cleaning_showcase.jpg'; }}
                                 />
                                 <div className="min-w-0">
-                                  <p className="text-xs font-black text-slate-800 dark:text-white truncate">
+                                  <p className="text-xs font-bold text-ink-900 dark:text-white truncate">
                                     {prod.name}
                                   </p>
-                                  <p className="text-[10px] text-slate-400 truncate">
+                                  <p className="text-[10px] text-ink-400 truncate">
                                     {prod.unit} • <span className="capitalize">{prod.category}</span>
                                   </p>
                                 </div>
                               </div>
-                              <span className="text-xs font-black text-emerald-700 dark:text-emerald-400 shrink-0">
+                              <span className="text-xs font-bold text-pine-700 dark:text-pine-400 shrink-0">
                                 ₹{prod.price}
                               </span>
                             </div>
@@ -1127,7 +1127,7 @@ export default function AdminOffersManager({
                 {/* 5. Product Badge Text & Festival Theme */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Product Card Badge Text
                     </label>
                     <input
@@ -1135,18 +1135,18 @@ export default function AdminOffersManager({
                       placeholder="e.g. 🪔 DIWALI 20% OFF or 🎁 BOGO FREE"
                       value={form.badgeText}
                       onChange={(e) => setForm({ ...form, badgeText: e.target.value })}
-                      className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-bold dark:text-white"
+                      className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-bold dark:text-white"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-black text-slate-700 dark:text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-ink-700 dark:text-linen-200 mb-1">
                       Festival Banner Theme
                     </label>
                     <select
                       value={form.bannerTheme}
                       onChange={(e) => setForm({ ...form, bannerTheme: e.target.value })}
-                      className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-bold dark:text-white"
+                      className="w-full px-3 py-2 text-xs sm:text-sm bg-linen-50 dark:bg-[#1D2823] border border-linen-300 dark:border-[#2B3A32] rounded-xl font-bold dark:text-white"
                     >
                       {BANNER_THEMES.map(theme => (
                         <option key={theme.id} value={theme.id}>
@@ -1158,15 +1158,15 @@ export default function AdminOffersManager({
                 </div>
 
                 {/* 6. Display Options & Live Toggle */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] space-y-2.5">
                   <label className="flex items-center gap-2.5 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={form.showInAnnouncement}
                       onChange={(e) => setForm({ ...form, showInAnnouncement: e.target.checked })}
-                      className="w-4 h-4 text-purple-600 rounded focus:ring-purple-500"
+                      className="w-4 h-4 text-pine-700 rounded focus:ring-pine-600"
                     />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-bold text-ink-900 dark:text-linen-100">
                       📢 Feature in Top Scrolling Announcement Ticker
                     </span>
                   </label>
@@ -1176,19 +1176,19 @@ export default function AdminOffersManager({
                       type="checkbox"
                       checked={form.showHeroBanner}
                       onChange={(e) => setForm({ ...form, showHeroBanner: e.target.checked })}
-                      className="w-4 h-4 text-purple-600 rounded focus:ring-purple-500"
+                      className="w-4 h-4 text-pine-700 rounded focus:ring-pine-600"
                     />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-bold text-ink-900 dark:text-linen-100">
                       🌟 Display Festival Hero Banner on Customer Homepage
                     </span>
                   </label>
 
-                  <div className="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                  <div className="pt-2 border-t border-linen-200 dark:border-[#2B3A32] flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-black text-slate-900 dark:text-white block">
+                      <span className="text-xs font-bold text-ink-900 dark:text-white block">
                         Make Offer LIVE on Website Immediately
                       </span>
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                      <span className="text-[10px] text-ink-500 dark:text-[#9CA6A1]">
                         When enabled, customers can instantly enjoy this deal.
                       </span>
                     </div>
@@ -1196,28 +1196,28 @@ export default function AdminOffersManager({
                       type="checkbox"
                       checked={form.isActive}
                       onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-                      className="w-5 h-5 text-emerald-600 rounded focus:ring-emerald-500"
+                      className="w-5 h-5 text-pine-700 rounded focus:ring-pine-600"
                     />
                   </div>
                 </div>
 
                 {/* 7. Live Real-Time Banner Preview */}
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-ink-400 block">
                     Live Customer Preview
                   </span>
                   <div className={`p-3.5 rounded-2xl text-white bg-gradient-to-r ${(BANNER_THEMES.find(t => t.id === form.bannerTheme) || BANNER_THEMES[0]).gradient} shadow-md flex items-center justify-between gap-3`}>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-yellow-300" />
-                        <h4 className="text-xs sm:text-sm font-black truncate">{form.title || 'Special Festival Offer'}</h4>
+                        <Sparkles className="w-4 h-4 text-harvest-400" />
+                        <h4 className="text-xs sm:text-sm font-bold truncate">{form.title || 'Special Festival Offer'}</h4>
                       </div>
                       <p className="text-[10px] sm:text-[11px] text-white/90 truncate mt-0.5">
                         {form.tagline || 'Limited time deal for neighborhood doorstep delivery!'}
                       </p>
                     </div>
                     {form.code && (
-                      <span className="px-2.5 py-1 bg-white/20 backdrop-blur-sm rounded-lg text-[10px] font-mono font-black shrink-0 border border-white/30">
+                      <span className="px-2.5 py-1 bg-white/20 backdrop-blur-sm rounded-lg text-[10px] font-mono font-bold shrink-0 border border-white/30">
                         {form.code}
                       </span>
                     )}
@@ -1228,11 +1228,11 @@ export default function AdminOffersManager({
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2 shrink-0 bg-slate-50 dark:bg-slate-900">
+            <div className="p-4 border-t border-linen-100 dark:border-[#24302A] flex items-center justify-end gap-2 shrink-0 bg-linen-50 dark:bg-[#151E1A]">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-xl transition"
+                className="px-4 py-2 bg-linen-100 dark:bg-[#1D2823] hover:bg-linen-200 dark:hover:bg-[#2B3A32] text-ink-700 dark:text-linen-200 font-bold text-xs rounded-xl transition"
               >
                 Cancel
               </button>
@@ -1240,7 +1240,7 @@ export default function AdminOffersManager({
                 type="submit"
                 form="admin-offer-form"
                 disabled={saving}
-                className="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
+                className="px-5 py-2.5 bg-pine-700 hover:bg-pine-700 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
               >
                 {saving && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                 <span>{saving ? 'Publishing Deal...' : editingOffer ? 'Update & Save Deal' : 'Launch Offer / Deal 🚀'}</span>

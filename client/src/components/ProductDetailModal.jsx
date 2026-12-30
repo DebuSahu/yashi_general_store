@@ -131,22 +131,22 @@ export default function ProductDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200 transition-colors">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5">
+      <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-linen-200 dark:border-[#24302A] flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200 transition-colors">
         
         {/* Top Header */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-850 shrink-0">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-linen-100 dark:border-[#24302A] bg-linen-50/80 dark:bg-[#17201C] shrink-0">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pine-100 dark:bg-pine-950 text-pine-800 dark:text-pine-300 border border-pine-200 dark:border-pine-800">
               {product?.category}
             </span>
             {product?.brand && (
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900 dark:bg-slate-700 text-white">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900 dark:bg-[#28362F] text-white">
                 {product?.brand}
               </span>
             )}
-            <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
-              <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-pine-700 dark:text-pine-400 bg-pine-50 dark:bg-pine-950/60 px-2 py-0.5 rounded-full border border-pine-200 dark:border-pine-800">
+              <span className="w-2 h-2 rounded-full bg-pine-700"></span>
               <span>100% Veg</span>
             </span>
           </div>
@@ -154,27 +154,27 @@ export default function ProductDetailModal({
           <div className="flex items-center gap-1">
             <button
               onClick={handleShare}
-              className="p-2 text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition"
+              className="p-2 text-ink-500 dark:text-[#9CA6A1] hover:text-pine-700 dark:hover:text-pine-400 hover:bg-linen-100 dark:hover:bg-[#222F29] rounded-xl transition"
               title="Share product"
             >
               <Share2 className="w-4 h-4" />
             </button>
             <button
               onClick={() => onToggleWishlist(product)}
-              className="p-2 rounded-xl transition hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="p-2 rounded-xl transition hover:bg-linen-100 dark:hover:bg-[#222F29]"
               title="Save to Wishlist"
             >
               <Heart
                 className={`w-5 h-5 transition-transform active:scale-125 ${
                   isWishlisted
                     ? 'text-rose-500 fill-rose-500'
-                    : 'text-slate-400 hover:text-rose-500'
+                    : 'text-ink-400 hover:text-rose-500'
                 }`}
               />
             </button>
             <button
               onClick={onClose}
-              className="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition ml-1"
+              className="p-2 text-ink-400 hover:text-ink-700 dark:hover:text-linen-50 hover:bg-linen-100 dark:hover:bg-[#222F29] rounded-xl transition ml-1"
             >
               <X className="w-5 h-5" />
             </button>
@@ -187,7 +187,7 @@ export default function ProductDetailModal({
             
             {/* Left: Product Image & Badges */}
             <div className="md:col-span-5 flex flex-col items-center">
-              <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-800 shadow-inner group">
+              <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-linen-50 dark:bg-[#1D2823] border border-linen-100 dark:border-[#24302A] shadow-inner group">
                 <img
                   src={product?.image}
                   alt={product?.name || 'Product'}
@@ -197,12 +197,12 @@ export default function ProductDetailModal({
                   }}
                 />
                 {discount > 0 && (
-                  <span className="absolute top-3 left-3 bg-rose-600 text-white text-xs font-black px-2.5 py-1 rounded-xl shadow-md uppercase tracking-wide">
+                  <span className="absolute top-3 left-3 bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-xl shadow-md uppercase tracking-wide">
                     {discount}% OFF
                   </span>
                 )}
                 {product?.badge && (
-                  <span className="absolute top-3 right-3 bg-amber-400 text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-lg shadow-xs flex items-center gap-1">
+                  <span className="absolute top-3 right-3 bg-harvest-400 text-ink-900 text-[10px] font-bold px-2 py-0.5 rounded-lg shadow-sm flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />
                     <span>{product.badge}</span>
                   </span>
@@ -210,17 +210,17 @@ export default function ProductDetailModal({
               </div>
 
               {/* Delivery Promise Highlights */}
-              <div className="w-full mt-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-2 text-xs">
-                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-semibold">
-                  <Truck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <div className="w-full mt-4 p-3 rounded-2xl bg-linen-50 dark:bg-[#1D2823]/80 border border-linen-200/80 dark:border-[#2B3A32] space-y-2 text-xs">
+                <div className="flex items-center gap-2 text-ink-700 dark:text-linen-200 font-semibold">
+                  <Truck className="w-4 h-4 text-pine-700 dark:text-pine-400 shrink-0" />
                   <span>Superfast 15-30 Min Delivery within 5 km</span>
                 </div>
-                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-semibold">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-2 text-ink-700 dark:text-linen-200 font-semibold">
+                  <ShieldCheck className="w-4 h-4 text-pine-700 dark:text-pine-400 shrink-0" />
                   <span>100% Genuine Daily Fresh Batch</span>
                 </div>
-                <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-semibold">
-                  <Package className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-2 text-ink-700 dark:text-linen-200 font-semibold">
+                  <Package className="w-4 h-4 text-pine-700 dark:text-pine-400 shrink-0" />
                   <span>Clean & Hygienic Neighborhood Packing</span>
                 </div>
               </div>
@@ -229,44 +229,44 @@ export default function ProductDetailModal({
             {/* Right: Product Details, Pricing, & Action */}
             <div className="md:col-span-7 space-y-4">
               <div>
-                <h2 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white leading-snug">
+                <h2 className="text-lg sm:text-2xl font-bold text-ink-900 dark:text-white leading-snug">
                   {product?.name}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Unit: <span className="font-bold text-slate-800 dark:text-slate-200">{product?.unit}</span>
+                <p className="text-xs text-ink-500 dark:text-[#9CA6A1] mt-1">
+                  Unit: <span className="font-bold text-ink-900 dark:text-linen-100">{product?.unit}</span>
                 </p>
 
                 {/* Rating Bar */}
                 <div className="flex items-center gap-2 mt-2">
-                  <div className="inline-flex items-center gap-1 bg-emerald-600 text-white text-xs font-black px-2 py-0.5 rounded-lg">
+                  <div className="inline-flex items-center gap-1 bg-pine-700 text-white text-xs font-bold px-2 py-0.5 rounded-lg">
                     <span>{product?.rating || 4.8}</span>
                     <Star className="w-3 h-3 fill-current" />
                   </div>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  <span className="text-xs text-ink-500 dark:text-[#9CA6A1] font-medium">
                     ({product?.reviewCount || 92} Customer Ratings & Reviews)
                   </span>
                 </div>
               </div>
 
               {/* Pricing Box */}
-              <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800 flex items-baseline justify-between">
+              <div className="p-4 rounded-2xl bg-pine-50/70 dark:bg-pine-950/40 border border-pine-200/80 dark:border-pine-800 flex items-baseline justify-between">
                 <div>
                   <div className="flex items-baseline gap-2.5">
-                    <span className="text-2xl sm:text-3xl font-black text-emerald-800 dark:text-emerald-300">
+                    <span className="text-2xl sm:text-3xl font-bold text-pine-800 dark:text-pine-300">
                       ₹{product?.price}
                     </span>
                     {mrp > (product?.price || 0) && (
-                      <span className="text-sm font-bold text-slate-400 line-through">
+                      <span className="text-sm font-bold text-ink-400 line-through">
                         MRP ₹{mrp}
                       </span>
                     )}
                     {discount > 0 && (
-                      <span className="text-xs font-black text-emerald-700 dark:text-emerald-300 bg-white dark:bg-slate-800 px-2 py-0.5 rounded-lg border border-emerald-300 dark:border-emerald-700">
+                      <span className="text-xs font-bold text-pine-700 dark:text-pine-300 bg-white dark:bg-[#1D2823] px-2 py-0.5 rounded-lg border border-pine-300 dark:border-pine-700">
                         Save ₹{savings} ({discount}% OFF)
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-1">
+                  <p className="text-[11px] text-pine-700 dark:text-pine-400 font-semibold mt-1">
                     Inclusive of all taxes • 100% Free delivery within 5 km
                   </p>
                 </div>
@@ -274,15 +274,15 @@ export default function ProductDetailModal({
                 {/* Stock meter */}
                 <div className="text-right">
                   {isOutOfStock ? (
-                    <span className="px-2.5 py-1 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-black text-xs">
+                    <span className="px-2.5 py-1 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-bold text-xs">
                       Out of Stock
                     </span>
                   ) : (product?.stock ?? 10) <= 5 ? (
-                    <span className="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-bold text-[11px] animate-pulse">
+                    <span className="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-bold text-[11px] ">
                       Only {product?.stock} left!
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold text-[11px]">
+                    <span className="px-2 py-0.5 rounded-lg bg-pine-100 dark:bg-pine-950 text-pine-800 dark:text-pine-300 font-bold text-[11px]">
                       In Stock ({product?.stock} units)
                     </span>
                   )}
@@ -291,10 +291,10 @@ export default function ProductDetailModal({
 
               {/* Description */}
               <div>
-                <h4 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider mb-1">
+                <h4 className="text-xs font-bold text-ink-900 dark:text-white uppercase tracking-wider mb-1">
                   Product Description
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-500 dark:text-linen-200 leading-relaxed">
                   {product?.description ||
                     `Premium quality ${product?.name || 'Item'} sourced directly for Yashi General Store. Fresh, authentic, and inspected for absolute hygiene and customer satisfaction.`}
                 </p>
@@ -305,39 +305,39 @@ export default function ProductDetailModal({
                 {isOutOfStock ? (
                   <button
                     disabled
-                    className="w-full py-3 bg-slate-200 dark:bg-slate-800 text-slate-400 font-black text-sm rounded-2xl cursor-not-allowed"
+                    className="w-full py-3 bg-linen-200 dark:bg-[#1D2823] text-ink-400 font-bold text-sm rounded-2xl cursor-not-allowed"
                   >
                     Currently Out of Stock
                   </button>
                 ) : cartQty > 0 ? (
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-3 bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-500 rounded-2xl p-1.5 px-4 shadow-sm">
+                    <div className="flex items-center gap-3 bg-pine-50 dark:bg-pine-950/60 border-2 border-pine-600 rounded-2xl p-1.5 px-4 shadow-sm">
                       <button
                         onClick={() => onUpdateQty(product?.id, cartQty - 1)}
-                        className="w-8 h-8 rounded-xl bg-white dark:bg-slate-800 text-emerald-900 dark:text-emerald-200 flex items-center justify-center font-black shadow-xs hover:bg-emerald-100 active:scale-90 transition"
+                        className="w-8 h-8 rounded-xl bg-white dark:bg-[#1D2823] text-pine-900 dark:text-pine-200 flex items-center justify-center font-bold shadow-sm hover:bg-pine-100 active:scale-90 transition"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
-                      <span className="text-base font-black text-emerald-900 dark:text-emerald-200 w-8 text-center">
+                      <span className="text-base font-bold text-pine-900 dark:text-pine-200 w-8 text-center">
                         {cartQty}
                       </span>
                       <button
                         onClick={() => onUpdateQty(product?.id, cartQty + 1)}
-                        className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black shadow-xs hover:bg-emerald-700 active:scale-90 transition"
+                        className="w-8 h-8 rounded-xl bg-pine-700 text-white flex items-center justify-center font-bold shadow-sm hover:bg-pine-700 active:scale-90 transition"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
                     </div>
 
-                    <div className="flex-1 text-xs font-bold text-slate-600 dark:text-slate-400">
-                      Total in Cart: <strong className="text-emerald-700 dark:text-emerald-400">₹{cartQty * (product?.price || 0)}</strong>
+                    <div className="flex-1 text-xs font-bold text-ink-500 dark:text-[#9CA6A1]">
+                      Total in Cart: <strong className="text-pine-700 dark:text-pine-400">₹{cartQty * (product?.price || 0)}</strong>
                     </div>
                   </div>
                 ) : (
                   <div className="flex gap-2.5">
                     <button
                       onClick={handleTriggerAddToCart}
-                      className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black text-sm rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition"
+                      className="flex-1 py-3 px-4 bg-pine-700 hover:bg-pine-700 active:scale-98 text-white font-bold text-sm rounded-2xl shadow-lg shadow-pine-700/25 flex items-center justify-center gap-2 transition"
                     >
                       <ShoppingCart className="w-4 h-4" />
                       <span>Add to Cart (₹{product?.price})</span>
@@ -351,30 +351,30 @@ export default function ProductDetailModal({
 
           {/* Frequently Bought Together Cross-Sell */}
           {companionProducts.length > 0 && (
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-              <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white mb-2.5 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <div className="pt-4 border-t border-linen-100 dark:border-[#24302A]">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-ink-900 dark:text-white mb-2.5 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-harvest-500" />
                 <span>Frequently Bought Together</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {companionProducts.map((comp) => (
                   <div
                     key={comp.id}
-                    className="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-100/70 transition"
+                    className="flex items-center justify-between p-2.5 rounded-2xl bg-linen-50 dark:bg-[#1D2823]/80 border border-linen-200/80 dark:border-[#2B3A32] hover:bg-linen-100/70 transition"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <img
                         src={comp.image}
                         alt={comp.name}
-                        className="w-11 h-11 rounded-xl object-cover bg-white dark:bg-slate-900 shrink-0 border border-slate-200 dark:border-slate-700"
+                        className="w-11 h-11 rounded-xl object-cover bg-white dark:bg-[#151E1A] shrink-0 border border-linen-200 dark:border-[#2B3A32]"
                         onError={(e) => { e.currentTarget.src = './images/hero_banner.jpg'; }}
                       />
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                        <p className="text-xs font-bold text-ink-900 dark:text-white truncate">
                           {comp.name}
                         </p>
-                        <p className="text-[11px] text-emerald-700 dark:text-emerald-400 font-black">
-                          ₹{comp.price} <span className="text-slate-400 font-normal">/ {comp.unit}</span>
+                        <p className="text-[11px] text-pine-700 dark:text-pine-400 font-bold">
+                          ₹{comp.price} <span className="text-ink-400 font-normal">/ {comp.unit}</span>
                         </p>
                       </div>
                     </div>
@@ -388,7 +388,7 @@ export default function ProductDetailModal({
                           message: `${comp.name} added to cart.`
                         });
                       }}
-                      className="shrink-0 px-3 py-1.5 bg-white dark:bg-slate-900 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-black text-xs rounded-xl transition shadow-2xs active:scale-95 flex items-center gap-1"
+                      className="shrink-0 px-3 py-1.5 bg-white dark:bg-[#151E1A] hover:bg-pine-700 hover:text-white text-pine-800 dark:text-pine-300 border border-pine-300 dark:border-pine-800 font-bold text-xs rounded-xl transition shadow-sm active:scale-95 flex items-center gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add</span>
@@ -400,26 +400,26 @@ export default function ProductDetailModal({
           )}
 
           {/* Customer Reviews & Ratings Section */}
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 border-t border-linen-100 dark:border-[#24302A]">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <h4 className="text-sm font-black text-slate-900 dark:text-white">
+                <MessageSquare className="w-4 h-4 text-pine-700 dark:text-pine-400" />
+                <h4 className="text-sm font-bold text-ink-900 dark:text-white">
                   Customer Feedback & Reviews
                 </h4>
               </div>
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold text-ink-500 dark:text-[#9CA6A1]">
                 {reviewsList.length} Verified Reviews
               </span>
             </div>
 
             {/* Write a Review Box */}
-            <form onSubmit={handleAddReview} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 mb-4 space-y-2.5">
-              <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
+            <form onSubmit={handleAddReview} className="p-3.5 rounded-2xl bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] mb-4 space-y-2.5">
+              <span className="text-xs font-bold text-ink-900 dark:text-linen-100 block">
                 Leave a Verified Review:
               </span>
               <div className="flex items-center gap-3 flex-wrap">
-                <div className="flex items-center gap-1 text-amber-400">
+                <div className="flex items-center gap-1 text-harvest-400">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       type="button"
@@ -430,13 +430,13 @@ export default function ProductDetailModal({
                       <Star
                         className={`w-4 h-4 ${
                           star <= userRating
-                            ? 'fill-amber-400 text-amber-400'
-                            : 'text-slate-300 dark:text-slate-600'
+                            ? 'fill-harvest-400 text-harvest-400'
+                            : 'text-slate-300 dark:text-ink-500'
                         }`}
                       />
                     </button>
                   ))}
-                  <span className="text-xs font-black text-slate-700 dark:text-slate-300 ml-1">
+                  <span className="text-xs font-bold text-ink-700 dark:text-linen-200 ml-1">
                     {userRating} / 5 Stars
                   </span>
                 </div>
@@ -445,7 +445,7 @@ export default function ProductDetailModal({
                   placeholder="Your Name (e.g. Rahul K.)"
                   value={reviewName}
                   onChange={(e) => setReviewName(e.target.value)}
-                  className="text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none flex-1 min-w-[140px] dark:text-white"
+                  className="text-xs bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#2B3A32] rounded-xl px-3 py-1.5 focus:ring-2 focus:ring-pine-600 focus:outline-none flex-1 min-w-[140px] dark:text-white"
                 />
               </div>
 
@@ -455,11 +455,11 @@ export default function ProductDetailModal({
                   placeholder="Share your experience (e.g. Fresh milk, quick delivery!)..."
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
-                  className="text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none flex-1 dark:text-white"
+                  className="text-xs bg-white dark:bg-[#151E1A] border border-linen-200 dark:border-[#2B3A32] rounded-xl px-3 py-2 focus:ring-2 focus:ring-pine-600 focus:outline-none flex-1 dark:text-white"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl shadow-xs transition shrink-0"
+                  className="px-4 py-2 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl shadow-sm transition shrink-0"
                 >
                   Post Review
                 </button>
@@ -471,18 +471,18 @@ export default function ProductDetailModal({
               {reviewsList.map((rev) => (
                 <div
                   key={rev.id}
-                  className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-2xs space-y-1"
+                  className="p-3 rounded-2xl bg-white dark:bg-[#1D2823] border border-linen-100 dark:border-[#2B3A32] shadow-sm space-y-1"
                 >
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-black text-slate-800 dark:text-slate-200">{rev.author}</span>
+                      <span className="font-bold text-ink-900 dark:text-linen-100">{rev.author}</span>
                       {rev.verified && (
-                        <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.2 rounded flex items-center gap-0.5">
+                        <span className="text-[10px] font-bold text-pine-700 dark:text-pine-400 bg-pine-50 dark:bg-pine-950/60 px-1.5 py-0.2 rounded flex items-center gap-0.5">
                           <CheckCircle2 className="w-2.5 h-2.5" /> Verified
                         </span>
                       )}
                     </div>
-                    <span className="text-[10px] text-slate-400 dark:text-slate-500">{rev.date}</span>
+                    <span className="text-[10px] text-ink-400 dark:text-ink-500">{rev.date}</span>
                   </div>
 
                   <div className="flex items-center gap-1">
@@ -491,14 +491,14 @@ export default function ProductDetailModal({
                         key={i}
                         className={`w-3 h-3 ${
                           i < rev.rating
-                            ? 'fill-amber-400 text-amber-400'
-                            : 'text-slate-200 dark:text-slate-700'
+                            ? 'fill-harvest-400 text-harvest-400'
+                            : 'text-slate-200 dark:text-ink-700'
                         }`}
                       />
                     ))}
                   </div>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-normal">
+                  <p className="text-xs text-ink-500 dark:text-linen-200 leading-normal">
                     {rev.text}
                   </p>
                 </div>
@@ -510,11 +510,11 @@ export default function ProductDetailModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-3.5 px-6 bg-slate-50 dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 shrink-0">
+        <div className="p-3.5 px-6 bg-linen-50 dark:bg-[#17201C] border-t border-linen-100 dark:border-[#24302A] flex items-center justify-between text-xs text-ink-500 dark:text-[#9CA6A1] shrink-0">
           <span>Yashi General Store • 5km Delivery Perimeter</span>
           <button
             onClick={onClose}
-            className="font-bold text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition"
+            className="font-bold text-ink-700 dark:text-linen-200 hover:text-pine-700 dark:hover:text-pine-400 transition"
           >
             Close Window
           </button>

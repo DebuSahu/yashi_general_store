@@ -1,41 +1,36 @@
 import React, { useState } from 'react';
-import { Sparkles, Copy, Check, ArrowRight, X, Flame, Gift, Tag, PartyPopper } from 'lucide-react';
+import { Copy, Check, ArrowRight, X, Tag, Gift, Flame, Sparkles } from 'lucide-react';
 
 const THEME_STYLES = {
   festival: {
-    bg: 'bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-700',
-    border: 'border-yellow-300/40',
-    pill: 'bg-yellow-950/40 border-yellow-300/40 text-yellow-100',
-    button: 'bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-black',
-    accentText: 'text-yellow-200'
+    wrap: 'bg-harvest-50 dark:bg-[#231B15] border-harvest-200/80 dark:border-[#4A3626]',
+    badge: 'bg-harvest-500 text-white',
+    iconBg: 'bg-harvest-100 dark:bg-[#33251B] text-harvest-600 dark:text-harvest-400',
+    cta: 'bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 text-white'
   },
   bogo: {
-    bg: 'bg-gradient-to-r from-emerald-700 via-teal-600 to-green-700',
-    border: 'border-emerald-300/40',
-    pill: 'bg-emerald-950/40 border-emerald-300/40 text-emerald-100',
-    button: 'bg-white hover:bg-emerald-50 text-emerald-900 font-black',
-    accentText: 'text-emerald-200'
+    wrap: 'bg-pine-50 dark:bg-[#14231D] border-pine-200/80 dark:border-[#244034]',
+    badge: 'bg-pine-700 text-white',
+    iconBg: 'bg-pine-100 dark:bg-[#1B3128] text-pine-700 dark:text-pine-300',
+    cta: 'bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 text-white'
   },
   holi: {
-    bg: 'bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-700',
-    border: 'border-pink-300/40',
-    pill: 'bg-purple-950/40 border-pink-300/40 text-pink-100',
-    button: 'bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-black',
-    accentText: 'text-pink-200'
+    wrap: 'bg-harvest-50 dark:bg-[#231B15] border-harvest-200/80 dark:border-[#4A3626]',
+    badge: 'bg-harvest-600 text-white',
+    iconBg: 'bg-harvest-100 dark:bg-[#33251B] text-harvest-600 dark:text-harvest-400',
+    cta: 'bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 text-white'
   },
   mega: {
-    bg: 'bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-900',
-    border: 'border-purple-300/40',
-    pill: 'bg-indigo-950/40 border-purple-300/40 text-purple-100',
-    button: 'bg-amber-300 hover:bg-amber-200 text-slate-950 font-black',
-    accentText: 'text-purple-200'
+    wrap: 'bg-linen-100 dark:bg-[#17221E] border-linen-200 dark:border-[#2B3D35]',
+    badge: 'bg-pine-800 text-white',
+    iconBg: 'bg-white dark:bg-[#202F29] text-pine-700 dark:text-pine-300',
+    cta: 'bg-pine-700 hover:bg-pine-800 dark:bg-pine-600 dark:hover:bg-pine-500 text-white'
   },
   flash: {
-    bg: 'bg-gradient-to-r from-rose-600 via-red-600 to-amber-600',
-    border: 'border-rose-300/40',
-    pill: 'bg-rose-950/40 border-rose-300/40 text-rose-100',
-    button: 'bg-yellow-300 hover:bg-yellow-200 text-slate-950 font-black',
-    accentText: 'text-yellow-200'
+    wrap: 'bg-harvest-50 dark:bg-[#261914] border-harvest-200 dark:border-[#4E3125]',
+    badge: 'bg-harvest-600 text-white',
+    iconBg: 'bg-harvest-100 dark:bg-[#3A241C] text-harvest-600 dark:text-harvest-400',
+    cta: 'bg-harvest-600 hover:bg-harvest-700 text-white'
   }
 };
 
@@ -52,85 +47,69 @@ export default function FestivalHeroBanner({ offer, onClaimOffer, onDismiss }) {
     try {
       navigator.clipboard.writeText(offer.code);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      setTimeout(() => setCopied(false), 2200);
     } catch {}
   };
 
   return (
-    <aside 
-      aria-label="Promotional Announcement"
-      className={`relative w-full ${style.bg} text-white py-3 sm:py-3.5 px-3 sm:px-6 shadow-lg border-b ${style.border} overflow-hidden select-none animate-in fade-in duration-300`}
-    >
-      {/* Decorative background glow and shapes */}
-      <div className="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
-        <div className="absolute -top-10 -left-10 w-40 h-40 bg-white rounded-full blur-2xl animate-pulse" />
-        <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-yellow-300 rounded-full blur-2xl animate-pulse" />
-      </div>
-
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 relative z-10">
-        
-        {/* Left: Badge, Title & Tagline */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5 text-center md:text-left min-w-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shrink-0 shadow-xs animate-bounce">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
+      <aside
+        aria-label="Current store offer"
+        className={`relative rounded-2xl border ${style.wrap} px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors`}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${style.iconBg}`}>
             {offer.type === 'bogo' ? (
-              <Gift className="w-5 h-5 text-white" />
+              <Gift className="w-5 h-5" />
             ) : offer.bannerTheme === 'flash' ? (
-              <Flame className="w-5 h-5 text-yellow-300" />
+              <Flame className="w-5 h-5" />
             ) : (
-              <PartyPopper className="w-5 h-5 text-yellow-200" />
+              <Sparkles className="w-5 h-5" />
             )}
           </div>
-
           <div className="min-w-0">
-            <div className="flex items-center justify-center md:justify-start gap-1.5 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap">
               {offer.badgeText && (
-                <span className="px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-black uppercase tracking-wider bg-black/30 backdrop-blur-xs border border-white/20 text-yellow-200 shadow-xs">
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide ${style.badge}`}>
                   {offer.badgeText}
                 </span>
               )}
-              <h2 className="text-sm sm:text-base font-black tracking-tight truncate drop-shadow-xs">
+              <h2 className="text-sm font-semibold text-ink-900 dark:text-linen-50 truncate">
                 {offer.title}
               </h2>
             </div>
             {offer.tagline && (
-              <p className="text-[11px] sm:text-xs text-white/90 line-clamp-1 mt-0.5">
+              <p className="text-xs text-ink-500 dark:text-[#A3AEA8] truncate mt-0.5">
                 {offer.tagline}
               </p>
             )}
           </div>
         </div>
 
-        {/* Right: Code Pill & Action Buttons */}
-        <div className="flex items-center gap-2 shrink-0">
-          {offer.code ? (
+        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          {offer.code && (
             <button
               type="button"
               onClick={handleCopy}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border ${style.pill} text-xs font-black backdrop-blur-md shadow-xs hover:scale-105 transition active:scale-95`}
-              title="Click to copy promo code"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white dark:bg-[#151E1A] border border-dashed border-ink-400/50 dark:border-[#3D4F47] text-xs font-semibold text-ink-900 dark:text-linen-50 hover:border-pine-600 transition-colors"
+              title="Copy promo code"
             >
-              <Tag className="w-3.5 h-3.5 text-yellow-300" />
-              <span>CODE: <strong className="underline decoration-dashed">{offer.code}</strong></span>
+              <Tag className="w-3.5 h-3.5 text-harvest-500" />
+              <span className="font-mono tracking-wide">{offer.code}</span>
               {copied ? (
-                <span className="flex items-center gap-0.5 text-emerald-300 text-[10px] ml-1">
-                  <Check className="w-3 h-3" /> Copied!
-                </span>
+                <Check className="w-3.5 h-3.5 text-pine-700 dark:text-pine-400 ml-0.5" />
               ) : (
-                <Copy className="w-3 h-3 opacity-75 ml-0.5" />
+                <Copy className="w-3.5 h-3.5 text-ink-400 ml-0.5" />
               )}
             </button>
-          ) : (
-            <span className="px-3 py-1 rounded-xl bg-black/25 text-[11px] font-black uppercase text-yellow-200 border border-white/20 flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> Auto-Applied at Checkout
-            </span>
           )}
 
           <button
             type="button"
             onClick={() => onClaimOffer?.(offer)}
-            className={`px-3.5 sm:px-4 py-1.5 rounded-xl text-xs sm:text-xs shadow-md flex items-center gap-1.5 transition active:scale-95 ${style.button}`}
+            className={`h-9 px-4 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition-colors active:scale-[0.98] ${style.cta}`}
           >
-            <span>{offer.code ? 'Claim & Apply' : 'Shop Deal'}</span>
+            <span>{offer.code ? 'Apply offer' : 'Shop deal'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
@@ -138,16 +117,14 @@ export default function FestivalHeroBanner({ offer, onClaimOffer, onDismiss }) {
             <button
               type="button"
               onClick={onDismiss}
-              className="p-1 rounded-lg text-white/70 hover:text-white hover:bg-black/20 transition ml-0.5"
-              title="Dismiss banner"
+              className="p-1.5 rounded-full text-ink-400 hover:text-ink-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              aria-label="Dismiss offer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
-
-      </div>
-    </aside>
+      </aside>
+    </div>
   );
 }
-

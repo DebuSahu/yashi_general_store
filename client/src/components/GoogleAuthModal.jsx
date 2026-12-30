@@ -325,33 +325,33 @@ export default function GoogleAuthModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col animate-in zoom-in-95 duration-200 transition-colors">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white dark:bg-[#151E1A] rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-linen-200 dark:border-[#24302A] flex flex-col animate-in zoom-in-95 duration-200 transition-colors">
         
         {/* Header */}
-        <div className="p-4 sm:p-5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div className="p-4 sm:p-5 pb-3 border-b border-linen-100 dark:border-[#24302A] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <GoogleGLogo className="w-6 h-6 shrink-0" />
             <div>
-              <h3 className="text-base font-black text-slate-900 dark:text-white leading-tight">
+              <h3 className="text-base font-bold text-ink-900 dark:text-white leading-tight">
                 Sign in with Google
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] mt-0.5">
                 Continue directly to <strong>Yashi General Store</strong>
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="p-1 rounded-lg text-ink-400 hover:text-ink-700 dark:hover:text-linen-50 hover:bg-linen-100 dark:hover:bg-[#222F29] transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Security Notice */}
-        <div className="bg-emerald-50 dark:bg-emerald-950/40 px-4 py-2 border-b border-emerald-100 dark:border-emerald-900/60 flex items-center gap-2 text-xs text-emerald-900 dark:text-emerald-300 font-semibold">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+        <div className="bg-pine-50 dark:bg-pine-950/40 px-4 py-2 border-b border-pine-100 dark:border-pine-900/60 flex items-center gap-2 text-xs text-pine-900 dark:text-pine-300 font-semibold">
+          <ShieldCheck className="w-4 h-4 text-pine-700 dark:text-pine-400 shrink-0" />
           <span>Real Google Authentication • Select your account to sign in</span>
         </div>
 
@@ -368,27 +368,27 @@ export default function GoogleAuthModal({
           {/* STATE 1: PENDING ADMIN PASSWORD (User picked an admin Google account, must verify password) */}
           {pendingAdminUser ? (
             <form onSubmit={handleAdminPasswordSubmit} className="space-y-3 animate-in fade-in duration-200">
-              <div className="p-3.5 bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 rounded-2xl space-y-2">
-                <div className="flex items-center gap-2 text-xs font-black text-purple-900 dark:text-purple-300">
-                  <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
+              <div className="p-3.5 bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 rounded-2xl space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-pine-900 dark:text-pine-200">
+                  <ShieldCheck className="w-4 h-4 text-pine-700 dark:text-pine-300 shrink-0" />
                   <span>Store Owner Account Detected</span>
                 </div>
                 
-                <div className="flex items-center gap-2.5 p-2 bg-white dark:bg-slate-800 rounded-xl border border-purple-100 dark:border-purple-900">
+                <div className="flex items-center gap-2.5 p-2 bg-white dark:bg-[#1D2823] rounded-xl border border-pine-100 dark:border-pine-900">
                   {pendingAdminUser.avatar ? (
                     <img src={pendingAdminUser.avatar} alt="avatar" className="w-8 h-8 rounded-full object-cover" />
                   ) : (
-                    <div className="w-8 h-8 rounded-full bg-purple-600 text-white font-black text-xs flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-pine-700 text-white font-bold text-xs flex items-center justify-center">
                       {pendingAdminUser.name.charAt(0)}
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="text-xs font-black text-slate-900 dark:text-white truncate">{pendingAdminUser.name}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{pendingAdminUser.email}</p>
+                    <p className="text-xs font-bold text-ink-900 dark:text-white truncate">{pendingAdminUser.name}</p>
+                    <p className="text-[11px] text-ink-500 dark:text-[#9CA6A1] truncate">{pendingAdminUser.email}</p>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-purple-700 dark:text-purple-300 leading-tight">
+                <p className="text-[11px] text-pine-700 dark:text-pine-200 leading-tight">
                   Enter your Store Admin Password to verify ownership and unlock the Admin Portal:
                 </p>
 
@@ -400,12 +400,12 @@ export default function GoogleAuthModal({
                     placeholder="Enter Store Admin Password"
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
-                    className="w-full px-3.5 py-2.5 pr-10 text-xs sm:text-sm bg-white dark:bg-slate-800 border border-purple-300 dark:border-purple-700 rounded-xl focus:ring-2 focus:ring-purple-500 font-bold text-slate-900 dark:text-white"
+                    className="w-full px-3.5 py-2.5 pr-10 text-xs sm:text-sm bg-white dark:bg-[#1D2823] border border-pine-200 dark:border-pine-700 rounded-xl focus:ring-2 focus:ring-pine-600 font-bold text-ink-900 dark:text-white"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPasswordEye(!showPasswordEye)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-400 hover:text-ink-500 dark:hover:text-linen-50"
                   >
                     {showPasswordEye ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -420,14 +420,14 @@ export default function GoogleAuthModal({
                     setAdminPassword('');
                     setError('');
                   }}
-                  className="px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-xl transition"
+                  className="px-3.5 py-2.5 bg-linen-100 dark:bg-[#1D2823] hover:bg-linen-200 dark:hover:bg-[#2B3A32] text-ink-700 dark:text-linen-200 font-bold text-xs rounded-xl transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSigningIn || !adminPassword.trim()}
-                  className="flex-1 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  className="flex-1 py-2.5 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
                   <Lock className="w-4 h-4" />
                   <span>{isSigningIn ? 'Verifying...' : 'Unlock Admin Portal'}</span>
@@ -437,12 +437,12 @@ export default function GoogleAuthModal({
           ) : showConfigSetup ? (
             /* STATE 2: GOOGLE CLIENT ID SETUP (For store owner to connect Google Cloud project) */
             <form onSubmit={handleSaveClientId} className="space-y-3 animate-in fade-in duration-200">
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-black text-slate-900 dark:text-white">
-                  <Settings className="w-4 h-4 text-emerald-600" />
+              <div className="p-3.5 bg-linen-50 dark:bg-[#1D2823]/80 rounded-2xl border border-linen-200 dark:border-[#2B3A32] space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-ink-900 dark:text-white">
+                  <Settings className="w-4 h-4 text-pine-700" />
                   <span>Connect Real Google Identity Services</span>
                 </div>
-                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-[11px] text-ink-500 dark:text-linen-200 leading-relaxed">
                   To show your mobile phone's Google accounts via real Google Identity Services on <strong>debusahu.github.io</strong>, enter your Google Cloud Web OAuth Client ID:
                 </p>
                 <input
@@ -451,9 +451,9 @@ export default function GoogleAuthModal({
                   placeholder="e.g. 123456789-xxx.apps.googleusercontent.com"
                   value={tempClientIdInput}
                   onChange={(e) => setTempClientIdInput(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl font-mono text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-xs bg-white dark:bg-[#151E1A] border border-linen-300 dark:border-[#34453C] rounded-xl font-mono text-ink-900 dark:text-white focus:ring-2 focus:ring-pine-600"
                 />
-                <div className="text-[10px] text-slate-400 space-y-0.5">
+                <div className="text-[10px] text-ink-400 space-y-0.5">
                   <p>1. Open Google Cloud Console &gt; Credentials</p>
                   <p>2. Create OAuth Client ID (Web Application)</p>
                   <p>3. Authorized origin: <code>https://debusahu.github.io</code></p>
@@ -464,13 +464,13 @@ export default function GoogleAuthModal({
                 <button
                   type="button"
                   onClick={() => setShowConfigSetup(false)}
-                  className="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs rounded-xl"
+                  className="px-3.5 py-2 bg-linen-100 dark:bg-[#1D2823] text-ink-700 dark:text-linen-200 font-bold text-xs rounded-xl"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs rounded-xl shadow-xs"
+                  className="flex-1 py-2 bg-pine-700 hover:bg-pine-700 text-white font-bold text-xs rounded-xl shadow-sm"
                 >
                   Save & Enable Real Google
                 </button>
@@ -481,13 +481,13 @@ export default function GoogleAuthModal({
             <div className="space-y-4">
               
               <div className="text-center py-2 space-y-1">
-                <div className="w-14 h-14 mx-auto rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-xs">
+                <div className="w-14 h-14 mx-auto rounded-full bg-linen-50 dark:bg-[#1D2823] border border-linen-200 dark:border-[#2B3A32] flex items-center justify-center shadow-sm">
                   <GoogleGLogo className="w-8 h-8" />
                 </div>
-                <h4 className="text-sm font-black text-slate-900 dark:text-white pt-1">
+                <h4 className="text-sm font-bold text-ink-900 dark:text-white pt-1">
                   1-Tap Google Account Login
                 </h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
+                <p className="text-xs text-ink-500 dark:text-[#9CA6A1] max-w-xs mx-auto">
                   Google will securely display your phone or Chrome Google accounts and fetch your profile details.
                 </p>
               </div>
@@ -501,26 +501,26 @@ export default function GoogleAuthModal({
                   type="button"
                   onClick={handleTriggerGoogleOAuth}
                   disabled={isSigningIn}
-                  className="w-full mt-2 py-3 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-900 dark:text-white font-black text-xs sm:text-sm rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500 shadow-sm flex items-center justify-center gap-3 transition active:scale-98 disabled:opacity-50"
+                  className="w-full mt-2 py-3 px-4 bg-white dark:bg-[#1D2823] hover:bg-linen-50 dark:hover:bg-[#26342D] text-ink-900 dark:text-white font-bold text-xs sm:text-sm rounded-2xl border-2 border-linen-200 dark:border-[#2B3A32] hover:border-pine-600 shadow-sm flex items-center justify-center gap-3 transition active:scale-98 disabled:opacity-50"
                 >
                   <GoogleGLogo className="w-5 h-5 shrink-0" />
                   <span>{isSigningIn ? 'Connecting to Google...' : 'Continue with Google'}</span>
-                  <ArrowRight className="w-4 h-4 text-emerald-600 ml-auto shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-pine-700 ml-auto shrink-0" />
                 </button>
               </div>
 
               {/* Verified Features */}
-              <div className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+              <div className="p-3 bg-linen-50 dark:bg-[#1D2823]/50 rounded-2xl border border-linen-100 dark:border-[#24302A] space-y-1.5 text-[11px] text-ink-500 dark:text-[#9CA6A1]">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-pine-700 shrink-0" />
                   <span>Real Google verification — no fake accounts accepted</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-pine-700 shrink-0" />
                   <span>Auto-fetches your verified name & profile photo</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-pine-700 shrink-0" />
                   <span>No password needed for customers</span>
                 </div>
               </div>
@@ -530,7 +530,7 @@ export default function GoogleAuthModal({
                 <button
                   type="button"
                   onClick={() => setShowConfigSetup(true)}
-                  className="text-[11px] text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 font-semibold inline-flex items-center gap-1 transition"
+                  className="text-[11px] text-ink-400 hover:text-pine-700 dark:hover:text-pine-400 font-semibold inline-flex items-center gap-1 transition"
                 >
                   <Settings className="w-3 h-3" />
                   <span>Store Owner: Google Client ID Settings</span>
@@ -541,7 +541,7 @@ export default function GoogleAuthModal({
           )}
 
           {/* Privacy statement */}
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400 dark:text-slate-500 text-center leading-normal">
+          <div className="pt-2 border-t border-linen-100 dark:border-[#24302A] text-[10px] text-ink-400 dark:text-ink-500 text-center leading-normal">
             By continuing, Google shares your verified name, email address, and profile photo with Yashi General Store in accordance with Google's Privacy Policy.
           </div>
 
